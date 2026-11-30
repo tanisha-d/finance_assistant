@@ -1,0 +1,67 @@
+name: RBA cash rate watch
+
+# Decision days are Tuesdays, announced 2.30pm Sydney time
+# (03:30 UTC in daylight saving, 04:30 UTC otherwise). 05:00 and 07:00 UTC are
+# after the announcement in both cases. Wednesday is a catch-up in case
+# GitHub skipped or delayed a scheduled run.
+#
+# The script itself decides whether today is a decision day (using
+# config/rba_meetings.yaml), so on all other Tuesdays and Wednesdays it
+# exits in under a second without touching the RBA site.
+#
+# Scheduled workflows only run from the repository's default branch.
+
+on:
+  schedule:
+    - cron: "0 5,7 * * 2,3"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Scrape even if today is not a decision day"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rba-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Deliberately minimal: the watcher needs no torch or embedding model.
+      # Indexing into Chroma (--index) happens locally or at deploy time.
+      - run: pip install requests beautifulsoup4 lxml pyyaml
+
+      # Exit code 3 (page still not updated the day after a decision) fails
+      # the job, which is what triggers GitHub's failure notification.
+      - name: Scrape
+        run: python -m ingest.rba_watch ${{ inputs.force && '--force' || '' }}
+
+      # Points config/sources.yaml at the newest decision statement and SMP.
+      - name: Update latest release links
+        if: ${{ !cancelled() }}
+        run: python -m ingest.rba_latest ${{ inputs.force && '--force' || '' }}
+
+      - name: Commit snapshot
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "rba-watch[bot]"
+          git config user.email "rba-watch@users.noreply.github.com"
+          git add data/rba config/sources.yaml config/discovered_rba.yaml
+          if git diff --cached --quiet; then
+            echo "No new snapshot."
+          else
+            git commit -m "RBA cash rate snapshot $(date -u +%F)"
+            git push
+          fi

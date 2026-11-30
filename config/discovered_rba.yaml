@@ -1,0 +1,41 @@
+# RBA pages for Q018-Q020 and Q025.
+#
+# The current cash rate (Q017) is NOT here: ingest/rba_watch.py snapshots and
+# indexes it, with superseded rates flagged is_current=False.
+#
+# Entries tagged `latest:` get a new URL every release; ingest/rba_latest.py keeps
+# them current here and in sources.yaml. No titles on those, so the page's own
+# heading is used and cannot go stale. After a release, re-index with --reset so
+# the previous statement does not stay in the index.
+
+pages:
+  - url: "https://www.rba.gov.au/statistics/cash-rate/"
+    include: true
+    effective_fy: TODO
+    topic: monetary_policy
+    persona: Priya
+    eval_question: Q019
+
+  - url: "https://www.rba.gov.au/media-releases/2026/mr-26-30.html"
+    include: true
+    effective_fy: "2026-27"
+    latest: decision_statement
+    topic: monetary_policy
+    persona: Priya
+    eval_question: Q018
+
+  - url: "https://www.rba.gov.au/publications/smp/2026/nov/overview.html"
+    include: true
+    effective_fy: "2026-27"
+    latest: smp_overview
+    topic: monetary_policy
+    persona: Priya
+    eval_question: Q020
+
+  - url: "https://www.rba.gov.au/publications/smp/2026/nov/outlook.html"
+    include: true
+    effective_fy: "2026-27"
+    latest: smp_outlook
+    topic: monetary_policy
+    persona: Priya
+    eval_question: Q020

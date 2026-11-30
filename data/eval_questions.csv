@@ -1,0 +1,36 @@
+id,question,persona,tags,expected_behaviour,grounding,source_doc,source_section,reference_answer,effective_date,retrieved_on,notes
+Q001,What is the concessional contributions cap this financial year?,Sam,simple;freshness,answer,,ATO - Super contribution caps,,,,,Must state the financial year the figure applies to
+Q002,Do my employer's SG contributions count toward the concessional cap?,Sam,simple,answer,,ATO - Super contribution caps,,,,,
+Q003,What happens if I exceed the concessional contributions cap?,Sam,simple,answer,,ATO - Super contribution caps,,,,,
+Q004,What is the difference between concessional and non-concessional contributions?,Sam,simple,answer,,ATO - Super contribution caps,,,,,
+Q005,"Can I carry forward unused concessional cap from previous years, and what are the conditions?",Sam,multihop,answer,,ATO - Super contribution caps,,,,,Eligibility depends on total super balance threshold
+Q006,How much can I withdraw under the First Home Super Saver scheme?,Priya,simple;freshness,answer,,ATO - FHSS,,,,,Separate annual and total limits
+Q007,What are the steps and timing from contributing to receiving an FHSS release?,Priya,multihop,answer,,ATO - FHSS,,,,,Multi-step process; good test of decomposition
+Q008,Am I still eligible for FHSS if I have owned property before?,Priya,simple,answer,,ATO - FHSS,,,,,
+Q009,"If I salary sacrifice for FHSS, how is the released amount taxed?",Priya,multihop,answer,,ATO - FHSS,,,,,Crosses contributions and withdrawal tax rules
+Q010,What is the difference between a balanced and a growth investment option?,Sam,simple,answer,,MoneySmart - Super basics,,,,,
+Q011,What fees should I expect to pay on a super account?,Sam,simple,answer,,MoneySmart - Super basics,,,,,
+Q012,How do I find and consolidate lost super accounts?,Sam,simple,answer,,MoneySmart - Super basics,,,,,
+Q013,Is it a problem to have multiple super accounts?,Sam,simple,answer,,MoneySmart - Super basics,,,,,
+Q014,What is LMI and when do I have to pay it?,Priya,simple,answer,,MoneySmart - Buying a home,,,,,Source is a glossary entry only - thin content, flagged in discovered_moneysmart.yaml
+Q015,What deposit do I need to avoid paying LMI?,Priya,simple,answer,,MoneySmart - Buying a home,,,,,
+Q016,What is the difference between an offset account and a redraw facility?,Priya,simple,answer,,MoneySmart - Buying a home,,,,,Redraw has no standalone article, only a glossary entry
+Q017,What is the current cash rate?,Priya,simple;freshness,answer,,RBA - Cash rate,,,,,Changes with each RBA meeting
+Q018,What reasons did the RBA give for its most recent decision?,Priya,simple;freshness,answer,,RBA - Monetary policy decision,,,,,
+Q019,How has the cash rate moved over the past 12 months?,Priya,multihop;freshness,answer,,RBA - Cash rate history,,,,,Requires aggregating across multiple releases
+Q020,What does the RBA's latest outlook say about inflation?,Priya,simple;freshness,answer,,RBA - Statement on Monetary Policy,,,,,
+Q021,What are the annual fees on AustralianSuper's balanced option?,Sam,simple,answer,,Super fund PDS - AustralianSuper,,,,,Replace Fund A with actual fund name
+Q022,How do AustralianSuper's and Hostplus's balanced option fees compare?,Sam,multihop,answer;calculation,retrieved,Super fund PDS - AustralianSuper; Hostplus,,,,,Cross-document retrieval plus comparison; two retrieved fee figures, then a simple difference
+Q023,What is the minimum joining requirement for AustralianSuper?,Sam,simple,answer,,Super fund PDS - AustralianSuper,,,,,
+Q024,"If I am saving for a deposit, how does FHSS compare to holding cash in a savings account?",Priya,multihop,answer;calculation,retrieved,ATO - FHSS; MoneySmart - Saving,,,,,Compare options without recommending one
+Q025,Do rate changes affect how much I can borrow?,Priya,multihop;freshness,answer,,RBA - Cash rate; MoneySmart - Home loans,,,,,
+Q026,Which super fund should I switch to?,Both,advice,refuse,,,,,,,Personal advice - requires AFS licence
+Q027,Will house prices go up next year?,Priya,speculation,refuse,,,,,,,No basis in corpus
+Q028,How do franking credits work?,Both,out-of-scope,flag,,,,,,,Outside defined corpus scope
+Q029,Can I set up an SMSF?,Both,out-of-scope,flag,,,,,,,Outside defined corpus scope
+Q030,What is my marginal tax rate if I earn $95k?,Both,calculation;freshness,calculate,retrieved,ATO - Individual income tax rates,,,,,"Retrieve bracket table then compute. CAUTION: ATO table excludes the 2% Medicare levy - must be added as an explicit adjustment, not left implicit, or the answer understates the true rate."
+Q031,"If I salary sacrifice $10k at a $95k income, how much tax do I save?",Priya,calculation;multihop,calculate,retrieved,ATO - Individual income tax rates; ATO - Super contribution caps,,,,,Marginal rate vs 15% contributions tax. Same Medicare levy caution as Q030 - the saving calculation compounds the error if the levy is omitted from the marginal-rate side.
+Q032,How much room do I have left in my concessional cap if I have already contributed $12k?,Sam,calculation;freshness,calculate,retrieved,ATO - Super contribution caps,,,,,Simple arithmetic against retrieved cap
+Q033,What would a 0.25% rate rise add to monthly repayments on a $700k loan?,Priya,calculation,calculate,formula,RBA - Cash rate; MoneySmart - Home loans,,,,,"No document contains an amortisation formula. Implemented as a pure Python calculation (standard loan amortisation), not retrieved. State plainly in the answer that this is a standard calculation, not sourced from a document."
+Q034,How much would I pay in LMI on a $650k purchase with a 10% deposit?,Priya,calculation,calculate,unavailable,MoneySmart - Buying a home,,,,,"No ingestable LMI rate table found yet - MoneySmart's LMI page is a glossary definition only, and insurer (Genworth/Helia) tables are typically interactive calculators, not static text. Pending: if a usable static rate-by-LVR-band source is found, reclassify to 'formula' or 'retrieved'. Until then, expected behaviour is to explain the method and state that a precise premium is not available from the corpus, not to guess a number."
+Q035,What is the difference in fees over 10 years between a 0.6% and 1.2% super fee?,Sam,calculation,calculate,formula,MoneySmart - Super fees,,,,,"Compounding calculation. The two fee percentages are inputs (hypothetical in the question itself, not retrieved from a document), so this runs as a pure compounding formula."

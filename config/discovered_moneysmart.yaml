@@ -1,0 +1,437 @@
+# ASIC MoneySmart: super basics and home buying.
+#
+# Different site from ATO, different markup. First real test of whether the
+# ingestion pipeline generalises past ato.gov.au's section structure.
+#
+# Two seeds traversed:
+#   https://moneysmart.gov.au/how-super-works
+#   https://moneysmart.gov.au/home-loans/buying-a-house
+#
+# Structural note, unlike ATO: MoneySmart's hub pages list many children,
+# but fees and investment options are NOT separate pages - they are sections
+# within "Choosing a super fund". Likewise offset vs redraw is not explained
+# on the home-loans hub itself; offset has its own page, redraw does not
+# (glossary entry only). Chunking these well will depend on whether your
+# section-splitter picks up h2/h3 headings within a long page, not just
+# page-level separation.
+#
+# REVIEW BEFORE INGESTING: effective_fy is "n/a" by default for MoneySmart
+# since most of this content is not FY-dated the way ATO caps/thresholds
+# are - confirm this on each page rather than assuming.
+
+crawled_on: "2026-10-15"
+seeds:
+  - https://moneysmart.gov.au/how-super-works
+  - https://moneysmart.gov.au/home-loans/buying-a-house
+
+pages:
+
+  # --- Super: depth 1, in scope ---
+
+  - url: https://moneysmart.gov.au/how-super-works/superannuation
+    title: What superannuation is
+    depth: 1
+    seed: how-super-works
+    include: true
+    effective_fy: "n/a"
+    topic: super_basics
+    persona: Sam
+    note: General "what is super" background. Overlaps with ATO's
+      what-is-super - useful for cross-source eval comparison (does the
+      system pick the plainer MoneySmart explanation for a beginner
+      question, or the ATO one?).
+
+  - url: https://moneysmart.gov.au/how-super-works/choosing-a-super-fund
+    title: Choosing a super fund
+    depth: 1
+    seed: how-super-works
+    include: true
+    effective_fy: "n/a"
+    topic: super_fees_and_investment_options
+    persona: Sam
+    eval_question: Q010, Q011
+    note: Dense content page. Contains "Compare fees and costs" and
+      "Compare investment options" (growth/balanced/conservative/cash) as
+      SECTIONS within this one page, not separate pages. Primary source for
+      both Q010 and Q011 - confirm your chunker's heading-detection splits
+      these two sections apart, since they answer different questions.
+
+  - url: https://moneysmart.gov.au/grow-your-super/super-investment-options
+    title: Super investment options
+    depth: 2
+    linked_from: choosing-a-super-fund
+    include: true
+    effective_fy: "n/a"
+    topic: super_fees_and_investment_options
+    persona: Sam
+    eval_question: Q010
+    note: More depth on investment option types than the summary on
+      choosing-a-super-fund. Secondary source for Q010 if the hub page's
+      coverage is too thin.
+
+  - url: https://moneysmart.gov.au/how-super-works/find-lost-super
+    title: Lost super
+    depth: 1
+    seed: how-super-works
+    include: true
+    effective_fy: "n/a"
+    topic: super_basics
+    persona: Sam
+    eval_question: Q012
+
+  - url: https://moneysmart.gov.au/how-super-works/consolidating-super-funds
+    title: Combining your super funds
+    depth: 1
+    seed: how-super-works
+    include: true
+    effective_fy: "n/a"
+    topic: super_basics
+    persona: Sam
+    eval_question: Q012, Q013
+    note: Primary source for "is it a problem to have multiple accounts"
+      (Q013) and pairs with find-lost-super for Q012.
+
+  - url: https://moneysmart.gov.au/how-super-works/tax-and-super
+    title: How super is taxed
+    depth: 1
+    seed: how-super-works
+    include: true
+    effective_fy: "n/a"
+    topic: super_basics
+    persona: Sam
+    note: Background only, not directly mapped to an eval question. Useful
+      context for contribution-related questions; demote to false if it
+      turns out to crowd retrieval against the ATO contributions pages.
+
+  - url: https://moneysmart.gov.au/how-super-works/types-of-super-funds
+    title: Types of super funds
+    depth: 1
+    seed: how-super-works
+    include: true
+    effective_fy: "n/a"
+    topic: super_basics
+    persona: Sam
+    note: General literacy, not in current eval set but a natural Sam
+      question ("what kind of fund do I have").
+
+  # --- Super: depth 1, out of scope ---
+
+  - url: https://moneysmart.gov.au/how-super-works/what-is-payday-super
+    title: What is Payday Super
+    depth: 1
+    seed: how-super-works
+    include: false
+    effective_fy: "n/a"
+    topic: out_of_scope
+    note: Employer payment-timing mechanics, not a Sam/Priya question.
+
+  - url: https://moneysmart.gov.au/how-super-works/defined-benefit-super-explained
+    title: Defined benefit super explained
+    depth: 1
+    seed: how-super-works
+    include: false
+    effective_fy: "n/a"
+    topic: out_of_scope
+    note: Rare fund type, out of scope per PROJECT.md.
+
+  - url: https://moneysmart.gov.au/how-super-works/self-managed-super-fund-smsf
+    title: Self-managed super fund (SMSF)
+    depth: 1
+    seed: how-super-works
+    include: false
+    effective_fy: "n/a"
+    topic: out_of_scope
+    note: SMSFs explicitly excluded in PROJECT.md section 2.
+
+  - url: https://moneysmart.gov.au/how-super-works/stapled-super-fund
+    title: Stapled super
+    depth: 1
+    seed: how-super-works
+    include: false
+    effective_fy: "n/a"
+    topic: out_of_scope
+    note: Changing-jobs mechanic, not in the current eval set. Low cost to
+      add later if wanted - borderline, left off for now.
+
+  - url: https://moneysmart.gov.au/how-super-works/getting-your-super
+    title: Get your super
+    depth: 1
+    seed: how-super-works
+    include: false
+    effective_fy: "n/a"
+    topic: out_of_scope
+    note: Retirement-age access, out of scope for Sam/Priya.
+
+  - url: https://moneysmart.gov.au/how-super-works/when-you-can-access-your-super-early
+    title: Access your super early
+    depth: 1
+    seed: how-super-works
+    include: false
+    effective_fy: "n/a"
+    topic: out_of_scope
+    note: >-
+      Overlaps with the ATO early-access-to-super page already captured
+      in discovered_super.yaml (include: true there). Keeping only one
+      source per topic to avoid duplicate near-identical chunks competing
+      in retrieval - ATO is the more authoritative source for this topic.
+
+  - url: https://moneysmart.gov.au/how-super-works/superannuation-calculator
+    title: Superannuation calculator
+    depth: 1
+    seed: how-super-works
+    include: false
+    effective_fy: "n/a"
+    topic: out_of_scope
+    note: Interactive tool, not ingestable text content.
+
+  - url: https://moneysmart.gov.au/how-super-works/who-gets-your-super-if-you-die
+    title: Who gets your super if you die
+    depth: 1
+    seed: how-super-works
+    include: false
+    effective_fy: "n/a"
+    topic: out_of_scope
+    note: Out of scope per PROJECT.md section 2.
+
+  - url: https://moneysmart.gov.au/how-super-works/claiming-a-super-death-benefit
+    title: Claiming a super death benefit
+    depth: 1
+    seed: how-super-works
+    include: false
+    effective_fy: "n/a"
+    topic: out_of_scope
+    note: Out of scope per PROJECT.md section 2.
+
+  # --- Home buying: depth 1, in scope ---
+
+  - url: https://moneysmart.gov.au/saving/save-for-a-house-deposit
+    title: Save for a house deposit
+    depth: 1
+    seed: buying-a-house
+    include: true
+    effective_fy: "n/a"
+    topic: home_buying
+    persona: Priya
+    eval_question: Q015
+    note: Primary source for deposit-size question. Also likely covers the
+      20%-to-avoid-LMI threshold - check whether this duplicates or
+      complements the LMI glossary entry below.
+
+  - url: https://moneysmart.gov.au/saving/ways-to-buy-a-home-sooner
+    title: Ways to buy a home sooner
+    depth: 1
+    seed: buying-a-house
+    include: true
+    effective_fy: "n/a"
+    topic: home_buying
+    persona: Priya
+    eval_question: Q024
+    note: Covers alternatives to a full deposit (guarantor schemes, smaller
+      deposits). Secondary source for Q024 (FHSS vs cash) - gives the
+      comparison answer something to compare FHSS against beyond just
+      "a savings account."
+
+  - url: https://moneysmart.gov.au/glossary/lenders-mortgage-insurance-lmi
+    title: Lenders mortgage insurance (LMI) - glossary entry
+    depth: 1
+    seed: buying-a-house
+    include: true
+    effective_fy: "n/a"
+    topic: home_buying
+    persona: Priya
+    eval_question: Q014
+    note: "CAUTION: this is a short glossary definition, not a full article.
+      Confirmed it is the only LMI content in this section - the
+      choosing-a-home-loan page does not mention LMI at all. If this entry
+      is too thin to properly answer Q014 (when LMI applies, how it's
+      calculated), the eval will surface that as a low-faithfulness or
+      low-relevance score, which is itself a useful finding to write up
+      rather than a problem to hide. Q034 (calculating an actual LMI
+      premium) almost certainly has no source here - likely stays a
+      method-explanation rather than a real calculation, as flagged earlier."
+
+  - url: https://moneysmart.gov.au/home-loans/mortgage-offset-accounts
+    title: Mortgage offset accounts
+    depth: 2
+    linked_from: choosing-a-home-loan
+    include: true
+    effective_fy: "n/a"
+    topic: home_buying
+    persona: Priya
+    eval_question: Q016
+    note: Dedicated page, good depth. Primary source for the offset half
+      of Q016.
+
+  - url: https://moneysmart.gov.au/glossary/redraw-facility
+    title: Redraw facility - glossary entry
+    depth: 2
+    linked_from: choosing-a-home-loan
+    include: true
+    effective_fy: "n/a"
+    topic: home_buying
+    persona: Priya
+    eval_question: Q016
+    note: "No standalone redraw article exists on this site - only this
+      glossary entry. Paired with mortgage-offset-accounts for Q16.
+      Same caution as LMI above: glossary-depth content may not be enough
+      for a good answer on its own."
+
+  - url: https://moneysmart.gov.au/home-loans/choosing-a-home-loan
+    title: Choosing a home loan
+    depth: 1
+    seed: buying-a-house
+    include: true
+    effective_fy: "n/a"
+    topic: home_buying
+    persona: Priya
+    note: General loan-comparison literacy. Contains the offset/redraw
+      mention that led to the two pages above - keep this page too since
+      it has the concrete worked example ($50k offset on $750k loan).
+
+  - url: https://moneysmart.gov.au/home-loans/mortgage-calculator
+    title: Mortgage calculator
+    depth: 1
+    seed: buying-a-house
+    include: false
+    effective_fy: "n/a"
+    topic: out_of_scope
+    note: Interactive tool, not ingestable text content. This is also the
+      likely home for a repayment-impact calculation (Q033) - if it exposes
+      a usable formula or API, revisit; otherwise Q033 stays a Python
+      amortisation calculation rather than a retrieved fact.
+
+  # --- Home buying: depth 1, out of scope ---
+
+  - url: https://moneysmart.gov.au/budgeting/how-to-do-a-budget
+    title: Do a budget
+    depth: 1
+    seed: buying-a-house
+    include: false
+    effective_fy: "n/a"
+    topic: out_of_scope
+    note: General budgeting, not specific to home buying or Priya's
+      eval questions.
+
+  - url: https://moneysmart.gov.au/managing-debt/credit-scores-and-credit-reports
+    title: Credit scores and credit reports
+    depth: 1
+    seed: buying-a-house
+    include: false
+    effective_fy: "n/a"
+    topic: out_of_scope
+    note: Not in current eval set. Could become relevant for a borrowing-
+      capacity question later.
+
+  - url: https://moneysmart.gov.au/online-safety/using-comparison-websites
+    title: Using comparison websites
+    depth: 1
+    seed: buying-a-house
+    include: false
+    effective_fy: "n/a"
+    topic: out_of_scope
+    note: Consumer-safety advice, not financial content.
+
+  - url: https://moneysmart.gov.au/home-loans/using-a-mortgage-broker
+    title: Using a mortgage broker
+    depth: 1
+    seed: buying-a-house
+    include: false
+    effective_fy: "n/a"
+    topic: out_of_scope
+    note: Process/service guidance, not in current eval set.
+
+  - url: https://moneysmart.gov.au/glossary/buyer-advocate
+    title: Buyer advocate - glossary entry
+    depth: 1
+    seed: buying-a-house
+    include: false
+    effective_fy: "n/a"
+    topic: out_of_scope
+
+  - url: https://moneysmart.gov.au/glossary/conveyancer
+    title: Conveyancer - glossary entry
+    depth: 1
+    seed: buying-a-house
+    include: false
+    effective_fy: "n/a"
+    topic: out_of_scope
+
+  - url: https://moneysmart.gov.au/home-insurance
+    title: Home insurance
+    depth: 1
+    seed: buying-a-house
+    include: false
+    effective_fy: "n/a"
+    topic: out_of_scope
+    note: Not in scope - insurance is excluded per PROJECT.md section 2
+      (insurance inside super), and home/contents insurance was never
+      in scope to begin with.
+
+  - url: https://moneysmart.gov.au/home-insurance/home-underinsurance
+    title: Underinsurance - what it is and how to avoid it
+    depth: 1
+    seed: buying-a-house
+    include: false
+    effective_fy: "n/a"
+    topic: out_of_scope
+
+  - url: https://moneysmart.gov.au/home-loans/pay-off-your-mortgage-faster
+    title: Pay off your mortgage faster
+    depth: 1
+    seed: buying-a-house
+    include: false
+    effective_fy: "n/a"
+    topic: out_of_scope
+    note: Not in current eval set. Plausible future Priya/Dan-crossover
+      question - revisit if scope widens.
+
+  - url: https://moneysmart.gov.au/home-loans/interest-only-home-loans
+    title: Interest-only home loans
+    depth: 2
+    linked_from: choosing-a-home-loan
+    include: false
+    effective_fy: "n/a"
+    topic: out_of_scope
+    note: Not a first-home-buyer topic typically.
+
+# --- ATO individual tax rates (found this session, not MoneySmart but
+# logged here since it closes out the remaining calculation-question gap) ---
+
+  - url: https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents
+    title: Individual income tax rates (residents)
+    depth: n/a
+    seed: https://www.ato.gov.au/individuals-and-families/your-tax-return
+      (via Tools > Tax rates and codes - NOT a content-area link, found
+      through the site-wide tools menu)
+    include: true
+    effective_fy: "2026-27"
+    section_policy: current_fy_only   # page also holds unlinked tables back to 1983-84
+    topic: income_tax
+    persona: Both
+    eval_question: Q030, Q031
+    note: "CONFIRMED CURRENT. Resident tax rates 2026-27 table verified
+      2026-10-15: $0-18,200 nil; $18,201-45,000 15c/$1 over 18,200;
+      $45,001-135,000 $4,020 + 30c/$1 over 45,000; $135,001-190,000
+      $31,020 + 37c/$1 over 135,000; $190,001+ $51,370 + 45c/$1 over
+      190,000. IMPORTANT: these rates EXCLUDE the 2% Medicare levy. The
+      calculation tool for Q030/Q031 must add the levy separately or the
+      marginal rate used in the salary-sacrifice comparison will be
+      understated. Page also holds unlinked historical tables back to
+      1983-84 in-page - do not accidentally ingest those as current."
+
+# --- Summary: remaining gaps after this file ---
+#
+# Closed this session: ATO tax rates, MoneySmart super basics/fees/
+# investment options/lost-super/consolidation, MoneySmart home buying
+# deposit/LMI/offset/redraw.
+#
+# Still open:
+#   - RBA cash rate and SoMP (Q017-Q020, Q025) - deliberately deferred,
+#     see PROJECT.md section 6 near-duplicate risk.
+#   - Super fund PDSs (Q021-Q023) - deliberately deferred, PDF table
+#     extraction is a separate pipeline.
+#   - Q033 (repayment impact of a rate rise) and Q034 (LMI premium on a
+#     specific purchase) likely have NO retrievable source in this corpus.
+#     Decide: implement as pure calculation tools with no retrieval step,
+#     or downgrade to "explains the method" responses. Flagged three times
+#     now across sessions - resolve before building the calculation node.

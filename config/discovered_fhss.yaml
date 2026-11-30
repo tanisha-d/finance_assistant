@@ -1,0 +1,219 @@
+# First Home Super Saver (FHSS) scheme.
+#
+# Located at: .../super/withdrawing-and-using-your-super/early-access-to-super/
+#             first-home-super-saver-scheme
+#
+# This section sits under "early access to super", three hops from the top
+# super seed:
+#   /super -> withdrawing-and-using-your-super -> early-access-to-super
+#          -> first-home-super-saver-scheme -> [these 9 pages]
+#
+# Seed directly at the FHSS hub URL with --depth 1 to reach all 9 children
+# in one hop, same pattern as the caps-limits-and-tax hub in discovered_super.yaml.
+#
+# REVIEW BEFORE INGESTING: effective_fy is TODO on every row.
+
+crawled_on: "2026-10-15"
+seeds:
+  - https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme
+
+# Parent pages, for context on where this sits (not themselves re-ingested
+# here - early-access-to-super is already in discovered_super.yaml, flagged
+# include: true as a Sam page covering hardship/compassionate access).
+
+parent_pages:
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super
+    title: Early access to super
+    note: Hub page. Links to compassionate grounds, terminal medical condition,
+      severe financial hardship, FHSS, tax on super benefits, military
+      invalidity pensions, illegal early access. Only FHSS is in scope for
+      Priya; the hardship/compassionate pages are already flagged for Sam
+      in discovered_super.yaml. Tax-on-benefits, military pensions and
+      illegal-access pages are out of scope - not included below.
+
+pages:
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/about-the-fhss-scheme
+    title: About the FHSS scheme
+    depth: 1
+    include: true
+    effective_fy: TODO
+    topic: first_home_super_saver
+    persona: Priya
+    note: Overview page - likely best source for Q006 if release amounts are
+      summarised here, otherwise see about-fhss-release-amounts below.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/is-the-fhss-scheme-right-for-me
+    title: Is the FHSS scheme right for me?
+    depth: 1
+    include: true
+    effective_fy: TODO
+    topic: first_home_super_saver
+    persona: Priya
+    eval_question: Q024
+    note: Directly answers "how does FHSS compare to other options" framing -
+      covers tax, property purchase impact, and interaction with other
+      government schemes. Primary source for Q024.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/eligibility-for-the-fhss-scheme
+    title: Eligibility for the FHSS scheme
+    depth: 1
+    include: true
+    effective_fy: TODO
+    topic: first_home_super_saver
+    persona: Priya
+    eval_question: Q008
+    note: Primary source for "am I still eligible if I've owned property before" -
+      though see fhss-eligibility-when-you-lost-your-property-due-to-hardship
+      below, which may be the more precise match for that specific framing.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/about-your-contributions
+    title: About your contributions
+    depth: 1
+    include: true
+    effective_fy: TODO
+    topic: first_home_super_saver
+    persona: Priya
+    eval_question: Q009
+    note: Covers eligible/ineligible contributions - needed for the salary-
+      sacrifice-for-FHSS taxation question. May need pairing with the
+      concessional contributions cap page (discovered_super.yaml) since
+      Q009 is tagged multihop.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/about-fhss-release-amounts
+    title: About FHSS release amounts
+    depth: 1
+    include: true
+    effective_fy: TODO
+    topic: first_home_super_saver
+    persona: Priya
+    eval_question: Q006
+    note: Primary source for "how much can I withdraw under FHSS" - maximum
+      release amounts. Tagged freshness in the eval set, so confirm this
+      page states the amount clearly and dates it.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount
+    title: When you want to release your FHSS amount
+    depth: 1
+    include: true
+    effective_fy: TODO
+    topic: first_home_super_saver
+    persona: Priya
+    eval_question: Q007
+    note: >-
+      "5 steps to releasing FHSS amounts" - the hub for the cleanest genuine
+      multihop process in the corpus. NOTE: this page is only an intro plus
+      navigation cards; the steps are the five child pages listed below. A single page describing a
+      sequential process is still one retrieval hop for the document, but
+      answering "steps and timing end to end" well requires the generation
+      step to track an ordered process rather than return disconnected
+      chunks - good test case for chunk-size/overlap tuning.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-1-request-a-fhss-determination
+    title: "Step 1: Request a FHSS determination"
+    depth: 2
+    include: true
+    effective_fy: TODO
+    topic: first_home_super_saver
+    persona: Priya
+    eval_question: Q007
+    note: >-
+      Child of the "5 steps" hub page. The hub itself is only an intro plus
+      navigation cards, so the step content lives here. Added after Q007
+      retrieval was found to have no step text indexed.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-2-requesting-the-release-of-your-super-savings
+    title: "Step 2: Requesting the release of your super savings"
+    depth: 2
+    include: true
+    effective_fy: TODO
+    topic: first_home_super_saver
+    persona: Priya
+    eval_question: Q007
+    note: >-
+      Child of the "5 steps" hub page. The hub itself is only an intro plus
+      navigation cards, so the step content lives here. Added after Q007
+      retrieval was found to have no step text indexed.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-3-signing-a-contract-for-a-home-and-notifying-us
+    title: "Step 3: Signing a contract for a home and notifying us"
+    depth: 2
+    include: true
+    effective_fy: TODO
+    topic: first_home_super_saver
+    persona: Priya
+    eval_question: Q007
+    note: >-
+      Child of the "5 steps" hub page. The hub itself is only an intro plus
+      navigation cards, so the step content lives here. Added after Q007
+      retrieval was found to have no step text indexed.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-4-receiving-your-fhss-amount
+    title: "Step 4: Receiving your FHSS amount"
+    depth: 2
+    include: true
+    effective_fy: TODO
+    topic: first_home_super_saver
+    persona: Priya
+    eval_question: Q007
+    note: >-
+      Child of the "5 steps" hub page. The hub itself is only an intro plus
+      navigation cards, so the step content lives here. Added after Q007
+      retrieval was found to have no step text indexed.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-5-completing-your-tax-return
+    title: "Step 5: Completing your tax return"
+    depth: 2
+    include: true
+    effective_fy: TODO
+    topic: first_home_super_saver
+    persona: Priya
+    eval_question: Q007
+    note: >-
+      Child of the "5 steps" hub page. The hub itself is only an intro plus
+      navigation cards, so the step content lives here. Added after Q007
+      retrieval was found to have no step text indexed.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/fhss-eligibility-when-you-lost-your-property-due-to-hardship
+    title: FHSS eligibility when you lost your property due to hardship
+    depth: 1
+    include: false
+    effective_fy: TODO
+    topic: out_of_scope
+    note: Edge case (prior property lost to hardship) - not in Priya's
+      persona as scoped in PROJECT.md. Flip to true if Q008's reference
+      answer needs this nuance.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/previous-unsuccessful-fhss-scheme-requests
+    title: Previous unsuccessful FHSS scheme requests
+    depth: 1
+    include: false
+    effective_fy: TODO
+    topic: out_of_scope
+    note: Procedural edge case about re-applying after a law change. Not in
+      the eval set, not a typical Priya question.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/fhss-tax-assessment
+    title: FHSS tax assessment
+    depth: 1
+    include: true
+    effective_fy: TODO
+    topic: first_home_super_saver
+    persona: Priya
+    eval_question: Q009
+    note: Covers tax on released amounts and post-release requirements -
+      likely the better second source (paired with about-your-contributions)
+      for Q009's "how is the released amount taxed" question.
+
+# --- Summary: eval question coverage after this file ---
+#
+# Q006 (release amount)         -> about-fhss-release-amounts
+# Q007 (steps and timing)       -> when-you-want-to-release-your-fhss-amount
+# Q008 (eligibility w/ prior property) -> eligibility-for-the-fhss-scheme
+#                                         (+ hardship page if nuance needed)
+# Q009 (taxation of salary-sacrificed release) -> about-your-contributions
+#                                         + fhss-tax-assessment
+#                                         + concessional cap (discovered_super.yaml)
+# Q024 (FHSS vs holding cash)   -> is-the-fhss-scheme-right-for-me
+#
+# All five FHSS/Priya eval questions now have a mapped source. No remaining
+# gaps for this persona's core question set.

@@ -1,0 +1,27 @@
+# Secrets
+.env
+
+# Vector store - rebuilt from ingestion. For deployment it is committed as a
+# versioned artifact (see PROJECT.md section 8).
+chroma_db/
+
+# Raw fetched documents
+data/raw/*
+!data/raw/.gitkeep
+
+# NOTE: data/rba/ is deliberately NOT ignored. The scheduled workflow commits
+# RBA snapshots there; they are the record of every rate decision observed.
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# Generated chunks - rebuilt by ingest.run
+data/processed/*
+!data/processed/.gitkeep

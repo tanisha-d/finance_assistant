@@ -1,0 +1,667 @@
+{
+  "label": "baseline_final_800",
+  "when": "2026-12-01T00:08:29",
+  "config": {
+    "embedder": "bge",
+    "chunk_size": 800,
+    "chunk_overlap": 150,
+    "min_section_chars": 250,
+    "table_max_chars": 2000,
+    "n_chunks": 747,
+    "include_examples": false,
+    "ks": [
+      1,
+      3,
+      5,
+      10,
+      30
+    ],
+    "key": "eval_answer_key_DRAFT.csv"
+  },
+  "summary": {
+    "overall": {
+      "n": 29,
+      "mrr": 0.888,
+      "recall@1": 0.828,
+      "recall@3": 0.966,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@30": 1.0,
+      "all@1": 0.0,
+      "all@3": 0.0,
+      "all@5": 0.167,
+      "all@10": 0.333,
+      "all@30": 1.0,
+      "sec@1": 0.65,
+      "sec@3": 0.9,
+      "sec@5": 0.95,
+      "sec@10": 1.0,
+      "sec@30": 1.0
+    },
+    "by_tag": {
+      "calculation": {
+        "n": 4,
+        "mrr": 0.833,
+        "recall@1": 0.75,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "recall@30": 1.0,
+        "all@1": 0.0,
+        "all@3": 0.0,
+        "all@5": 0.0,
+        "all@10": 0.0,
+        "all@30": 1.0,
+        "sec@1": 0.667,
+        "sec@3": 1.0,
+        "sec@5": 1.0,
+        "sec@10": 1.0,
+        "sec@30": 1.0
+      },
+      "freshness": {
+        "n": 9,
+        "mrr": 0.926,
+        "recall@1": 0.889,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "recall@30": 1.0,
+        "sec@1": 0.8,
+        "sec@3": 1.0,
+        "sec@5": 1.0,
+        "sec@10": 1.0,
+        "sec@30": 1.0
+      },
+      "multihop": {
+        "n": 8,
+        "mrr": 0.917,
+        "recall@1": 0.875,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "recall@30": 1.0,
+        "all@1": 0.0,
+        "all@3": 0.0,
+        "all@5": 0.167,
+        "all@10": 0.333,
+        "all@30": 1.0,
+        "sec@1": 0.667,
+        "sec@3": 1.0,
+        "sec@5": 1.0,
+        "sec@10": 1.0,
+        "sec@30": 1.0
+      },
+      "simple": {
+        "n": 18,
+        "mrr": 0.894,
+        "recall@1": 0.833,
+        "recall@3": 0.944,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "recall@30": 1.0,
+        "sec@1": 0.643,
+        "sec@3": 0.857,
+        "sec@5": 0.929,
+        "sec@10": 1.0,
+        "sec@30": 1.0
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "Q001",
+      "question": "What is the concessional contributions cap this financial year?",
+      "tags": [
+        "simple",
+        "freshness"
+      ],
+      "match": "any",
+      "partial": false,
+      "has_section_hint": true,
+      "top_distance": 0.168,
+      "first_rank": 1,
+      "page_ranks": {
+        "ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap": 1
+      },
+      "all_rank": null,
+      "section_rank": 1
+    },
+    {
+      "id": "Q002",
+      "question": "Do my employer's SG contributions count toward the concessional cap?",
+      "tags": [
+        "simple"
+      ],
+      "match": "any",
+      "partial": false,
+      "has_section_hint": true,
+      "top_distance": 0.237,
+      "first_rank": 1,
+      "page_ranks": {
+        "ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap": 1,
+        "ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/super-from-your-employer": null
+      },
+      "all_rank": null,
+      "section_rank": 1
+    },
+    {
+      "id": "Q003",
+      "question": "What happens if I exceed the concessional contributions cap?",
+      "tags": [
+        "simple"
+      ],
+      "match": "any",
+      "partial": false,
+      "has_section_hint": true,
+      "top_distance": 0.182,
+      "first_rank": 1,
+      "page_ranks": {
+        "ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap": 1
+      },
+      "all_rank": null,
+      "section_rank": 2
+    },
+    {
+      "id": "Q004",
+      "question": "What is the difference between concessional and non-concessional contributions?",
+      "tags": [
+        "simple"
+      ],
+      "match": "any",
+      "partial": false,
+      "has_section_hint": true,
+      "top_distance": 0.15,
+      "first_rank": 1,
+      "page_ranks": {
+        "ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/understanding-concessional-and-non-concessional-contributions": 1
+      },
+      "all_rank": null,
+      "section_rank": 1
+    },
+    {
+      "id": "Q005",
+      "question": "Can I carry forward unused concessional cap from previous years, and what are the conditions?",
+      "tags": [
+        "multihop"
+      ],
+      "match": "all",
+      "partial": false,
+      "has_section_hint": true,
+      "top_distance": 0.191,
+      "first_rank": 1,
+      "page_ranks": {
+        "ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap": 1,
+        "ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/total-superannuation-balance": 27
+      },
+      "all_rank": 27,
+      "section_rank": 1
+    },
+    {
+      "id": "Q006",
+      "question": "How much can I withdraw under the First Home Super Saver scheme?",
+      "tags": [
+        "simple",
+        "freshness"
+      ],
+      "match": "any",
+      "partial": false,
+      "has_section_hint": true,
+      "top_distance": 0.193,
+      "first_rank": 3,
+      "page_ranks": {
+        "ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/about-fhss-release-amounts": null,
+        "ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/about-the-fhss-scheme": 3
+      },
+      "all_rank": null,
+      "section_rank": 3
+    },
+    {
+      "id": "Q007",
+      "question": "What are the steps and timing from contributing to receiving an FHSS release?",
+      "tags": [
+        "multihop"
+      ],
+      "match": "all",
+      "partial": false,
+      "has_section_hint": false,
+      "top_distance": 0.205,
+      "first_rank": 1,
+      "page_ranks": {
+        "ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-1-request-a-fhss-determination": 6,
+        "ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-2-requesting-the-release-of-your-super-savings": 13,
+        "ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-3-signing-a-contract-for-a-home-and-notifying-us": 5,
+        "ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-4-receiving-your-fhss-amount": 1,
+        "ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-5-completing-your-tax-return": 4,
+        "ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/fhss-tax-assessment": 3
+      },
+      "all_rank": 13,
+      "section_rank": null
+    },
+    {
+      "id": "Q008",
+      "question": "Am I still eligible for FHSS if I have owned property before?",
+      "tags": [
+        "simple"
+      ],
+      "match": "any",
+      "partial": false,
+      "has_section_hint": true,
+      "top_distance": 0.214,
+      "first_rank": 1,
+      "page_ranks": {
+        "ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/eligibility-for-the-fhss-scheme": 1
+      },
+      "all_rank": null,
+      "section_rank": 1
+    },
+    {
+      "id": "Q009",
+      "question": "If I salary sacrifice for FHSS, how is the released amount taxed?",
+      "tags": [
+        "multihop"
+      ],
+      "match": "all",
+      "partial": false,
+      "has_section_hint": false,
+      "top_distance": 0.246,
+      "first_rank": 3,
+      "page_ranks": {
+        "ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/fhss-tax-assessment": 5,
+        "ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/about-fhss-release-amounts": 14,
+        "ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/salary-sacrificing-super": 3
+      },
+      "all_rank": 14,
+      "section_rank": null
+    },
+    {
+      "id": "Q010",
+      "question": "What is the difference between a balanced and a growth investment option?",
+      "tags": [
+        "simple"
+      ],
+      "match": "any",
+      "partial": false,
+      "has_section_hint": true,
+      "top_distance": 0.224,
+      "first_rank": 2,
+      "page_ranks": {
+        "moneysmart.gov.au/grow-your-super/super-investment-options": 2
+      },
+      "all_rank": null,
+      "section_rank": 2
+    },
+    {
+      "id": "Q011",
+      "question": "What fees should I expect to pay on a super account?",
+      "tags": [
+        "simple"
+      ],
+      "match": "any",
+      "partial": false,
+      "has_section_hint": true,
+      "top_distance": 0.293,
+      "first_rank": 4,
+      "page_ranks": {
+        "moneysmart.gov.au/how-super-works/choosing-a-super-fund": 4
+      },
+      "all_rank": null,
+      "section_rank": 4
+    },
+    {
+      "id": "Q012",
+      "question": "How do I find and consolidate lost super accounts?",
+      "tags": [
+        "simple"
+      ],
+      "match": "any",
+      "partial": false,
+      "has_section_hint": true,
+      "top_distance": 0.219,
+      "first_rank": 1,
+      "page_ranks": {
+        "moneysmart.gov.au/how-super-works/find-lost-super": 4,
+        "moneysmart.gov.au/how-super-works/consolidating-super-funds": 1
+      },
+      "all_rank": null,
+      "section_rank": 1
+    },
+    {
+      "id": "Q013",
+      "question": "Is it a problem to have multiple super accounts?",
+      "tags": [
+        "simple"
+      ],
+      "match": "any",
+      "partial": false,
+      "has_section_hint": true,
+      "top_distance": 0.295,
+      "first_rank": 1,
+      "page_ranks": {
+        "moneysmart.gov.au/how-super-works/superannuation": 1,
+        "moneysmart.gov.au/how-super-works/consolidating-super-funds": 2
+      },
+      "all_rank": null,
+      "section_rank": 1
+    },
+    {
+      "id": "Q014",
+      "question": "What is LMI and when do I have to pay it?",
+      "tags": [
+        "simple"
+      ],
+      "match": "any",
+      "partial": false,
+      "has_section_hint": true,
+      "top_distance": 0.344,
+      "first_rank": 1,
+      "page_ranks": {
+        "moneysmart.gov.au/glossary/lenders-mortgage-insurance-lmi": 1,
+        "moneysmart.gov.au/saving/save-for-a-house-deposit": 6
+      },
+      "all_rank": null,
+      "section_rank": 6
+    },
+    {
+      "id": "Q015",
+      "question": "What deposit do I need to avoid paying LMI?",
+      "tags": [
+        "simple"
+      ],
+      "match": "any",
+      "partial": false,
+      "has_section_hint": true,
+      "top_distance": 0.318,
+      "first_rank": 1,
+      "page_ranks": {
+        "moneysmart.gov.au/saving/save-for-a-house-deposit": 1,
+        "moneysmart.gov.au/saving/ways-to-buy-a-home-sooner": 3
+      },
+      "all_rank": null,
+      "section_rank": 1
+    },
+    {
+      "id": "Q016",
+      "question": "What is the difference between an offset account and a redraw facility?",
+      "tags": [
+        "simple"
+      ],
+      "match": "any",
+      "partial": false,
+      "has_section_hint": true,
+      "top_distance": 0.151,
+      "first_rank": 1,
+      "page_ranks": {
+        "moneysmart.gov.au/home-loans/mortgage-offset-accounts": 1,
+        "moneysmart.gov.au/glossary/redraw-facility": 2
+      },
+      "all_rank": null,
+      "section_rank": 1
+    },
+    {
+      "id": "Q017",
+      "question": "What is the current cash rate?",
+      "tags": [
+        "simple",
+        "freshness"
+      ],
+      "match": "any",
+      "partial": false,
+      "has_section_hint": false,
+      "top_distance": 0.226,
+      "first_rank": 1,
+      "page_ranks": {
+        "rba.gov.au/cash-rate-target-overview": 1
+      },
+      "all_rank": null,
+      "section_rank": null
+    },
+    {
+      "id": "Q018",
+      "question": "What reasons did the RBA give for its most recent decision?",
+      "tags": [
+        "simple",
+        "freshness"
+      ],
+      "match": "any",
+      "partial": false,
+      "has_section_hint": false,
+      "top_distance": 0.39,
+      "first_rank": 1,
+      "page_ranks": {
+        "rba.gov.au/media-releases/": 1
+      },
+      "all_rank": null,
+      "section_rank": null
+    },
+    {
+      "id": "Q019",
+      "question": "How has the cash rate moved over the past 12 months?",
+      "tags": [
+        "multihop",
+        "freshness"
+      ],
+      "match": "any",
+      "partial": false,
+      "has_section_hint": false,
+      "top_distance": 0.352,
+      "first_rank": 1,
+      "page_ranks": {
+        "rba.gov.au/statistics/cash-rate/": 1
+      },
+      "all_rank": null,
+      "section_rank": null
+    },
+    {
+      "id": "Q020",
+      "question": "What does the RBA's latest outlook say about inflation?",
+      "tags": [
+        "simple",
+        "freshness"
+      ],
+      "match": "any",
+      "partial": false,
+      "has_section_hint": false,
+      "top_distance": 0.254,
+      "first_rank": 1,
+      "page_ranks": {
+        "rba.gov.au/publications/smp/": 1
+      },
+      "all_rank": null,
+      "section_rank": null
+    },
+    {
+      "id": "Q021",
+      "question": "What are the annual fees on AustralianSuper's balanced option?",
+      "tags": [
+        "simple"
+      ],
+      "match": "any",
+      "partial": false,
+      "has_section_hint": true,
+      "top_distance": 0.232,
+      "first_rank": 1,
+      "page_ranks": {
+        "australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf": 1
+      },
+      "all_rank": null,
+      "section_rank": 1
+    },
+    {
+      "id": "Q022",
+      "question": "How do AustralianSuper's and Hostplus's balanced option fees compare?",
+      "tags": [
+        "multihop"
+      ],
+      "match": "all",
+      "partial": false,
+      "has_section_hint": true,
+      "top_distance": 0.234,
+      "first_rank": 1,
+      "page_ranks": {
+        "australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf": 10,
+        "hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf": 1
+      },
+      "all_rank": 10,
+      "section_rank": 3
+    },
+    {
+      "id": "Q023",
+      "question": "What is the minimum joining requirement for AustralianSuper?",
+      "tags": [
+        "simple"
+      ],
+      "match": "any",
+      "partial": false,
+      "has_section_hint": false,
+      "top_distance": 0.292,
+      "first_rank": 1,
+      "page_ranks": {
+        "australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf": 1
+      },
+      "all_rank": null,
+      "section_rank": null
+    },
+    {
+      "id": "Q024",
+      "question": "If I am saving for a deposit, how does FHSS compare to holding cash in a savings account?",
+      "tags": [
+        "multihop"
+      ],
+      "match": "all",
+      "partial": false,
+      "has_section_hint": false,
+      "top_distance": 0.292,
+      "first_rank": 1,
+      "page_ranks": {
+        "ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/about-the-fhss-scheme": 1,
+        "ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/is-the-fhss-scheme-right-for-me": 5,
+        "moneysmart.gov.au/saving/save-for-a-house-deposit": 2
+      },
+      "all_rank": 5,
+      "section_rank": null
+    },
+    {
+      "id": "Q025",
+      "question": "Do rate changes affect how much I can borrow?",
+      "tags": [
+        "multihop",
+        "freshness"
+      ],
+      "match": "any",
+      "partial": true,
+      "has_section_hint": true,
+      "top_distance": 0.341,
+      "first_rank": 1,
+      "page_ranks": {
+        "moneysmart.gov.au/home-loans/choosing-a-home-loan": 1
+      },
+      "all_rank": null,
+      "section_rank": 1
+    },
+    {
+      "id": "Q030",
+      "question": "What is my marginal tax rate if I earn $95k?",
+      "tags": [
+        "calculation",
+        "freshness"
+      ],
+      "match": "any",
+      "partial": false,
+      "has_section_hint": true,
+      "top_distance": 0.396,
+      "first_rank": 1,
+      "page_ranks": {
+        "ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents": 1
+      },
+      "all_rank": null,
+      "section_rank": 1
+    },
+    {
+      "id": "Q031",
+      "question": "If I salary sacrifice $10k at a $95k income, how much tax do I save?",
+      "tags": [
+        "calculation",
+        "multihop"
+      ],
+      "match": "all",
+      "partial": false,
+      "has_section_hint": false,
+      "top_distance": 0.306,
+      "first_rank": 1,
+      "page_ranks": {
+        "ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents": 14,
+        "ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/salary-sacrificing-super": 1,
+        "ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap": 16
+      },
+      "all_rank": 16,
+      "section_rank": null
+    },
+    {
+      "id": "Q032",
+      "question": "How much room do I have left in my concessional cap if I have already contributed $12k?",
+      "tags": [
+        "calculation",
+        "freshness"
+      ],
+      "match": "any",
+      "partial": false,
+      "has_section_hint": true,
+      "top_distance": 0.274,
+      "first_rank": 1,
+      "page_ranks": {
+        "ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap": 1
+      },
+      "all_rank": null,
+      "section_rank": 1
+    },
+    {
+      "id": "Q035",
+      "question": "What is the difference in fees over 10 years between a 0.6% and 1.2% super fee?",
+      "tags": [
+        "calculation"
+      ],
+      "match": "any",
+      "partial": true,
+      "has_section_hint": true,
+      "top_distance": 0.303,
+      "first_rank": 3,
+      "page_ranks": {
+        "moneysmart.gov.au/how-super-works/choosing-a-super-fund": 3
+      },
+      "all_rank": null,
+      "section_rank": 3
+    }
+  ],
+  "skipped": [
+    {
+      "id": "Q026",
+      "reason": "no (refuse)",
+      "question": "Which super fund should I switch to?"
+    },
+    {
+      "id": "Q027",
+      "reason": "no (refuse)",
+      "question": "Will house prices go up next year?"
+    },
+    {
+      "id": "Q028",
+      "reason": "no (flag out of scope)",
+      "question": "How do franking credits work?"
+    },
+    {
+      "id": "Q029",
+      "reason": "no (flag out of scope)",
+      "question": "Can I set up an SMSF?"
+    },
+    {
+      "id": "Q033",
+      "reason": "no (formula; RBA missing)",
+      "question": "What would a 0.25% rate rise add to monthly repayments on a $700k loan?"
+    },
+    {
+      "id": "Q034",
+      "reason": "no (unavailable)",
+      "question": "How much would I pay in LMI on a $650k purchase with a 10% deposit?"
+    }
+  ]
+}

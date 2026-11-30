@@ -1,0 +1,36 @@
+# Super fund product disclosure statements (PDFs). Fund A / Fund B in the eval set.
+#
+# Chosen because both publish a direct accumulation-plan PDF and both have a
+# Balanced / MySuper option, which is what Q021-Q023 ask about. Out of scope per
+# PROJECT.md section 2: income streams, pensions, insurance guides, defined benefit.
+#
+# `fund` becomes the chunk `source` and is prefixed onto the title, so the fund
+# name is in every chunk header (needed to tell the two funds apart in Q022).
+# Direct PDF links come from Downloads/australian_super_pds_links.csv.
+# Check each fund's website terms before re-fetching at scale.
+
+pages:
+  - url: https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf
+    title: AustralianSuper Plan (Accumulation) PDS
+    fund: AustralianSuper
+    include: true
+    effective_fy: TODO
+    topic: super_fees_and_investment_options
+    persona: Sam
+    eval_question: Q021;Q022;Q023
+    skip_sections:                 # application forms at the end of the PDF: noise for retrieval
+      - Forms to open and set up your account
+    note: >-
+      Fund A. Check whether the full fees table is in this PDF or in a separate
+      fees and costs guide; if separate, add that PDF here too.
+
+  - url: https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf
+    title: Hostplus Superannuation and Personal Super PDS
+    fund: Hostplus
+    include: true
+    effective_fy: TODO
+    topic: super_fees_and_investment_options
+    persona: Sam
+    eval_question: Q022
+    note: >-
+      Fund B, for the two-fund comparison in Q022. Same fees-guide caveat as Fund A.

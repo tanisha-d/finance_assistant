@@ -1,0 +1,191 @@
+# Discovered via manual depth-2 traversal, 2026-10-15.
+# Equivalent to: python -m ingest.crawl \
+#   --url https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land \
+#   --depth 2
+#
+# REVIEW BEFORE INGESTING. See scope note at the bottom of this file.
+# `include` defaults to false here because this whole section sits outside the
+# scope defined in PROJECT.md section 2.
+
+crawled_on: "2026-10-15"
+seeds:
+  - https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land
+
+pages:
+  - url: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land
+    title: Property and land
+    depth: 0
+    linked_from: null
+    include: false
+    effective_fy: TODO
+    topic: property_investment
+    page_modified: "2026-06-21"
+
+  - url: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/residential-rental-properties
+    title: Residential rental properties
+    depth: 1
+    linked_from: property-and-land
+    include: false
+    effective_fy: TODO
+    topic: property_investment
+    page_modified: "2026-06-21"
+
+  - url: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/holiday-homes
+    title: Holiday homes
+    depth: 1
+    linked_from: property-and-land
+    include: false
+    effective_fy: TODO
+    topic: property_investment
+    page_modified: "2026-05-21"
+
+  - url: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/land-vacant-land-and-subdividing
+    title: Vacant land and subdividing
+    depth: 1
+    linked_from: property-and-land
+    include: false
+    effective_fy: TODO
+    topic: property_investment
+    page_modified: "2026-06-21"
+
+  # --- under Residential rental properties ---
+
+  - url: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/residential-rental-properties/what-to-consider-before-buying-a-rental-property
+    title: What to consider before buying a rental property
+    depth: 2
+    linked_from: residential-rental-properties
+    include: false
+    effective_fy: TODO
+    topic: property_investment
+
+  - url: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/residential-rental-properties/owning-and-renting-a-property-or-holiday-home
+    title: Owning and renting a property or holiday home
+    depth: 2
+    linked_from: residential-rental-properties
+    include: false
+    effective_fy: TODO
+    topic: property_investment
+
+  - url: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/residential-rental-properties/rental-income-you-must-declare
+    title: Rental income you must declare
+    depth: 2
+    linked_from: residential-rental-properties
+    include: false
+    effective_fy: TODO
+    topic: property_investment
+
+  - url: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/residential-rental-properties/rental-expenses
+    title: Rental expenses
+    depth: 2
+    linked_from: residential-rental-properties
+    include: false
+    effective_fy: TODO
+    topic: property_investment
+
+  - url: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/residential-rental-properties/deductions-for-a-rental-property-that-isnt-a-holiday-home
+    title: Deductions for a rental property that isn't a holiday home
+    depth: 2
+    linked_from: residential-rental-properties
+    include: false
+    effective_fy: TODO
+    topic: property_investment
+
+  - url: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/residential-rental-properties/rental-property-as-investment-or-business
+    title: Rental property as investment or business
+    depth: 2
+    linked_from: residential-rental-properties
+    include: false
+    effective_fy: TODO
+    topic: property_investment
+
+  - url: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/residential-rental-properties/records-for-rental-properties-and-holiday-homes
+    title: Records for rental properties and holiday homes
+    depth: 2
+    linked_from: residential-rental-properties
+    include: false
+    effective_fy: TODO
+    topic: property_investment
+
+  - url: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/residential-rental-properties/rental-affordability-schemes
+    title: Rental affordability schemes
+    depth: 2
+    linked_from: residential-rental-properties
+    include: false
+    effective_fy: TODO
+    topic: property_investment
+
+  # --- under Holiday homes ---
+
+  - url: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/holiday-homes/holiday-apartments-in-commercial-residential-properties
+    title: Holiday apartments in commercial residential properties
+    depth: 2
+    linked_from: holiday-homes
+    include: false
+    effective_fy: TODO
+    topic: property_investment
+
+  # --- under Vacant land and subdividing ---
+
+  - url: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/land-vacant-land-and-subdividing/deductions-for-vacant-land
+    title: Deductions for vacant land after 1 July 2019
+    depth: 2
+    linked_from: land-vacant-land-and-subdividing
+    include: false
+    effective_fy: TODO
+    topic: property_investment
+
+  - url: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/land-vacant-land-and-subdividing/vacant-land-before-1-july-2019
+    title: Vacant land before 1 July 2019
+    depth: 2
+    linked_from: land-vacant-land-and-subdividing
+    include: false
+    effective_fy: TODO
+    topic: property_investment
+    note: Historical rules. Superseded content is a freshness hazard - if ingested,
+      it must be clearly dated or it will surface alongside current guidance.
+
+  - url: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/land-vacant-land-and-subdividing/subdividing-land
+    title: Subdividing land
+    depth: 2
+    linked_from: land-vacant-land-and-subdividing
+    include: false
+    effective_fy: TODO
+    topic: property_investment
+
+  - url: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/land-vacant-land-and-subdividing/victorian-windfall-gains-tax
+    title: Victorian windfall gains tax
+    depth: 2
+    linked_from: land-vacant-land-and-subdividing
+    include: false
+    effective_fy: TODO
+    topic: property_investment
+    note: State-specific (VIC). Out of scope for a nationally-framed assistant
+      unless jurisdiction handling is added.
+
+# Cross-links out of the section. The crawler's prefix restriction drops these.
+# Listed for reference; seed their own sections if any are wanted.
+out_of_prefix_links:
+  - https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/tax-time/tax-time-toolkits/tax-time-toolkit-for-investors
+  - https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/property-and-capital-gains-tax/cgt-when-selling-your-rental-property
+  - https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/property-and-capital-gains-tax/keeping-records-for-property
+  - https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/sharing-economy-and-tax
+  - https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/sharing-economy-and-tax/renting-out-all-or-part-of-your-home
+  # Legal database rulings (TR 2026/1, PCG 2026/2, PCG 2026/3) also linked;
+  # excluded by pattern as they are technical rulings, not consumer guidance.
+
+# --- SCOPE NOTE -------------------------------------------------------------
+#
+# This entire section is investment-property and landlord tax content: rental
+# income, deductions, subdivision, CGT on sale.
+#
+# PROJECT.md section 2 scopes the assistant to two personas - Sam (super
+# basics) and Priya (first home deposit and FHSS) - and explicitly excludes
+# capital gains tax strategy. Neither persona owns an investment property.
+#
+# Ingesting this would add a third, unscoped persona (the property investor)
+# and pull retrieval toward landlord deductions on queries about home buying,
+# which is a realistic way to degrade recall on the questions that matter.
+#
+# Keep `include: false` unless the project scope is deliberately widened,
+# which would mean new personas, new eval questions, and a corpus roughly
+# doubling in size.

@@ -1,0 +1,33 @@
+# Orchestration
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-community>=0.3.0
+langchain-text-splitters>=0.3.0
+langgraph>=0.2.0
+
+# Embeddings and vector store
+langchain-huggingface>=0.1.0
+langchain-chroma>=0.1.4
+sentence-transformers>=3.0.0
+chromadb>=0.5.0
+
+# Retrieval
+rank-bm25>=0.2.2
+
+# Ingestion
+requests>=2.32.0
+beautifulsoup4>=4.12.0
+lxml>=5.0.0
+pypdf>=5.0.0
+pdfplumber>=0.11.0
+pyyaml>=6.0
+
+# Evaluation
+pandas>=2.2.0
+ragas>=0.2.0
+
+# UI
+streamlit>=1.39.0
+
+# Config
+python-dotenv>=1.0.0

@@ -1,0 +1,365 @@
+# Discovered via manual traversal of the ATO super section, 2026-10-15.
+# Seed: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super
+#
+# IMPORTANT STRUCTURE NOTE: the cap pages sit at depth 4 from the top-level
+# super seed (/super -> growing-and-keeping-track -> caps-limits-and-tax ->
+# concessional-contributions-cap). A depth-2 crawl from the top seed will
+# NOT reach them. Seed directly at the caps-limits-and-tax hub (depth 2 below)
+# with --depth 1 to pick up all nine children in one hop.
+#
+# REVIEW BEFORE INGESTING: effective_fy is TODO on every row - read each page
+# and set it before this is used for ingestion.
+
+crawled_on: "2026-10-15"
+seeds:
+  - https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super
+
+pages:
+  # --- depth 1: top-level super seed ---
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/what-is-super
+    title: What is super
+    depth: 1
+    include: true
+    effective_fy: TODO
+    topic: super_basics
+    persona: Sam
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/choosing-a-super-fund
+    title: Choosing a super fund
+    depth: 1
+    include: true
+    effective_fy: TODO
+    topic: super_basics
+    persona: Sam
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super
+    title: Growing and keeping track of your super
+    depth: 1
+    include: true
+    effective_fy: TODO
+    topic: super_contributions
+    persona: Sam
+    note: Hub page. Its children are listed below under depth 2/3.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super
+    title: Withdrawing and using your super
+    depth: 1
+    include: true
+    effective_fy: TODO
+    topic: super_withdrawal
+    persona: Sam
+    note: Hub page. Only "Super withdrawal options" and "Early access to super"
+      are in scope - see depth 2 children below.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/foreign-super-funds
+    title: Foreign super funds
+    depth: 1
+    include: false
+    effective_fy: TODO
+    topic: out_of_scope
+    note: Out of scope per PROJECT.md section 2.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/temporary-residents-and-superannuation
+    title: Temporary residents and superannuation
+    depth: 1
+    include: false
+    effective_fy: TODO
+    topic: out_of_scope
+    note: Out of scope - neither Sam nor Priya is a temporary resident.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/superannuation-and-relationship-breakdown
+    title: Superannuation and relationship breakdown
+    depth: 1
+    include: false
+    effective_fy: TODO
+    topic: out_of_scope
+    note: Out of scope per PROJECT.md section 2.
+
+  # --- depth 2: under growing-and-keeping-track-of-your-super ---
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/super-and-planning-for-retirement
+    title: Super and planning for retirement
+    depth: 2
+    linked_from: growing-and-keeping-track-of-your-super
+    include: false
+    effective_fy: TODO
+    topic: out_of_scope
+    note: Retirement planning is out of scope for Sam/Priya personas.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/growing-your-super
+    title: Growing your super
+    depth: 2
+    linked_from: growing-and-keeping-track-of-your-super
+    include: true
+    effective_fy: TODO
+    topic: super_contributions
+    persona: Sam
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/super-from-your-employer
+    title: Super from your employer
+    depth: 2
+    linked_from: growing-and-keeping-track-of-your-super
+    include: true
+    effective_fy: TODO
+    topic: super_contributions
+    persona: Sam
+    note: Covers the SG rate - needed alongside the concessional cap page for Q002.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/unpaid-super-from-your-employer
+    title: Unpaid super from your employer
+    depth: 2
+    linked_from: growing-and-keeping-track-of-your-super
+    include: false
+    effective_fy: TODO
+    topic: out_of_scope
+    note: Dispute/compliance process, not in either persona's question set.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super
+    title: How to save more in your super
+    depth: 2
+    linked_from: growing-and-keeping-track-of-your-super
+    include: true
+    effective_fy: TODO
+    topic: super_contributions
+    persona: Priya
+    note: Hub. Only "Salary sacrificing super" is in scope - see depth 3 below.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions
+    title: Caps limits and tax on super contributions
+    depth: 2
+    linked_from: growing-and-keeping-track-of-your-super
+    include: true
+    effective_fy: TODO
+    topic: super_contributions
+    persona: Sam
+    note: Hub page for Q001-Q005, Q032. Seed directly here with --depth 1 to
+      reach all nine children in one hop - see depth 3 below.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/keeping-track-of-your-super
+    title: Keeping track of your super
+    depth: 2
+    linked_from: growing-and-keeping-track-of-your-super
+    include: true
+    effective_fy: n/a
+    topic: super_basics
+    persona: Sam
+    note: Covers finding/consolidating lost accounts - source for Q012.
+
+  # --- depth 3: under caps-limits-and-tax-on-super-contributions ---
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/understanding-concessional-and-non-concessional-contributions
+    title: Understanding concessional and non-concessional contributions
+    depth: 3
+    linked_from: caps-limits-and-tax-on-super-contributions
+    include: true
+    effective_fy: TODO
+    topic: super_contributions
+    persona: Sam
+    eval_question: Q004
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap
+    title: Concessional contributions cap
+    depth: 3
+    linked_from: caps-limits-and-tax-on-super-contributions
+    include: true
+    effective_fy: TODO
+    topic: super_contributions
+    persona: Sam
+    eval_question: Q001, Q002, Q003, Q032
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/non-concessional-contributions-cap
+    title: Non-concessional contributions cap
+    depth: 3
+    linked_from: caps-limits-and-tax-on-super-contributions
+    include: true
+    effective_fy: TODO
+    topic: super_contributions
+    persona: Sam
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/total-superannuation-balance
+    title: Total superannuation balance
+    depth: 3
+    linked_from: caps-limits-and-tax-on-super-contributions
+    include: true
+    effective_fy: TODO
+    topic: super_contributions
+    persona: Sam
+    eval_question: Q005
+    note: Second hop for the carry-forward eligibility question - genuine
+      multihop test case.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/restrictions-on-voluntary-contributions
+    title: Restrictions on voluntary contributions
+    depth: 3
+    linked_from: caps-limits-and-tax-on-super-contributions
+    include: true
+    effective_fy: TODO
+    topic: super_contributions
+    persona: Sam
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/getting-advice-or-correcting-a-mistake-if-you-think-we-got-it-wrong
+    title: Getting advice or correcting a mistake if you think we got it wrong
+    depth: 3
+    linked_from: caps-limits-and-tax-on-super-contributions
+    include: false
+    effective_fy: TODO
+    topic: out_of_scope
+    note: Dispute process, not a Sam/Priya question.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/division-293-tax-on-concessional-contributions-by-high-income-earners
+    title: Division 293 tax on concessional contributions by high-income earners
+    depth: 3
+    linked_from: caps-limits-and-tax-on-super-contributions
+    include: false
+    effective_fy: TODO
+    topic: out_of_scope
+    note: Applies above $250k income - outside Sam/Priya income range assumed
+      in PROJECT.md personas.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/super-contributions-to-defined-benefit-and-constitutionally-protected-funds
+    title: Super contributions to defined benefit and constitutionally protected funds
+    depth: 3
+    linked_from: caps-limits-and-tax-on-super-contributions
+    include: false
+    effective_fy: TODO
+    topic: out_of_scope
+    note: Niche fund type, out of scope.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/division-296-tax
+    title: Division 296 tax
+    depth: 3
+    linked_from: caps-limits-and-tax-on-super-contributions
+    include: false
+    effective_fy: TODO
+    topic: out_of_scope
+    note: Applies to large super balances - out of scope for personas.
+
+  # --- depth 3: under how-to-save-more-in-your-super ---
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/options-for-adding-to-your-super
+    title: Options for adding to your super
+    depth: 3
+    linked_from: how-to-save-more-in-your-super
+    include: true
+    effective_fy: TODO
+    topic: super_contributions
+    persona: Priya
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/salary-sacrificing-super
+    title: Salary sacrificing super
+    depth: 3
+    linked_from: how-to-save-more-in-your-super
+    include: true
+    effective_fy: TODO
+    topic: super_contributions
+    persona: Priya
+    eval_question: Q031
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/personal-super-contributions
+    title: Personal super contributions
+    depth: 3
+    linked_from: how-to-save-more-in-your-super
+    include: false
+    effective_fy: TODO
+    topic: super_contributions
+    note: Not needed for current eval set; low cost to add later if wanted.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/spouse-super-contributions
+    title: Spouse super contributions
+    depth: 3
+    linked_from: how-to-save-more-in-your-super
+    include: false
+    effective_fy: TODO
+    topic: out_of_scope
+    note: Not in either persona's question set.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/government-super-contributions
+    title: Government super contributions
+    depth: 3
+    linked_from: how-to-save-more-in-your-super
+    include: false
+    effective_fy: TODO
+    topic: out_of_scope
+    note: Could become relevant if co-contribution questions are added later;
+      off for now.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/downsizer-super-contributions
+    title: Downsizer super contributions
+    depth: 3
+    linked_from: how-to-save-more-in-your-super
+    include: false
+    effective_fy: TODO
+    topic: out_of_scope
+    note: Downsizer scheme targets retirees selling a home - Mel's persona,
+      not Sam/Priya. Out of scope per PROJECT.md.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/re-contributing-covid-19-early-release-super-withdrawals
+    title: Re-contributing COVID-19 early release super withdrawals
+    depth: 3
+    linked_from: how-to-save-more-in-your-super
+    include: false
+    effective_fy: TODO
+    topic: out_of_scope
+    note: Historical, narrow scheme. Out of scope.
+
+  # --- depth 2: under withdrawing-and-using-your-super ---
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/super-withdrawal-options
+    title: Super withdrawal options
+    depth: 2
+    linked_from: withdrawing-and-using-your-super
+    include: true
+    effective_fy: TODO
+    topic: super_withdrawal
+    persona: Sam
+    note: Conditions of release - general literacy, not in current eval set
+      but a natural Sam question.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/retirement-withdrawal-lump-sum-or-income-stream
+    title: Retirement withdrawal - lump sum or income stream
+    depth: 2
+    linked_from: withdrawing-and-using-your-super
+    include: false
+    effective_fy: TODO
+    topic: out_of_scope
+    note: Retirement-stage content, out of scope for Sam/Priya.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/relaxed-commutation-rules-for-legacy-retirement-products
+    title: Relaxed commutation rules for legacy retirement products
+    depth: 2
+    linked_from: withdrawing-and-using-your-super
+    include: false
+    effective_fy: TODO
+    topic: out_of_scope
+    note: Legacy retirement products, out of scope.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/superannuation-death-benefits
+    title: Superannuation death benefits
+    depth: 2
+    linked_from: withdrawing-and-using-your-super
+    include: false
+    effective_fy: TODO
+    topic: out_of_scope
+    note: Out of scope per PROJECT.md section 2.
+
+  - url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super
+    title: Early access to super
+    depth: 2
+    linked_from: withdrawing-and-using-your-super
+    include: true
+    effective_fy: TODO
+    topic: super_withdrawal
+    persona: Sam
+    note: Compassionate/hardship early access. Borderline but plausibly a
+      Sam question ("can I access my super early"). Flip to false if you'd
+      rather keep the corpus tighter.
+
+# --- GAP: First Home Super Saver scheme ---
+#
+# FHSS does NOT live under this /super seed. Checked "withdrawing-and-using-
+# your-super" and "how-to-save-more-in-your-super" - neither links to it.
+# It needs its own seed (likely under a housing-related ATO path, or the
+# standalone FHSS section). Q006-Q009 and Q024 have no source until this
+# is found and traversed.
+fhss_status: NOT YET LOCATED - separate seed required

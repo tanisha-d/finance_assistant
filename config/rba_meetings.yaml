@@ -1,0 +1,38 @@
+# RBA Monetary Policy Board decision dates.
+#
+# Source: https://www.rba.gov.au/schedules-events/board-meeting-schedules.html
+# (checked 2026-10-15). The RBA publishes two-day meetings; the decision is
+# announced at 2.30pm Sydney time on the SECOND day.
+#
+# Evidence for "second day" in 2026: the 11 Aug and 29 Sep board-minutes pages
+# are dated on the second day, and the RBA front page gives 3 Nov 2026,
+# 2.30pm as the next update. 2027 dates assume the same pattern - re-check
+# once the 2027 decision pages exist.
+#
+# The watcher also trusts the "next update" date printed on the page itself,
+# so a rescheduled meeting is picked up even if this file is stale. It logs a
+# warning when the two disagree - fix this file when you see it.
+
+source_url: https://www.rba.gov.au/schedules-events/board-meeting-schedules.html
+timezone: Australia/Sydney
+announcement_time: "14:30"
+
+decision_dates:
+  # 2026
+  - 2026-02-03
+  - 2026-03-17
+  - 2026-05-05
+  - 2026-06-16
+  - 2026-08-11
+  - 2026-09-29
+  - 2026-11-03
+  - 2026-12-08
+  # 2027
+  - 2027-02-09
+  - 2027-03-23
+  - 2027-05-04
+  - 2027-06-22
+  - 2027-08-10
+  - 2027-09-28
+  - 2027-11-02
+  - 2027-12-14

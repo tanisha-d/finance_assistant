@@ -1,0 +1,164 @@
+# Source registry.
+#
+# Every document the system can retrieve from is listed here explicitly.
+# Curated over crawled: ATO and MoneySmart link out to large volumes of
+# out-of-scope material (SMSFs, business tax, retirement income streams),
+# and maintaining exclusion rules costs more than maintaining this list.
+#
+# `discovery: manual`  -> use the `pages` list verbatim
+# `discovery: crawl`   -> not yet implemented; reserved for RBA, where
+#                         monthly releases follow a predictable URL pattern
+#
+# `effective_fy` is set per page AFTER READING IT. Never assume. The freshness
+# evaluation depends on this field being honest.
+
+sources:
+
+  ato_super:
+    name: ATO
+    doc_type: regulator_guidance
+    discovery: manual
+    topic: super_contributions
+    # Annual reset on 1 July - re-ingest each financial year.
+    update_cadence: annual
+    pages:
+      - url: "TODO"
+        section_hint: "Concessional contributions cap"
+        effective_fy: "TODO"
+      - url: "TODO"
+        section_hint: "Non-concessional contributions cap"
+        effective_fy: "TODO"
+      - url: "TODO"
+        section_hint: "Carry-forward unused concessional contributions"
+        effective_fy: "TODO"
+      - url: "TODO"
+        section_hint: "Excess concessional contributions"
+        effective_fy: "TODO"
+
+  ato_fhss:
+    name: ATO
+    doc_type: regulator_guidance
+    discovery: manual
+    topic: first_home_super_saver
+    update_cadence: annual
+    pages:
+      - url: "TODO"
+        section_hint: "First home super saver scheme overview"
+        effective_fy: "TODO"
+      - url: "TODO"
+        section_hint: "FHSS eligibility"
+        effective_fy: "TODO"
+      - url: "TODO"
+        section_hint: "FHSS releasing your savings"
+        effective_fy: "TODO"
+
+  ato_tax_rates:
+    name: ATO
+    doc_type: regulator_guidance
+    discovery: manual
+    topic: income_tax
+    update_cadence: annual
+    pages:
+      - url: "TODO"
+        section_hint: "Individual income tax rates"
+        effective_fy: "TODO"
+
+  moneysmart_super:
+    name: ASIC MoneySmart
+    doc_type: consumer_guidance
+    discovery: manual
+    topic: super_basics
+    update_cadence: irregular
+    pages:
+      - url: "TODO"
+        section_hint: "How super works"
+        effective_fy: "n/a"
+      - url: "TODO"
+        section_hint: "Super investment options"
+        effective_fy: "n/a"
+      - url: "TODO"
+        section_hint: "Super fees"
+        effective_fy: "n/a"
+      - url: "TODO"
+        section_hint: "Consolidating super accounts"
+        effective_fy: "n/a"
+
+  moneysmart_home:
+    name: ASIC MoneySmart
+    doc_type: consumer_guidance
+    discovery: manual
+    topic: home_buying
+    update_cadence: irregular
+    pages:
+      - url: "TODO"
+        section_hint: "Lenders mortgage insurance"
+        effective_fy: "n/a"
+      - url: "TODO"
+        section_hint: "Offset and redraw"
+        effective_fy: "n/a"
+      - url: "TODO"
+        section_hint: "Saving for a home deposit"
+        effective_fy: "n/a"
+
+  rba_cash_rate:
+    name: RBA
+    doc_type: central_bank
+    # Monthly cadence and predictable URLs make this the one source where
+    # crawling is worth implementing later.
+    discovery: watcher            # not crawled: see ingest/rba_watch.py
+    topic: monetary_policy
+    update_cadence: "8 per year, after each Board decision (config/rba_meetings.yaml)"
+    # Near-duplicate risk: successive snapshots/statements are textually
+    # similar and will crowd top-k results. Defence: superseded chunks are
+    # kept but flagged is_current=False, and retrieval filters on it.
+    pages:
+      # Scraped automatically after each decision (GitHub Actions). Covers the
+      # cash rate, its effective date and the next decision date ONLY.
+      - url: "https://www.rba.gov.au/cash-rate-target-overview.html"
+        section_hint: "Cash rate target (current value)"
+        effective_fy: "set per snapshot from the page's effective date"
+      # History of target changes (Q019). Stable URL.
+      - url: "https://www.rba.gov.au/statistics/cash-rate/"
+        section_hint: "Cash rate target history"
+        effective_fy: "set from the table's effective dates"
+
+      # The entries below get a new URL each release. ingest/rba_latest.py keeps
+      # entries tagged `latest:` current. Listed here only: not yet ingested.
+      - url: "https://www.rba.gov.au/media-releases/2026/mr-26-30.html"
+        section_hint: "Decision statement, 3 Nov 2026"
+        effective_fy: "2026-27"
+        latest: decision_statement
+
+      - url: "https://www.rba.gov.au/publications/smp/2026/nov/overview.html"
+        section_hint: "Statement on Monetary Policy, Nov 2026: overview"
+        effective_fy: "2026-27"
+        latest: smp_overview
+
+      - url: "https://www.rba.gov.au/publications/smp/2026/nov/outlook.html"
+        section_hint: "Statement on Monetary Policy, Nov 2026: outlook"
+        effective_fy: "2026-27"
+        latest: smp_outlook
+
+  super_pds:
+    name: Super fund PDS
+    doc_type: product_disclosure
+    discovery: manual
+    topic: super_products
+    update_cadence: annual
+    # PDFs with fee tables. Expect table extraction to be the hard part.
+    pages:
+      - url: "TODO"
+        section_hint: "Fund A - fees and costs"
+        effective_fy: "TODO"
+      - url: "TODO"
+        section_hint: "Fund B - fees and costs"
+        effective_fy: "TODO"
+
+# Out of scope. Recorded so the boundary is explicit rather than implied.
+excluded_topics:
+  - self_managed_super_funds
+  - franking_credits
+  - capital_gains_tax_strategy
+  - age_pension_means_testing
+  - insurance_inside_super
+  - business_and_employer_obligations

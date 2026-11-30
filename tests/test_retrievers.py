@@ -1,0 +1,58 @@
+from datetime import date
+from pathlib import Path
+
+from eval.baseline_split import build_recursive_chunks, flatten
+from ingest.extract import extract_page
+from ingest.run import index_chunks, process_html
+from rag.embeddings import HashingEmbeddings
+from rag.retrievers import KeywordIndex, fuse, hybrid_search, tokenize
+from rag.store import open_collection
+
+FIX = Path(__file__).parent / "fixtures"
+TODAY = date(2026, 10, 15)
+URL = "https://www.ato.gov.au/x/concessional-contributions-cap"
+ENTRY = {"url": URL, "effective_fy": "TODO", "topic": "super_contributions", "persona": "Sam"}
+
+
+def html():
+    return (FIX / "ato_concessional_cap.html").read_text(encoding="utf-8")
+
+
+def test_tokenize_joins_thousands_and_drops_stopwords():
+    assert tokenize("What is the cap of $32,500 in 2026-27?") == ["cap", "32500", "2026", "27"]
+
+
+def test_fuse_rewards_agreement_between_rankings():
+    assert fuse([["a", "b", "c"], ["c", "b", "d"]])[:3] == ["c", "b", "a"]
+    assert fuse([["a"], []]) == ["a"]
+
+
+def test_keyword_and_hybrid_search_exclude_examples(tmp_path):
+    emb = HashingEmbeddings()
+    coll = open_collection(tmp_path / "chroma", name="retr_test", reset=True)
+    chunks, _ = process_html(html(), ENTRY, TODAY)
+    assert any(c.metadata["is_example"] for c in chunks)
+    index_chunks(chunks, emb, coll)
+    keywords = KeywordIndex(coll)
+
+    for hits in (keywords.search("concessional contributions cap 32,500", 20),
+                 hybrid_search(coll, emb, keywords, "concessional contributions cap 32,500", 20)):
+        assert hits and not any(m["is_example"] for _, m, _ in hits)
+        ids = [m["chunk_id"] for _, m, _ in hits]
+        assert len(ids) == len(set(ids))
+    assert "$32,500" in keywords.search("32500", 1)[0][0]
+    assert keywords.search("zzzunknownword", 5) == []
+
+
+def test_recursive_baseline_keeps_headings_and_drops_examples():
+    page = extract_page(html(), URL)
+    text, starts, sections = flatten(page)
+    assert starts == sorted(starts) and len(starts) == len(sections)
+    assert "Sam’s" not in text
+    heading = next(s for s in sections if s).split(" > ")[0]
+    assert heading in text
+    chunks = build_recursive_chunks(page, ENTRY, TODAY, title_header=True)
+    assert chunks and all(c.text.startswith(page.title + "\n") for c in chunks)
+    assert all(not c.metadata["is_example"] and c.metadata["url"] == URL for c in chunks)
+    assert len({c.id for c in chunks}) == len(chunks)
+    assert max(len(c.text) for c in build_recursive_chunks(page, ENTRY, TODAY)) <= 800

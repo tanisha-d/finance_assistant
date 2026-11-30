@@ -3,6 +3,7 @@ Retrieval eval harness (PROJECT.md section 6): recall@k and MRR against an answe
 
     python -m eval.harness --label baseline
     python -m eval.harness --label chunk400 --embedder bge --ks 1 3 5 10 30
+    python -m eval.harness --label hybrid --retriever hybrid      # or bm25; default dense
     python -m eval.harness --compare eval/results/A.json eval/results/B.json
 
 For every scoreable question it retrieves the top K_MAX chunks, finds where the
@@ -131,7 +132,7 @@ def run(rows: list[dict], search_fn, ks: list[int]) -> tuple[list[dict], list[di
         scored.append({"id": r["id"], "question": r["question"], "tags": r["tags"], "match": r["match"],
                        "partial": r["scoreable"].lower().startswith("partial"),
                        "has_section_hint": bool(r["source_section_hint"].strip()),
-                       "top_distance": round(hits[0][2], 3) if hits else None, **s})
+                       "top_distance": round(hits[0][2], 3) if hits and hits[0][2] is not None else None, **s})
     return scored, skipped
 
 
@@ -181,6 +182,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--key", type=Path, default=DEFAULT_KEY)
     ap.add_argument("--persist-dir", type=Path, default=PERSIST_DIR)
     ap.add_argument("--ids", nargs="*")
+    ap.add_argument("--retriever", default="dense", choices=["dense", "bm25", "hybrid"])
     ap.add_argument("--include-examples", action="store_true",
                     help="also retrieve worked-example chunks (excluded by default)")
     ap.add_argument("--no-save", action="store_true")
@@ -190,15 +192,25 @@ def main(argv: list[str] | None = None) -> int:
         compare(*args.compare)
         return 0
 
-    from eval.smoke import search
     from rag.embeddings import get_embeddings
+    from rag.retrievers import KeywordIndex, dense_search, hybrid_search
     from rag.store import open_collection
     coll, emb = open_collection(args.persist_dir), get_embeddings(args.embedder)
     rows = load_questions(key_path=args.key)
     if args.ids:
         rows = [r for r in rows if r["id"] in args.ids]
     ks = sorted(set(args.ks))
-    scored, skipped = run(rows, lambda q, k: search(coll, emb, q, k, args.include_examples), ks)
+    if args.retriever == "dense":
+        def search_fn(q, k):
+            return dense_search(coll, emb, q, k, args.include_examples)
+    else:
+        keywords = KeywordIndex(coll, args.include_examples)
+        if args.retriever == "bm25":
+            search_fn = keywords.search
+        else:
+            def search_fn(q, k):
+                return hybrid_search(coll, emb, keywords, q, k, args.include_examples)
+    scored, skipped = run(rows, search_fn, ks)
     if args.embedder == "hash":
         print("WARNING: --embedder hash has no semantic understanding; these scores only prove the plumbing.")
     summary = report(scored, skipped, ks)
@@ -208,7 +220,7 @@ def main(argv: list[str] | None = None) -> int:
         out = RESULTS_DIR / f"{datetime.now():%Y%m%d-%H%M%S}_{args.label}.json"
         out.write_text(json.dumps({
             "label": args.label, "when": datetime.now().isoformat(timespec="seconds"),
-            "config": {"embedder": args.embedder, "chunk_size": CHUNK_SIZE, "chunk_overlap": CHUNK_OVERLAP,
+            "config": {"embedder": args.embedder, "retriever": args.retriever, "chunk_size": CHUNK_SIZE, "chunk_overlap": CHUNK_OVERLAP,
                        "min_section_chars": MIN_SECTION_CHARS, "table_max_chars": TABLE_MAX_CHARS,
                        "n_chunks": coll.count(), "include_examples": args.include_examples, "ks": ks, "key": str(args.key.name)},
             "summary": summary, "questions": scored, "skipped": skipped}, indent=2), encoding="utf-8")

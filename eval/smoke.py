@@ -14,17 +14,8 @@ from pathlib import Path
 
 from rag.config import EVAL_PATH, PERSIST_DIR
 from rag.embeddings import get_embeddings
+from rag.retrievers import dense_search as search
 from rag.store import open_collection
-
-
-def search(coll, embedder, question: str, k: int = 5, include_examples: bool = False):
-    """Worked examples are excluded by default: their figures are illustrative, never the rule."""
-    where = {"is_current": True}
-    if not include_examples:
-        where = {"$and": [where, {"is_example": False}]}
-    res = coll.query(query_embeddings=[embedder.embed_query(question)], n_results=k,
-                     where=where, include=["documents", "metadatas", "distances"])
-    return list(zip(res["documents"][0], res["metadatas"][0], res["distances"][0]))
 
 
 def main():

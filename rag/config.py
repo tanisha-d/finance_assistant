@@ -32,7 +32,7 @@ COLLECTION = "au_finance"
 CHUNK_SIZE = 800
 CHUNK_OVERLAP = 150
 MIN_SECTION_CHARS = 250    # smaller sibling sections are merged into the next one
-TABLE_MAX_CHARS = 2000     # tables up to this size stay in a single chunk
+TABLE_MAX_CHARS = 1000     # tables up to this size stay in a single chunk
 
 # --- Retrieval --------------------------------------------------------------
 

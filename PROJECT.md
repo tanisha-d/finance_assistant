@@ -560,7 +560,7 @@ Known limits, to check against the first real PDS: two-column layouts are read a
 
 ### Chunking: methods considered and what we chose
 
-Chunk size is measured in **characters** (not tokens). 800 chars is roughly 150-200 tokens; BGE truncates at 512 tokens (~2,000 chars), so text chunks sit well under the limit. If anything the risk is chunks being too *small* (a rule split from its condition), not too big.
+Chunk size is measured in **characters** (not tokens). 800 chars is roughly 150-200 tokens; BGE truncates at 512 tokens (~2,000 chars of prose, but only ~1,100 for dense number tables; see E5), so text chunks sit well under the limit. If anything the risk is chunks being too *small* (a rule split from its condition), not too big.
 
 | Method | How it splits | Strength | Weakness |
 |---|---|---|---|
@@ -581,7 +581,7 @@ Chunk size is measured in **characters** (not tokens). 800 chars is roughly 150-
 3. A sentence ending in ":" stays with its list.
 4. Sections under 250 chars merge forward (no stub chunks).
 5. Paragraphs pack greedily to ~800 chars; only a single over-long paragraph is split mid-text, on sentence boundaries, with 150 chars of overlap.
-6. Tables stay whole up to 2,000 chars; larger ones split by row with the caption repeated. Rows render as `Column: value | Column: value` so a row stands alone.
+6. Tables stay whole up to 1,000 chars (2,000 until E5); larger ones split by row with the caption repeated. Rows render as `Column: value | Column: value` so a row stands alone.
 7. Every chunk carries `Page title > Section path` as a header line, plus `effective_fy` and `fy_mentions`.
 
 **Experiments to run (offline ablations, recall@k by question tag):**
@@ -672,3 +672,43 @@ Same pages, BGE-base, dense only, examples excluded, 29 questions. `CHUNK_SIZE`,
 **Decision: keep 800.** 400 is worse on recall@1, section hits and multihop coverage (more chunks per page compete for the same k). 1600 gains one question at rank 1 but loses recall@3/@5, and Q011 drops out of the top 30. MRR differences are within one-question noise, so this rejects the other two sizes more than it proves 800 optimal.
 
 **Follow-ups:** some table chunks at 800 exceed the embedder's 512-token limit and are truncated (try a lower `TABLE_MAX_CHARS` alone); `all@k` is low at every size, so multihop needs decomposition or hybrid search, not chunk size; plain `RecursiveCharacterTextSplitter` control still to run.
+
+### E5 (2026-12-01): table size limit alone
+
+`TABLE_MAX_CHARS` only; 800 / 150 / 250 unchanged. Temporary indexes, dense, 29 questions.
+
+| `TABLE_MAX_CHARS` | Chunks | Chunks over 512 tokens | MRR | recall@1 | sec@1 |
+|---|---|---|---|---|---|
+| 2000 | 747 | 10 | 0.888 | 0.828 | 0.65 |
+| 1500 | 759 | 2 | 0.888 | 0.828 | 0.65 |
+| 1000 | 785 | 0 | 0.888 | 0.828 | 0.65 |
+
+Every question had the same first-hit, all-pages and section rank in all three runs. **Decision: 1000.** No measured retrieval cost, and no text is cut off by the embedder. The key does not test figures deep inside long tables, so it cannot show a gain either. Real index rebuilt (`dense_800_t1000` reproduces the scores); this is the baseline for E6 and E7.
+
+### E6 (2026-12-01): keyword and hybrid retrieval
+
+`rag/retrievers.py`: BM25 (`rank_bm25`, small stopword list), and hybrid = Reciprocal Rank Fusion of dense and BM25 (constant 60, 50 candidates each, equal weight). Standard values, not tuned. `python -m eval.harness --retriever dense|bm25|hybrid`.
+
+| Retriever | MRR | recall@1 | recall@5 | all@5 | all@10 | sec@5 |
+|---|---|---|---|---|---|---|
+| dense | 0.888 | 0.828 | 1.000 | 0.167 | 0.333 | 0.95 |
+| BM25 | 0.635 | 0.517 | 0.862 | 0.333 | 0.333 | 0.60 |
+| hybrid | 0.801 | 0.724 | 0.897 | 0.167 | 0.500 | 0.75 |
+
+**Decision: keep dense as the default.** Contrary to the expectation in s6, hybrid is worse: Q010, Q011 and Q035 leave the top 5, and Q001 and Q030 fall from rank 1. Gains: Q009 (3 to 1) and one more multihop question complete at k=10. Not yet tried: weighting dense higher, a reranker over the hybrid candidates (Phase 5.5), query decomposition. Tuning weights on these 29 questions would overfit without a held-out set.
+
+### E7 (2026-12-01): plain splitter control
+
+`eval/baseline_split.py`: LangChain `RecursiveCharacterTextSplitter`, 800 / 150, over the same extracted pages. Headings stay inline and worked examples are removed first, so the control benefits from the custom extractor; only chunking differs. Tables are split as ordinary text. Its `section` label is assigned by chunk midpoint (not embedded), so its sec@k is approximate. Dense, 29 questions.
+
+| Chunker | Chunks | MRR | recall@1 | recall@5 | all@5 | all@10 | sec@1 | sec@5 |
+|---|---|---|---|---|---|---|---|---|
+| structure-aware (header: title > section) | 785 | 0.888 | 0.828 | 1.000 | 0.167 | 0.333 | 0.65 | 0.95 |
+| recursive, no header | 709 | 0.898 | 0.828 | 1.000 | 0.000 | 0.333 | 0.55 | 0.95 |
+| recursive + page title | 709 | 0.930 | 0.897 | 0.966 | 0.000 | 0.500 | 0.60 | 0.85 |
+
+**Result: structure-aware chunking does not win on page-level retrieval.** Recursive + title puts two more questions at rank 1; structure-aware is better on section hits, on all@5 (one question) and keeps Q011 in the top 5 (rank 4 against 7). All differences are one or two questions.
+
+**Decision: keep structure-aware for now**, for section-level citations, row-wise table splitting with captions, and enforced separation of examples; none of these is fully measured by a page-level key. This is not a retrieval-score win and should not be presented as one.
+
+**Next:** (a) structure-aware chunks with a title-only header, to test whether the long section path is what costs rank-1 hits; (b) a stricter answer key (section or passage level, more questions) so chunkers can be told apart.

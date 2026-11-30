@@ -62,6 +62,8 @@ tests/                   offline tests
 ```bash
 python -m eval.harness --label baseline_800     # recall@k + MRR by tag, saved to eval/results/
 python -m eval.harness --compare eval/results/A.json eval/results/B.json
+python -m eval.harness --retriever hybrid --label hybrid      # dense (default) | bm25 | hybrid
+python -m eval.baseline_split --persist-dir <temp dir>        # chunking control, then harness --persist-dir
 ```
 
 Scores retrieval against `data/eval_answer_key_DRAFT.csv` (expected pages per question; review it before trusting the numbers).

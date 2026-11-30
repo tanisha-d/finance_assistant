@@ -45,7 +45,7 @@ data/      eval_questions.csv; raw/ (page cache) and processed/ and chroma_db/ a
 - **One Chroma collection config.** Always open it via `rag/store.open_collection` (cosine space). Documents are embedded without the BGE prefix; **queries** get it (`embed_query`).
 - **Time-sensitive sources** (RBA cash rate) use `is_current` supersession: old snapshots stay in the index with `is_current=False`; queries filter `is_current=True`.
 - **A new site needs a profile in `ingest/sites.py` first** (content-root selector and widgets to drop). ATO has no `<main>` (use `section#content`); MoneySmart is `main#mainContent`. Layout changes should fail loudly (`extract_page` raises), not silently produce empty chunks.
-- Chunk size/overlap/min-section (`CHUNK_SIZE=800`, `CHUNK_OVERLAP=150`, `MIN_SECTION_CHARS=250`, `TABLE_MAX_CHARS=2000`, in characters) are **eval experiment variables**, not settled. Change them only as part of an experiment, and record results in `PROJECT.md`.
+- Chunk size/overlap/min-section (`CHUNK_SIZE=800`, `CHUNK_OVERLAP=150`, `MIN_SECTION_CHARS=250`, `TABLE_MAX_CHARS=1000`, in characters) are **eval experiment variables**, not settled. Change them only as part of an experiment, and record results in `PROJECT.md`.
 - Keep the User-Agent short (`au-finance-rag/0.1`): ato.gov.au returns 403 to UAs with a contact-email suffix.
 - Be polite to the sites: cached fetches (`data/raw/`), 1-1.5 s per-host delay, robots.txt honoured (a 4xx on robots.txt means no rules, per RFC 9309).
 

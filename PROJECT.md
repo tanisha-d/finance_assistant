@@ -458,7 +458,7 @@ crowds the top-k results and degrades retrieval.
 | Orchestration | LangChain, LangGraph | Chain first, graph second, both retained |
 | Embeddings | `BAAI/bge-base-en-v1.5` | Hugging Face, runs locally, no API cost |
 | Vector store | Chroma | See §5 |
-| Generation LLM | TBD | API for quality; responses cached across eval runs |
+| Generation LLM | `openai/gpt-oss-120b` via Groq (free tier) | Chosen 2026-12-01, see §15; response caching still to build |
 | Keyword retrieval | BM25 (`rank_bm25`) | For hybrid retrieval in Phase 5 |
 | Reranker | `BAAI/bge-reranker-base` | Optional second stage, Phase 5.5 |
 | Evaluation | RAGAS, custom harness | Per-tag reporting |
@@ -712,3 +712,27 @@ Every question had the same first-hit, all-pages and section rank in all three r
 **Decision: keep structure-aware for now**, for section-level citations, row-wise table splitting with captions, and enforced separation of examples; none of these is fully measured by a page-level key. This is not a retrieval-score win and should not be presented as one.
 
 **Next:** (a) structure-aware chunks with a title-only header, to test whether the long section path is what costs rank-1 hits; (b) a stricter answer key (section or passage level, more questions) so chunkers can be told apart.
+
+## 15. Linear RAG chain (Phase 4)
+
+`rag/chain.py` (retrieve, prompt, model, checks), `rag/llm.py` (model provider), `rag/ask.py` (CLI). Started 2026-12-01. Tests use a fake model. First real run (2026-12-01, Q001): answered with the $32,500 cap, FY 2026-27 and a correct citation to the ATO cap page; the other eval questions have not been run yet.
+
+**Model:** `openai/gpt-oss-120b` (open weights) hosted by Groq, through its OpenAI-compatible API; override with `ANSWER_MODEL` or `--model`. Questions and retrieved text leave the machine.
+
+How it was chosen (2026-12-01): Hugging Face Inference Providers was picked first, then dropped before any call because its pricing page showed no monthly credit for free accounts. Groq has a free tier serving the same model. Alternative not taken: a small local model in Ollama (free and private, but weaker, likely slow without a GPU, and awkward to deploy). Groq's free-tier limits did not load from its docs; the paid Developer base limits are 30 requests and 8,000 tokens a minute, 200,000 tokens a day, so evaluation runs need pacing and cached responses.
+
+**Retrieval:** dense, top 5, examples excluded (E6: not hybrid).
+
+**Rules enforced in code, not left to the prompt:**
+- Nothing within the distance threshold: reply "not found" without calling the model.
+- No valid citation, or a citation to a source that does not exist: answer withheld.
+- A $ or % figure whose value is in neither a cited source nor the question: answer withheld (memory or model arithmetic).
+- Source list, FY or fetch date, and disclaimer are written from chunk metadata.
+
+**Prompt-only (needs evaluation):** no recommendations, declining advice and speculation, no arithmetic, current cash rate only from the snapshot chunk.
+
+**Distance threshold (`MAX_DISTANCE = 0.45`):** top-hit cosine distance over the eval questions plus a few unrelated ones. Answerable questions 0.150 to 0.415; franking credits (out of scope) 0.434; passport 0.443, negative gearing 0.455, AFL 0.540, banana bread 0.628; age pension 0.319 and Victorian stamp duty 0.381 (neither covered). The ranges overlap, so the threshold only removes clearly unrelated questions; otherwise the model must say it cannot answer. Based on a handful of examples.
+
+**Known limits:** the figure check confirms a number appears in a cited source, not that it means what the sentence says; it ignores figures without $ or %; citations are not checked sentence by sentence; calculation questions get inputs only until the Phase 5 calculation node; multihop retrieval is weak (all@5 0.167).
+
+**Next:** run the eval questions through the real model and read the answers; then the generation metrics baseline (faithfulness, relevance, correctness), with cached responses.

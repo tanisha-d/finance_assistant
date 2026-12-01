@@ -38,6 +38,16 @@ TABLE_MAX_CHARS = 1000     # tables up to this size stay in a single chunk
 
 TOP_K = 5                # chunks passed to the prompt
 CANDIDATE_K = 30         # retrieved before reranking (Phase 5.5)
+# Chunks further than this cosine distance are ignored; if none are left the chain
+# says it found nothing. Only a backstop for clearly unrelated questions: on- and
+# off-topic distances overlap (PROJECT.md s15).
+MAX_DISTANCE = 0.45
+
+# --- Generation -------------------------------------------------------------
+
+ANSWER_MODEL = "openai/gpt-oss-120b"   # open-weight model, hosted by Groq
+ANSWER_BASE_URL = "https://api.groq.com/openai/v1"
+ANSWER_MAX_TOKENS = 1500               # includes the model's reasoning tokens
 
 
 @dataclass

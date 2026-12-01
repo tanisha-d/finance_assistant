@@ -10,6 +10,22 @@ PROJECT.md section 7.
 watcher built; fetch → extract → chunk → embed → Chroma pipeline built
 (run it on your own machine: the dev sandbox cannot reach these sites or Hugging Face).
 
+## Ask a question (RAG chain)
+
+One-off setup: create a free account at https://console.groq.com, create an API key at
+https://console.groq.com/keys, and put it in a file named `.env` in the project folder (gitignored):
+
+```
+GROQ_API_KEY=your_key_here
+```
+
+The free tier is rate limited. Questions and the retrieved page text are sent to Groq.
+
+```bash
+python -m rag.ask "What is the current cash rate?" --dry-run   # retrieval and prompt only, no key needed
+python -m rag.ask "What is the current cash rate?" --debug     # real answer, plus chunks and raw model output
+```
+
 ## Setup
 
 ```bash

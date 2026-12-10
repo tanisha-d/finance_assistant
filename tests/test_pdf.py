@@ -6,7 +6,7 @@ import pytest
 
 from ingest.chunking import build_chunks
 from ingest.extract import Page
-from ingest.pdf import extract_pdf, render_table_rows
+from ingest.pdf import _is_spanning_table, extract_pdf, render_spanning_table, render_table_rows
 from ingest.run import process_pdf
 
 TODAY = date(2026, 10, 15)
@@ -201,3 +201,38 @@ def test_render_table_rows_drops_empty_and_handles_merged_cells():
     rows, header = render_table_rows([["Fee", "Amount", None], ["Admin", "$1", ""], [None, None, None],
                                       ["Switch", "", None]])
     assert header and rows == ["Fee: Admin | Amount: $1", "Fee: Switch"]
+
+
+# The shape of a real PDS fee summary: border columns, a title row, a label cell
+# merged over two rows, and a footnote far longer than any ordinary cell.
+FEE_GRID = [
+    [None, "", None, None, None],
+    ["", "Fees and costs summary\nTestFund Balanced option", None, None, ""],
+    ["", "Type of fee or\ncost", "Amount", "How and when paid", ""],
+    [None, "Ongoing annual fees and costs1", None, None, None],
+    [None, "Administration\nfees and costs", "$1 per week", "Deducted monthly.", None],
+    [None, None, "Plus 0.12% p.a.", "Deducted monthly from your balance.", None],
+    [None, "Investment fees", "0.47% p.a.", "Deducted from returns.", None],
+    [None, "1If your balance is low, fees are capped. " * 12, None, None, None],
+]
+
+
+def test_fee_table_with_long_footnote_is_a_table():
+    assert _is_spanning_table(FEE_GRID)
+    assert not _is_spanning_table([["A shaded box " * 20, None], ["with paragraphs " * 20, None]])
+
+
+def test_spanning_table_keeps_title_and_merged_labels():
+    caption, rows, is_example = render_spanning_table(FEE_GRID)
+    assert caption == "Fees and costs summary TestFund Balanced option" and not is_example
+    assert "Administration fees and costs | $1 per week | Deducted monthly." in rows
+    assert "Administration fees and costs | Plus 0.12% p.a. | Deducted monthly from your balance." in rows
+    assert "Investment fees | 0.47% p.a. | Deducted from returns." in rows
+    assert rows[-1].startswith("1If your balance is low")
+
+
+def test_example_table_is_flagged():
+    grid = [["Example of annual fees " * 8, None], ["Admin", "$52"], ["Investment", "0.47%"]]
+    assert render_spanning_table(grid)[2]
+    grid = [["", "Balance of $50,000"], ["Example - Balanced option", "Balance of $50,000"]]
+    assert render_spanning_table(grid)[2]

@@ -175,16 +175,68 @@ def _looks_tabular(rows: list[str], grid: list[list[str | None]]) -> bool:
     return max(len(c) for c in cells) <= 300 and statistics.mean(len(c) for c in cells) <= 90
 
 
+def _cells(grid: list[list[str | None]]) -> list[list[str | None]]:
+    """Cleaned cells. None (covered by a merged cell) stays distinct from "" (blank)."""
+    return [[None if c is None else clean(c.replace("\n", " ")) for c in row] for row in grid]
+
+
+def _is_spanning_table(grid: list[list[str | None]]) -> bool:
+    """
+    A real table that also has long full-width cells (footnotes) or wordy
+    descriptions, which `_looks_tabular` mistakes for a text box. Fee and tax
+    tables look like this: several rows with two or more cells, mostly short.
+    """
+    multi = [filled for row in _cells(grid) if len(filled := [c for c in row if c]) >= 2]
+    return len(multi) >= 3 and statistics.median(len(c) for row in multi for c in row) <= 60
+
+
+def render_spanning_table(grid: list[list[str | None]]) -> tuple[str, list[str], bool]:
+    """
+    Returns (caption, rows, is_example). A short title row becomes the caption,
+    which the chunker repeats if the table is split. A row whose label cell is
+    merged with the row above gets that label, so "$1 per week" and "plus 0.12%"
+    both say they are administration fees.
+    """
+    cells = [r for r in _cells(grid) if any(r)]
+    if not cells:
+        return "", [], False
+    width = max(len(r) for r in cells)
+    keep = [i for i in range(width) if any(i < len(r) and r[i] for r in cells)]   # drops border columns
+    cells = [[r[i] if i < len(r) else None for i in keep] for r in cells]
+
+    first = [c for c in cells[0] if c]
+    is_example = first[0].lower().startswith("example")
+    caption = ""
+    if len(first) == 1 and len(first[0]) <= 120:
+        caption, cells = first[0], cells[1:]
+
+    rows, label = [], ""
+    for r in cells:
+        filled = [c for c in r if c]
+        is_example = is_example or filled[0].lower().startswith("example")
+        if r[0] is None and len(filled) >= 2 and label:
+            filled = [label, *filled]
+        elif r[0] and len(filled) >= 2:
+            label = r[0]
+        else:
+            label = ""                       # a section row or footnote ends the merged label
+        rows.append(" | ".join(filled))
+    return caption, rows, is_example
+
+
 def _page_items(page, number: int, x_tol: float = 3.0):
     """Return (lines, tables) for one page. Table text is not repeated in lines."""
     tables = []
     for t in page.find_tables():
         grid = t.extract(x_tolerance=x_tol)
         rows, has_header = render_table_rows(grid)
-        if (len(rows) >= 1 and len(t.rows) >= 2 and len(t.rows[0].cells) >= 2
-                and _looks_tabular(rows, grid)):
-            tables.append((t.bbox, rows))
-    flat = page.filter(_outside([b for b, _ in tables])) if tables else page
+        if not (rows and len(t.rows) >= 2 and len(t.rows[0].cells) >= 2):
+            continue
+        if _looks_tabular(rows, grid):
+            tables.append((t.bbox, "", rows, False))
+        elif _is_spanning_table(grid):
+            tables.append((t.bbox, *render_spanning_table(grid)))
+    flat = page.filter(_outside([t[0] for t in tables])) if tables else page
     lines = []
     for ln in flat.extract_text_lines(return_chars=True, strip=True, x_tolerance=x_tol):
         text = clean(ln["text"])
@@ -313,7 +365,7 @@ def extract_pdf(data: bytes, entry: dict) -> Page:
             blocks.append(Block("text", text, path(), example_level > 0, page=page_no))
 
     for page_no, (lines, tables) in enumerate(zip(per_page, per_tables), 1):
-        items = [(ln.top, "line", ln) for ln in lines] + [(t[0][1], "table", t[1]) for t in tables]
+        items = [(ln.top, "line", ln) for ln in lines] + [(t[0][1], "table", t[1:]) for t in tables]
         items.sort(key=lambda x: x[0])
 
         units: list[str] = []
@@ -323,8 +375,10 @@ def extract_pdf(data: bytes, entry: dict) -> Page:
             if kind == "table":
                 flush(units, unit_page)
                 units, prev = [], None
-                blocks.append(Block("table", "\n".join(payload), path(), example_level > 0,
-                                    rows=payload, page=page_no))
+                caption, rows, is_example = payload
+                text = "\n".join(([caption] if caption else []) + rows)
+                blocks.append(Block("table", text, path(), is_example or example_level > 0,
+                                    caption=caption, rows=rows, page=page_no))
                 continue
             ln: _Line = payload
             level = _heading_level(ln, body, levels, body_sizes)

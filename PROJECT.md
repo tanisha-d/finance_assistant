@@ -735,4 +735,31 @@ How it was chosen (2026-12-01): Hugging Face Inference Providers was picked firs
 
 **Known limits:** the figure check confirms a number appears in a cited source, not that it means what the sentence says; it ignores figures without $ or %; citations are not checked sentence by sentence; calculation questions get inputs only until the Phase 5 calculation node; multihop retrieval is weak (all@5 0.167).
 
-**Next:** run the eval questions through the real model and read the answers; then the generation metrics baseline (faithfulness, relevance, correctness), with cached responses.
+**Batch run:** `python -m eval.answers --label chain_v1` runs every eval question, caches model replies (`data/processed/llm_cache`, keyed on model and prompt), paces calls (30 s) and writes a JSON record plus a CSV with blank human-review columns to `eval/answers/`. Its `behaviour_ok` and `cites_expected` columns are screening aids, not quality scores.
+
+**Next:** run it on the real model and review the answers; then the generation metrics baseline (faithfulness, relevance, correctness), with cached responses.
+
+### E8 (2026-12-01): first answer run, `chain_v1`
+
+All 35 questions, `openai/gpt-oss-120b` on Groq, dense top 5, 785 chunks. Record and review sheet in `eval/answers/`. No call errors. Status: 24 answered, 8 not found, 2 declined, 1 withheld. The automatic behaviour screen (22 yes, 5 no, 8 review) is not a quality score. Findings below are from reading the replies and spot-checking sources; **a full human review is still to do.**
+
+| Cause | Questions | Finding |
+|---|---|---|
+| PDS fee table badly chunked | Q021, Q022 | AustralianSuper's MySuper Balanced fee summary (PDF page 8) is split into fragments with interleaved columns and no mention of the option name. The main fees were not retrieved: Q021 gave only minor fee facts, Q022 found nothing for AustralianSuper. Page-level retrieval scored these as hits. |
+| No calculator yet | Q031, Q032, Q033, Q035 | Expected until Phase 5. Q031 also retrieved no tax-rate table. |
+| Cash-rate history tables | Q019, Q025 | Old table chunks fill the top 5; no recent rows retrieved for "past 12 months" (needs a date-based lookup). Q025 may also be a corpus gap. |
+| Wrong or unsafe wording that passed the checks | Q009, Q024, Q030 | Q009 says salary-sacrificed contributions are untaxed when contributed (the source says they are not assessable income; they are taxed in the fund). Q024 adds an uncited statement about tax on savings interest. Q030 gives 30% without saying the Medicare levy is excluded. |
+| Routing and status labels | Q029, Q031, Q033 | Out-of-scope SMSF question answered; a calculation question labelled "declined"; a "couldn't find" reply with citations labelled "answered" (`rag/chain.check`). |
+| Withheld | Q015 | The model derived a 20% deposit from an 80% LVR. Probably true, but it is model arithmetic, so withholding follows the rule. |
+
+Behaving correctly: Q023 not found (no joining minimum appears in the extracted PDS text), Q027, Q028, Q034.
+
+**Lesson:** the citation and figure checks do not test meaning, and page-level recall hid a broken table. **Next:** fix PDF fee-table extraction, then human review, then the Phase 5 agent (calculator, router).
+
+### E9 (2026-12-10): PDF fee and tax tables fixed
+
+**Cause of the E8 fee failure:** pdfplumber read the tables correctly, but `_looks_tabular` (meant to catch shaded text boxes) rejected any table with a cell over 300 characters, so a footnote turned a fee table into scrambled prose. Six real tables were affected: AustralianSuper's fee summary, fee example and contributions tax table; Hostplus's Balanced summary, fee summary and tax table.
+
+**Fix:** tables with at least three multi-cell rows of mostly short cells are now kept (`_is_spanning_table`), rendered with the title as caption and merged labels carried down (`render_spanning_table`); tables starting "Example" are flagged `is_example`. At retrieval, finding one part of a split PDF table adds the other parts (`rag/retrievers.with_whole_tables`), because the administration fee part of the AustralianSuper table ranked 7th for Q021.
+
+**Result:** 781 chunks, none over 512 tokens, web page chunks unchanged. Harness (`pds_table_fix`): recall@k unchanged, MRR 0.888 to 0.882 (Q010 rank 2 to 3). Q021's context now contains the $1 per week, 0.47% and 0.06% figures; **model answers not yet re-run.** Q022 still retrieves mostly Hostplus: it needs one search per fund (Phase 5 multihop).

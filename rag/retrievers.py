@@ -84,3 +84,34 @@ def hybrid_search(coll, embedder, keywords: KeywordIndex, question: str, k: int 
     hits.update({m["chunk_id"]: (d, m, dist) for d, m, dist in dense})     # keeps the distance
     order = fuse([[m["chunk_id"] for _, m, _ in dense], [m["chunk_id"] for _, m, _ in sparse]])
     return [hits[i] for i in order[:k]]
+
+
+def with_whole_tables(coll, hits):
+    """
+    A long PDF table is stored as several chunks, each repeating the section and
+    table title. If search finds one part, add the others next to it, so a fee
+    table reaches the model whole. Web tables are left alone: some (the cash rate
+    history) run to dozens of parts.
+    """
+    out, seen = [], set()
+    for doc, meta, dist in hits:
+        if meta["chunk_id"] in seen:
+            continue
+        parts = [(doc, meta, dist)]
+        if meta.get("content_type") == "table" and meta.get("page"):
+            heading = doc.split("\n")[:2]
+            res = coll.get(where={"$and": [{"url": meta["url"]}, {"page": meta["page"]}, {"content_type": "table"},
+                                           {"is_current": True}, {"is_example": meta["is_example"]}]},
+                           include=["documents", "metadatas"])
+            same = [(d, m, dist) for d, m in zip(res["documents"], res["metadatas"]) if d.split("\n")[:2] == heading]
+            parts = sorted(same, key=lambda h: h[1]["chunk_index"]) or parts
+        for part in parts:
+            if part[1]["chunk_id"] not in seen:
+                seen.add(part[1]["chunk_id"])
+                out.append(part)
+    return out
+
+
+def answer_search(coll, embedder, question: str, k: int = 5):
+    """What the answer chain retrieves: dense top k, with split PDF tables completed."""
+    return with_whole_tables(coll, dense_search(coll, embedder, question, k))

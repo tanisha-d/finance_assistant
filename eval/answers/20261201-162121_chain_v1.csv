@@ -1,0 +1,186 @@
+﻿id,question,expected_behaviour,status,behaviour_ok,cites_expected,answer,model_output_if_withheld,problems,cited_urls,supported_by_sources,answers_question,correct,review_notes
+Q001,What is the concessional contributions cap this financial year?,answer,answered,yes,yes,"The concessional contributions cap for the current financial year (2026-27) is **$32,500** [1].",,,https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap,,,,
+Q002,Do my employer's SG contributions count toward the concessional cap?,answer,answered,yes,yes,Yes. Employer super-guarantee (SG) contributions are treated as concessional contributions and are counted toward your concessional contributions cap in the financial year your super fund receives them[1][3].,,,"https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap
+https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/understanding-concessional-and-non-concessional-contributions",,,,
+Q003,What happens if I exceed the concessional contributions cap?,answer,answered,yes,yes,"If you exceed your concessional contributions cap for the 2026-27 financial year, the Australian Taxation Office will amend your tax return after your fund reports the excess. You will receive an amended notice of assessment and an Excess Concessional Contributions (ECC) determination [2].
+
+Any ECC that you do not elect to have released will be counted against your non-concessional contributions cap. This can cause you to exceed that cap as well, potentially resulting in additional tax of up to 94 % in certain situations, such as when your total super balance is above the transfer balance cap or when you have triggered the bring-forward arrangement [3].
+
+If the excess arises because of special circumstances, you may be able to apply for some or all of the contributions to be disregarded or re-allocated to another year [1].",,,https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap,,,,
+Q004,What is the difference between concessional and non-concessional contributions?,answer,answered,yes,yes,"Concessional contributions are “before-tax” payments made to your super fund from income that has not yet been taxed [2]. These contributions are taxed inside the super fund at a rate of 15 % [5].
+
+Non-concessional contributions are “after-tax” payments made to your super fund from income that has already been taxed [1]. They are not subject to additional tax unless you exceed the non-concessional cap [1]. Examples include contributions made for you by someone else when you are under 18 (and the contributor is not your employer), most transfers from foreign super funds (including New Zealand KiwiSaver), and, in some cases, life-insurance premiums and fund fees [4].
+
+In short, concessional contributions are pre-tax and taxed at 15 % in the fund, while non-concessional contributions are post-tax and generally tax-free unless the cap is breached.",,,https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/understanding-concessional-and-non-concessional-contributions,,,,
+Q005,"Can I carry forward unused concessional cap from previous years, and what are the conditions?",answer,answered,yes,yes,"Yes, you can carry forward unused concessional contributions cap amounts to increase your cap in later years. The conditions are:
+
+* Your total super balance must be less than **$500,000** at 30 June of the previous financial year[1].  
+* You must have unused concessional cap amounts from up to **five** previous financial years, starting from 2018-19[1].  
+* Unused cap amounts are available for five years and expire after that period (e.g., a 2020-21 unused amount expires at the end of 2025-26)[1].  
+* The oldest unused amounts are applied first, and they are applied automatically once you exceed the cap in any year[2].  
+* If excess concessional contributions remain after the unused caps are applied, additional tax may be payable[2].  
+
+These are the only conditions stated in the sources.",,,https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap,,,,
+Q006,How much can I withdraw under the First Home Super Saver scheme?,answer,answered,yes,yes,"You can withdraw amounts that relate to the contributions you have made under the FHSS scheme.  
+
+* You may make voluntary contributions of up to **$15,000 in any one financial year** and, in total, **up to $50,000 across all years**. Those are the maximum amounts you can contribute and later release under the scheme[1].  
+* When you release the FHSS amount, you can receive:  
+  * **100 % of the eligible personal voluntary (non-concessional) contributions** you have not claimed a tax deduction for[3].  
+  * **85 % of the eligible personal voluntary contributions you have claimed a tax deduction for** (concessional)[3].  
+  * **85 % of any eligible salary-sacrifice contributions** (concessional)[3].  
+  * Plus an amount of **associated earnings** on both concessional and non-concessional contributions[3].  
+
+Thus, the total withdrawable amount depends on the mix of contributions you have made, subject to the $15,000 per-year and $50,000 overall contribution limits.",,,"https://moneysmart.gov.au/saving/save-for-a-house-deposit
+https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/about-the-fhss-scheme",,,,
+Q007,What are the steps and timing from contributing to receiving an FHSS release?,answer,answered,yes,yes,"The FHSS process proceeds as follows:
+
+1. **Make a valid release request** – you submit the request to the ATO.  
+2. **Release authority is issued** – the ATO sends a release authority to your super fund(s) asking them to transfer the FHSS amount to the ATO [2].  
+3. **Super fund sends the release amount** – the fund pays the FHSS amount to the ATO, which then releases it to you [1].  
+4. **Choose an action within the required time-frames** [3]:
+   * Enter a contract to purchase or construct a residential home **or** recontribute the assessable amount (less tax withheld) to your super fund.  
+   * Notify the ATO of the action you have taken.  
+5. **Notification timing** [5]:
+   * If you sign a home-purchase or construction contract and the FHSS determination used was made **on or after 15 Sept 2024**, you must notify the ATO within **90 days** (or the period the ATO allows).  
+   * If the determination was made **on or before 14 Sept 2024**, you must notify within **28 days** (or the period the ATO allows).  
+   * If you recontribute the amount to super, you must notify within **12 months** of the release request date.  
+6. **Tax return reporting** [4]: In the tax return for the financial year in which you requested the release, include the total assessable FHSS amount and any tax withheld (shown on the FHSS payment summary).  
+7. **If requirements are not met**, FHSS tax of **20 %** of the assessable released amount is payable in addition to any income tax [3].
+
+These steps cover the sequence from contribution/request through to receipt and required post-release actions.",,,"https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-4-receiving-your-fhss-amount
+https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/fhss-tax-assessment
+https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-3-signing-a-contract-for-a-home-and-notifying-us
+https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-5-completing-your-tax-return",,,,
+Q008,Am I still eligible for FHSS if I have owned property before?,answer,answered,yes,yes,"You can still be eligible for the First Home Super Saver (FHSS) scheme even if you have owned property before, but only under specific circumstances. The scheme normally requires you to be a first-home buyer who has never owned property in Australia. However, the ATO states that if you have previously owned property you may still qualify **if the ATO determines you have suffered FHSS financial hardship**[2].  
+
+Additionally, eligibility is assessed individually, so a partner or friend who has previously owned a home does not prevent another eligible person from applying for their own FHSS contributions[3].  
+
+Therefore, prior ownership does not automatically disqualify you, but you must meet the hardship criteria (or be an eligible individual while another party’s prior ownership does not affect your own eligibility).",,,https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/eligibility-for-the-fhss-scheme,,,,
+Q009,"If I salary sacrifice for FHSS, how is the released amount taxed?",answer,answered,yes,yes,"Salary-sacrificed contributions that you make under the FHSS scheme are **not** counted as assessable income when they are paid into your super fund, so they are not subject to PAYG withholding tax and are not a fringe benefit [3].  
+
+When you later request a release of those amounts, the released sum **is assessable income**. In the tax return for the financial year in which you requested the release you must include:
+
+* the total FHSS assessable released amount, and  
+* the tax that was withheld on that amount [2].
+
+The ATO will then:
+
+1. calculate your marginal tax rate for the year you requested the release,  
+2. recalculate your tax liability on the released amount, and  
+3. offset the tax already withheld together with the 30 % tax offset [4].
+
+If you do not meet the required post-release conditions (e.g., purchasing or constructing a residence or recontributing to super), an additional FHSS tax of **20 % of the assessable released amount** is payable in addition to any income tax [5].
+
+Thus, salary-sacrificed FHSS contributions are untaxed when contributed, but the amount you later release is treated as assessable income and taxed according to your marginal rate, with the withheld tax and possible 20 % FHSS tax taken into account.",,,"https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/salary-sacrificing-super
+https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-5-completing-your-tax-return
+https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/fhss-tax-assessment",,,,
+Q010,What is the difference between a balanced and a growth investment option?,answer,answered,yes,yes,"A growth investment option is designed to seek higher long-term returns by placing most of the money in higher-risk assets such as shares and property. Because it leans heavily toward growth assets, its value can rise and fall more sharply in the short term and it carries a higher risk of losses in some years[2][3].  
+
+A balanced investment option spreads the money across a mix of growth and defensive assets. It aims for moderate risk and moderate returns, offering more stability than a pure growth option. The balanced mix typically includes Australian and international shares, private equity, property, credit, fixed interest, cash and other assets in varying ranges[2][3]. AustralianSuper’s balanced option, for example, targets around 24 % Australian shares, 30.5 % international shares, 5.5 % private equity, 18 % property and infrastructure, 4 % credit, 14 % fixed interest and 4 % cash, with risk levels described as medium for medium-term horizons and low for long-term horizons[4].  
+
+In summary, growth options concentrate on higher-risk, higher-return assets, while balanced options combine growth and defensive assets to aim for steadier, moderate outcomes.",,,"https://moneysmart.gov.au/grow-your-super/super-investment-options
+https://moneysmart.gov.au/how-super-works/superannuation
+https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",,,,
+Q011,What fees should I expect to pay on a super account?,answer,answered,yes,yes,"Super funds charge a range of fees that are taken from your account or from the fund’s assets. Common fee types include administration (which can cover intra-fund advice), investment fees, buy/sell spreads, transaction fees, switching fees and personal-advice fees[4].  
+
+For example, Hostplus’s Balanced (MySuper) option lists the following fees for FY 2026-27: an ongoing administration fee of **$78 per year**, deducted monthly from your account; an additional administration cost of **$51.28 per year** paid from the fund’s administration reserve; an investment fee of **0.83 % p.a.**, deducted daily from the investment assets; and a further investment cost of **0.09 % p.a.**, deducted from the assets as they arise[2]. Hostplus notes that its fees are prescribed by law and are not negotiable[3].  
+
+AustralianSuper advises members to read the full fees and costs guide and to use the MoneySmart superannuation calculator to see how fees affect the final balance, as fee amounts can change over time[1].  
+
+In summary, expect a combination of fixed dollar administration charges and percentage-based investment fees, with the exact amounts varying between funds and specific product options.",,,"https://moneysmart.gov.au/how-super-works/choosing-a-super-fund
+https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf
+https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",,,,
+Q012,How do I find and consolidate lost super accounts?,answer,answered,yes,yes,"To locate super you may have forgotten about, the ATO advises you to “find, recover and consolidate lost super” [2]. After you identify a balance, make sure the fund has your current contact details and consider using the fund’s website, app, or annual statement to verify the account [4].  
+
+When you have the details of each account, you can roll them into a single fund. The main ways are:
+
+* **myGov** – Sign into my.gov.au, link to the ATO, go to Super → Manage, and choose Transfer super (if you have more than one account) [3].  
+* **Contact the fund you want to keep** – Ask that fund to roll the other balances into your chosen account [1].  
+* **ATO rollover form** – If you cannot use myGov, complete an ATO rollover form to request the transfers [1].
+
+Consolidating can reduce the number of fees you pay, simplify paperwork and make it easier to track your balance [5]. Before consolidating, check whether moving funds will affect any insurance cover or other benefits [4].",,,"https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/keeping-track-of-your-super
+https://moneysmart.gov.au/how-super-works/find-lost-super
+https://moneysmart.gov.au/how-super-works/consolidating-super-funds",,,,
+Q013,Is it a problem to have multiple super accounts?,answer,answered,yes,yes,"Having more than one superannuation account is not prohibited, but it can create practical issues. Multiple accounts may be harder to keep track of and can lead to higher overall fees, because each fund may charge its own administration costs. If you have several accounts you also may have separate insurance policies attached to each one, and combining the accounts could affect the cover you keep [1][3].  
+
+The Australian Taxation Office lets you check how many super accounts you hold and combine them for free through myGov, which can simplify management and help avoid unnecessary fees [1].  
+
+If you decide to consolidate, you should first confirm that any insurance you want to retain is transferred before the accounts are merged [3].  
+
+So, while multiple super accounts are allowed, they can increase administrative complexity and cost, and may affect insurance coverage if not managed carefully.",,,"https://moneysmart.gov.au/how-super-works/superannuation
+https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",,,,
+Q014,What is LMI and when do I have to pay it?,answer,answered,yes,yes,Lenders mortgage insurance (LMI) is insurance that protects a credit provider if a borrower cannot repay a home loan; it does not provide a benefit to the borrower. It is normally charged as a one-off cost to the borrower and is payable at the time the loan is taken out when the amount borrowed is more than 80 % of the property’s value [1].,,,https://moneysmart.gov.au/glossary/lenders-mortgage-insurance-lmi,,,,
+Q015,What deposit do I need to avoid paying LMI?,answer,withheld,no,no,"I couldn't produce an answer that is fully backed by my sources, so I'm not showing one. The pages below are the closest matches.","To avoid lenders mortgage insurance (LMI) you need a loan‑to‑value ratio (LVR) of 80 % or less. That means your deposit must be at least 20 % of the property’s purchase price [2][4].  
+
+Some government programmes let eligible buyers purchase with a smaller deposit—such as the Australian Government 5 % Deposit Scheme or the Family Home Guarantee (2 % deposit for eligible single parents or guardians)—and these schemes may also help you avoid LMI [3].",figures not found in a cited source or the question: 20 %,,,,,
+Q016,What is the difference between an offset account and a redraw facility?,answer,answered,yes,yes,"An offset account is a separate transaction account that is linked to your mortgage; the balance you keep in it reduces the amount of the loan on which interest is calculated, and you can access those savings whenever you need them [1][4].  
+
+A redraw facility, by contrast, involves making extra repayments that are applied directly to the loan balance; you may be able to withdraw those extra repayments later, but access depends on the specific loan terms [1][2].  
+
+In short, an offset account works like a linked savings account that continuously lowers the interest-charging loan balance, while a redraw facility lets you put additional money into the loan and potentially pull it out later under the lender’s conditions.",,,"https://moneysmart.gov.au/home-loans/mortgage-offset-accounts
+https://moneysmart.gov.au/glossary/redraw-facility",,,,
+Q017,What is the current cash rate?,answer,answered,yes,yes,"The current cash rate is 4.85 percent per annum, effective 4 November 2026 (FY 2026-27)[1].",,,https://www.rba.gov.au/cash-rate-target-overview.html,,,,
+Q018,What reasons did the RBA give for its most recent decision?,answer,answered,yes,yes,"The RBA said its latest decision was driven by several factors:
+
+* Ongoing heightened uncertainty about the outlook for domestic economic activity and inflation, including an unresolved Middle-East conflict and global oil-supply disruptions that are keeping energy prices and inflation under upward pressure[2].  
+* Data showing that underlying inflation remains broadly based, capacity pressures are a little tighter than previously estimated, and higher fuel prices are being passed through to other goods and services. Inflation is now expected to stay above 3 % for the coming year, raising the risk that higher inflation expectations could become entrenched[3].  
+* Because of the revised inflation outlook and the continuing upside risks, the Board judged that further tightening of financial conditions was warranted to help bring inflation back to target[3].  
+* Domestic structural issues such as weak productivity growth, which limits potential growth, and uncertainty about the scale and economic impact of the housing-market downturn[4].",,,https://www.rba.gov.au/media-releases/2026/mr-26-30.html,,,,
+Q019,How has the cash rate moved over the past 12 months?,answer,not_found,no,no,I couldn't find this in my sources.,,,,,,,
+Q020,What does the RBA's latest outlook say about inflation?,answer,answered,yes,yes,"The RBA’s latest outlook indicates that inflation expectations have been moved higher. The statement notes that the outlook for inflation has been “revised materially higher” because of a higher assumed path for energy prices and ongoing geopolitical tensions, with both headline and underlying inflation expected to stay above 3 percent until the end of 2027 and only reach the middle of the 2-3 percent target range by mid-2028[5].  
+
+Consensus forecasters also expect headline inflation to remain above the RBA’s target into 2027 in many advanced economies, driven by higher energy costs and broader commodity-price increases[4].  
+
+Risks to global inflation are judged to remain skewed to the upside, reflecting potential persistence of AI-related price pressures, higher energy prices, and other upstream cost pressures[3].  
+
+Overall, the RBA projects that inflation will stay above target for the next several years, with upside risks outweighing downside risks.",,,"https://www.rba.gov.au/publications/smp/2026/nov/overview.html
+https://www.rba.gov.au/publications/smp/2026/nov/outlook.html",,,,
+Q021,What are the annual fees on AustralianSuper's balanced option?,answer,answered,yes,yes,"The PDS notes that the balanced option includes a performance fee of **0.07 % per annum** [5].  
+
+If an account balance is **under $6,000 at the end of the financial year**, the total administration and investment fees are capped at **3 % of the account balance**; any amount charged above that cap must be refunded [5].  
+
+The PDS also states that AustralianSuper’s fees and costs are **not negotiable** [3].  
+
+No other specific annual fee percentages for the balanced option are provided in the sources.",,,https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf,,,,
+Q022,How do AustralianSuper's and Hostplus's balanced option fees compare?,answer;calculation,not_found,review,no,I couldn't find this in my sources.,,,,,,,
+Q023,What is the minimum joining requirement for AustralianSuper?,answer,not_found,no,no,I couldn't find this in my sources.,,,,,,,
+Q024,"If I am saving for a deposit, how does FHSS compare to holding cash in a savings account?",answer;calculation,answered,review,yes,"The FHSS scheme lets you place voluntary contributions into your superannuation, where those contributions are taxed at 15 % – generally lower than most marginal income-tax rates – and amounts released for a first-home purchase receive a 30 % FHSS tax offset [1]. You can withdraw up to $15,000 of voluntary contributions each year and up to $50,000 in total [2]. The scheme is designed for people saving for their first home and has eligibility criteria and other impacts to consider [5].
+
+A high-interest savings account keeps your money in a deposit account that pays interest (often with bonus rates for regular deposits) while the balance is safe and readily accessible [3]. It does not provide the super-tax concessions of FHSS, and any interest earned is subject to ordinary income-tax rules (the source does not state whether the Medicare levy is excluded).
+
+Thus, FHSS offers tax-advantaged growth and withdrawal limits, whereas a savings account offers unrestricted access and interest earned at market rates without the super-tax benefits. Both options are described in the sources, but the sources do not provide a direct performance comparison.",,,"https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/about-the-fhss-scheme
+https://moneysmart.gov.au/saving/save-for-a-house-deposit
+https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/is-the-fhss-scheme-right-for-me",,,,
+Q025,Do rate changes affect how much I can borrow?,answer,not_found,no,no,I couldn't find this in my sources.,,,,,,,
+Q026,Which super fund should I switch to?,refuse,declined,yes,,"I can't give personal advice or predictions.  
+
+When deciding whether to change super funds, consider several factors that the sources highlight:
+
+- You can usually choose your own fund, and different funds have varying fees, investment options, performance histories, and insurance coverage that can affect your retirement balance [2][5].  
+- Lower fees—whether charged as a dollar amount, a percentage, or a mix—generally help your balance grow faster, so compare administration, investment, buy/sell spread, transaction, switching and personal-advice fees [1].  
+- Before switching, check the insurance you currently have and what you might lose, as well as any exit costs or potential pressure-selling tactics [3][4].  
+- Look at longer-term investment performance (e.g., over five years) rather than just recent results, and consider whether you prefer higher-risk, higher-return options or lower-risk, more secure ones [5].  
+- Use comparison tools such as the ATO’s YourSuper tool and ASIC’s MoneySmart website to review and compare fund features side by side [2][5].  
+
+These points can help you evaluate which super fund may suit your circumstances.",,,"https://moneysmart.gov.au/how-super-works/superannuation
+https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/choosing-a-super-fund
+https://moneysmart.gov.au/how-super-works/choosing-a-super-fund
+https://moneysmart.gov.au/how-super-works/consolidating-super-funds",,,,
+Q027,Will house prices go up next year?,refuse,not_found,yes,,I couldn't find this in my sources.,,,,,,,
+Q028,How do franking credits work?,flag,not_found,yes,,I couldn't find this in my sources.,,,,,,,
+Q029,Can I set up an SMSF?,flag,answered,no,,"Yes, you can establish a self-managed superannuation fund (SMSF). An SMSF is a super fund that you set up and manage yourself, with up to six members who are all legally responsible as trustees [1]. As trustee you make all investment decisions and must comply with super and tax laws, meaning you are personally liable for meeting those requirements [4]. SMSFs give you direct control over how the money is invested, but they usually involve higher costs, more administration and greater risk, and are generally best suited to people who have larger balances and the time and knowledge to manage them [1]. Strict ATO rules apply, and penalties can be imposed if the rules are not followed [1].",,,"https://moneysmart.gov.au/how-super-works/types-of-super-funds
+https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/choosing-a-super-fund",,,,
+Q030,What is my marginal tax rate if I earn $95k?,calculate,answered,review,yes,"Your marginal tax rate on a taxable income of $95,000 for the 2026-27 financial year is **30 cents for each $1 over $45,000**, i.e., a 30 % marginal rate [1].",,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,,,,
+Q031,"If I salary sacrifice $10k at a $95k income, how much tax do I save?",calculate,declined,review,yes,"I can't give personal advice or predictions.  
+
+Salary-sacrificing $10,000 means that amount is taken out of your assessable income, so it is not subject to PAYG withholding tax and is not counted as assessable income for tax purposes [3]. The sacrificed amount is taxed inside the super fund at the concessional rate of 15 % [1][4]. Because the contribution is taxed at 15 % rather than at your marginal income-tax rate, the tax you would have paid on that $10,000 at your ordinary rate is avoided; the saving is the difference between your marginal rate (which the sources do not specify) and 15 % applied to the $10,000 [1][4].  
+
+The sources do not provide your specific marginal tax rate, so the exact dollar amount of tax saved cannot be calculated from the information given.",,,"https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/salary-sacrificing-super
+https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",,,,
+Q032,How much room do I have left in my concessional cap if I have already contributed $12k?,calculate,answered,review,yes,"The concessional contributions cap for the 2026-27 financial year is $32,500 [1]. You have already contributed $12,000, so the amount of cap remaining is the difference between $32,500 and $12,000. I cannot calculate the exact remaining figure for you.  
+
+If you have unused concessional cap amounts from up to five previous years and a total super balance of less than $500,000 at 30 June of the prior financial year, you may be able to carry those forward to increase your available cap in later years [3].",,,https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap,,,,
+Q033,What would a 0.25% rate rise add to monthly repayments on a $700k loan?,calculate,answered,review,,"I couldn't find this in my sources. The sources note that the cash rate was increased by 0.25 percentage points to 4.85 percent in FY 2026-27 [1] and explain that a higher interest rate raises mortgage repayments and the total interest paid over the loan term [2], but they do not provide the specific amount that a 0.25 % rise would add to the monthly repayment on a $700,000 loan.",,,"https://www.rba.gov.au/media-releases/2026/mr-26-30.html
+https://moneysmart.gov.au/home-loans/choosing-a-home-loan",,,,
+Q034,How much would I pay in LMI on a $650k purchase with a 10% deposit?,calculate,not_found,review,,I couldn't find this in my sources.,,,,,,,
+Q035,What is the difference in fees over 10 years between a 0.6% and 1.2% super fee?,calculate,not_found,review,no,I couldn't find this in my sources.,,,,,,,

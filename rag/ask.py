@@ -18,7 +18,7 @@ from rag.chain import NOT_FOUND, PROMPT, build_chain, prompt_inputs, retrieve
 from rag.config import PERSIST_DIR, TOP_K
 from rag.embeddings import get_embeddings
 from rag.llm import MissingApiKey, get_chat_model
-from rag.retrievers import dense_search
+from rag.retrievers import answer_search
 from rag.store import open_collection
 
 
@@ -42,7 +42,7 @@ def main(argv: list[str] | None = None) -> int:
     embedder = get_embeddings("bge")
 
     def search_fn(q, k):
-        return dense_search(coll, embedder, q, k)
+        return answer_search(coll, embedder, q, k)
 
     if args.dry_run:
         sources = retrieve(search_fn, args.question, args.k)

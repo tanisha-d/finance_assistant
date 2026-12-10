@@ -5,7 +5,7 @@ from eval.baseline_split import build_recursive_chunks, flatten
 from ingest.extract import extract_page
 from ingest.run import index_chunks, process_html
 from rag.embeddings import HashingEmbeddings
-from rag.retrievers import KeywordIndex, fuse, hybrid_search, tokenize
+from rag.retrievers import KeywordIndex, fuse, hybrid_search, tokenize, with_whole_tables
 from rag.store import open_collection
 
 FIX = Path(__file__).parent / "fixtures"
@@ -56,3 +56,23 @@ def test_recursive_baseline_keeps_headings_and_drops_examples():
     assert all(not c.metadata["is_example"] and c.metadata["url"] == URL for c in chunks)
     assert len({c.id for c in chunks}) == len(chunks)
     assert max(len(c.text) for c in build_recursive_chunks(page, ENTRY, TODAY)) <= 800
+
+
+def test_split_pdf_table_is_completed(tmp_path):
+    coll = open_collection(tmp_path / "chroma", name="tables_test", reset=True)
+
+    def meta(i, page=8, kind="table"):
+        return {"chunk_id": f"c{i}", "chunk_index": i, "url": "u.pdf", "page": page, "content_type": kind,
+                "is_current": True, "is_example": False}
+
+    docs = {0: "PDS > Fees\nFee summary\nAdmin | $1", 1: "PDS > Fees\nFee summary\nInvestment | 0.47%",
+            2: "PDS > Fees\nOther table\nx | y", 3: "PDS > Fees\nsome text"}
+    metas = [meta(0), meta(1), meta(2), meta(3, kind="text")]
+    emb = HashingEmbeddings()
+    coll.add(ids=[m["chunk_id"] for m in metas], documents=list(docs.values()), metadatas=metas,
+             embeddings=emb.embed_documents(list(docs.values())))
+
+    hits = with_whole_tables(coll, [(docs[1], metas[1], 0.2), (docs[3], metas[3], 0.3), (docs[0], metas[0], 0.4)])
+    assert [m["chunk_id"] for _, m, _ in hits] == ["c0", "c1", "c3"]
+    web = {**meta(1), "page": 0}
+    assert with_whole_tables(coll, [(docs[1], web, 0.2)]) == [(docs[1], web, 0.2)]

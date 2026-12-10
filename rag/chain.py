@@ -7,6 +7,7 @@ The model only writes prose. The project rules are enforced in code around it:
   * no valid citation           -> the answer is withheld
   * a $ or % figure that is not in a cited source (or the question) -> withheld
     (it came from model memory or model arithmetic)
+  * a "current" cash rate that differs from the RBA snapshot -> withheld
   * source list, financial year and the general-information disclaimer are
     written from chunk metadata, never by the model
 
@@ -24,7 +25,7 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import Runnable, RunnableLambda
 
-from rag.config import MAX_DISTANCE, TOP_K
+from rag.config import CURRENT_RATE_SECTION, MAX_DISTANCE, TOP_K
 
 NOT_FOUND = "I couldn't find this in my sources."
 DECLINE = "I can't give personal advice or predictions."
@@ -39,7 +40,7 @@ Rules:
 1. Use only facts stated in the sources. Never add figures, rules or dates from your own knowledge.
 2. Cite every factual sentence with the source number in square brackets, like [1] or [2][3]. Cite only these numbers.
 3. State the financial year (for example 2026-27) or date that each figure applies to, as shown in its source.
-4. Give general information only. Do not recommend a product, fund or course of action, and do not tell the user what to do. When comparing options, describe how each works without naming a winner.
+4. Give general information only. Do not recommend a product, fund or course of action, and do not tell the user what to do. When comparing options, describe how each works without naming a winner. If which fee or cost is higher depends on a balance or amount, give each as stated and do not say which is higher or lower.
 5. If the question asks what the user should choose, or asks you to predict the future, start your reply with exactly: "{DECLINE}" Then you may add general information from the sources, with citations.
 6. Do not do arithmetic. Do not add, subtract, multiply, convert or estimate. If the question needs a calculation, give the relevant figures from the sources and say that you cannot calculate the result yet.
 7. If you quote income tax rates, say whether the source states that they exclude the Medicare levy.
@@ -156,6 +157,28 @@ def unsupported_figures(answer: str, allowed_texts: list[str]) -> list[str]:
     return list(dict.fromkeys(bad))
 
 
+_CASH_RATE = re.compile(r"\bcash[\s-]rate\b", re.I)
+_CLAIMS_NOW = re.compile(r"\b(current|currently|now|today|latest)\b|\bcash[\s-]rate(?: target)? (?:is|stands|sits)\b", re.I)
+
+
+def wrong_current_rate(answer: str, sources: list[Source]) -> list[str]:
+    """
+    Sentences that give a current cash rate other than the snapshot's. The figure
+    check cannot catch this: an old rate does appear in the history table it cites.
+    """
+    snapshot = " ".join(s.text for s in sources if s.metadata.get("section") == CURRENT_RATE_SECTION)
+    found = re.search(rf"current cash rate is ({_NUM})\s?%", snapshot, re.I)
+    current = float(found.group(1)) if found else None
+    bad = []
+    for sentence in re.split(r"(?<=[.!?])\s+|\n", answer):
+        if not (_CASH_RATE.search(sentence) and _CLAIMS_NOW.search(sentence)):
+            continue
+        rates = [float(m.group(3).replace(",", "")) for m in _FIGURE.finditer(sentence) if m.group(3)]
+        if rates and current not in rates:
+            bad.append(sentence.strip())
+    return bad
+
+
 def check(question: str, raw: str, sources: list[Source]) -> Answer:
     text = normalise(raw)
     numbers = cited_numbers(text)
@@ -181,6 +204,9 @@ def check(question: str, raw: str, sources: list[Source]) -> Answer:
     bad = unsupported_figures(text, [s.text + " " + s.citation for s in cited] + [question])
     if bad:
         base.problems.append(f"figures not found in a cited source or the question: {', '.join(bad)}")
+    stale = wrong_current_rate(text, sources)
+    if stale:
+        base.problems.append(f"current cash rate does not match the RBA snapshot: {' '.join(stale)}")
     if base.problems:
         base.status, base.text = "withheld", WITHHELD
         base.cited = []

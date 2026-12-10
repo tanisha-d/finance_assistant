@@ -5,7 +5,7 @@ from eval.baseline_split import build_recursive_chunks, flatten
 from ingest.extract import extract_page
 from ingest.run import index_chunks, process_html
 from rag.embeddings import HashingEmbeddings
-from rag.retrievers import KeywordIndex, fuse, hybrid_search, tokenize, with_whole_tables
+from rag.retrievers import KeywordIndex, fuse, hybrid_search, tokenize, with_current_rate, with_whole_tables
 from rag.store import open_collection
 
 FIX = Path(__file__).parent / "fixtures"
@@ -76,3 +76,18 @@ def test_split_pdf_table_is_completed(tmp_path):
     assert [m["chunk_id"] for _, m, _ in hits] == ["c0", "c1", "c3"]
     web = {**meta(1), "page": 0}
     assert with_whole_tables(coll, [(docs[1], web, 0.2)]) == [(docs[1], web, 0.2)]
+
+
+def test_rate_questions_get_the_current_snapshot_first(tmp_path):
+    coll = open_collection(tmp_path / "chroma", name="rate_test", reset=True)
+    docs = ["The current cash rate is 4.85%.", "An old rate was 4.60%.", "history row"]
+    metas = [{"chunk_id": "now", "section": "Current cash rate", "is_current": True},
+             {"chunk_id": "old", "section": "Current cash rate", "is_current": False},
+             {"chunk_id": "hist", "section": "", "is_current": True}]
+    coll.add(ids=[m["chunk_id"] for m in metas], documents=docs, metadatas=metas,
+             embeddings=HashingEmbeddings().embed_documents(docs))
+    hits = [(docs[2], metas[2], 0.3)]
+
+    for question in ("Do rate changes affect how much I can borrow?", "How has the cash rate moved?"):
+        assert [m["chunk_id"] for _, m, _ in with_current_rate(coll, question, hits)] == ["now", "hist"]
+    assert with_current_rate(coll, "What is the concessional contributions cap?", hits) == hits

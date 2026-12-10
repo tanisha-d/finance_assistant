@@ -15,6 +15,8 @@ import re
 
 from rank_bm25 import BM25Okapi
 
+from rag.config import CURRENT_RATE_SECTION
+
 RRF_K = 60       # the usual constant; larger values flatten the gap between ranks
 POOL = 50        # candidates taken from each search before fusing
 
@@ -112,6 +114,25 @@ def with_whole_tables(coll, hits):
     return out
 
 
+_ABOUT_RATES = re.compile(r"\b(cash[\s-]rate|interest rates?|rba|rates? (changes?|rises?|cuts?|hikes?|moves?))\b", re.I)
+
+
+def with_current_rate(coll, question: str, hits):
+    """
+    Questions about rates always get the current cash rate snapshot, first. Search
+    alone ranks it behind decades of history-table chunks, and the model then reads
+    an old rate as today's.
+    """
+    if not _ABOUT_RATES.search(question):
+        return hits
+    res = coll.get(where={"$and": [{"section": CURRENT_RATE_SECTION}, {"is_current": True}]},
+                   include=["documents", "metadatas"])
+    current = [(d, m, None) for d, m in zip(res["documents"], res["metadatas"])]
+    ids = {m["chunk_id"] for _, m, _ in current}
+    return current + [h for h in hits if h[1]["chunk_id"] not in ids]
+
+
 def answer_search(coll, embedder, question: str, k: int = 5):
-    """What the answer chain retrieves: dense top k, with split PDF tables completed."""
-    return with_whole_tables(coll, dense_search(coll, embedder, question, k))
+    """What the answer chain retrieves: dense top k, split PDF tables completed, current rate added."""
+    hits = with_whole_tables(coll, dense_search(coll, embedder, question, k))
+    return with_current_rate(coll, question, hits)

@@ -85,3 +85,16 @@ def test_model_punctuation_is_normalised():
 def test_year_basis_is_labelled_when_page_states_no_year():
     s = Source(1, TEXT, {**META, "fy_source": "retrieved"}, 0.2)
     assert "current when fetched 2026-11-30" in s.citation
+
+
+def test_old_rate_presented_as_current_is_withheld():
+    now = ("Cash rate target > Current cash rate\nThe current cash rate is 4.85%.",
+           {**META, "section": "Current cash rate"}, None)
+    old = ("Effective Date: 6 Oct 1993 | Cash rate target %: 4.75", {**META, "section": ""}, 0.3)
+    question = "What is the cash rate?"
+
+    wrong = ask("The current cash-rate target is 4.75 % [2].", question, hits=(now, old))
+    assert wrong.status == "withheld" and "RBA snapshot" in wrong.problems[0]
+    assert ask("The cash rate is 4.75% [1].", question, hits=(old,)).status == "withheld"   # no snapshot at all
+    assert ask("The current cash rate is 4.85% [1].", question, hits=(now, old)).status == "answered"
+    assert ask("In October 1993 the cash rate target was 4.75% [2].", question, hits=(now, old)).status == "answered"

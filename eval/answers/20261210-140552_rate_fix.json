@@ -1,0 +1,210 @@
+{
+  "label": "rate_fix",
+  "config": {
+    "model": "openai/gpt-oss-120b",
+    "agent": true,
+    "top_k": 5,
+    "max_distance": 0.45,
+    "n_chunks": 783,
+    "when": "2026-12-10T14:05:52"
+  },
+  "questions": [
+    {
+      "id": "Q022",
+      "question": "How do AustralianSuper's and Hostplus's balanced option fees compare?",
+      "tags": "multihop",
+      "expected_behaviour": "answer;calculation",
+      "status": "answered",
+      "behaviour_ok": "review",
+      "cites_expected": "yes",
+      "answer": "AustralianSuper MySuper Balanced option (FY 2026-27) charges a flat administration fee of **$1 per week** and an asset-based administration fee of **0.12 % p.a.**, capped at **$600 p.a.** [1]. Investment fees are **0.47 % p.a.** [3] and transaction costs are **0.06 % p.a.** [3]. For members with an account balance under $6,000 at the end of the financial year, administration and investment fees are capped at **3 % of the balance** [5].\n\nHostplus Balanced (MySuper) option (FY 2026-27) has an administration fee of **$78.00 p.a.** (equivalent to **$1.50 per week**) plus an estimated additional administration cost of **$51.28 p.a.** [14]. Investment fees are **0.83 % p.a.** [14] and transaction costs are **0.09 % p.a.** [14]. For balances under $6,000, total administration and investment fees are capped at **3 % of the balance** [2]. Investment fees may also include performance fees of up to **0.29 % p.a.** [2].",
+      "cited_urls": [
+        "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+        "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+        "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+        "https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",
+        "https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf"
+      ],
+      "problems": [],
+      "raw": "AustralianSuper\u202fMySuper\u202fBalanced\u202foption (FY\u202f2026\u201127) charges a flat administration fee of **$1 per week** and an asset\u2011based administration fee of **0.12\u202f%\u202fp.a.**, capped at **$600\u202fp.a.**\u202f[1]. Investment fees are **0.47\u202f%\u202fp.a.**\u202f[3] and transaction costs are **0.06\u202f%\u202fp.a.**\u202f[3]. For members with an account balance under\u202f$6,000 at the end of the financial year, administration and investment fees are capped at **3\u202f% of the balance**\u202f[5].\n\nHostplus\u202fBalanced (MySuper) option (FY\u202f2026\u201127) has an administration fee of **$78.00\u202fp.a.** (equivalent to **$1.50 per week**) plus an estimated additional administration cost of **$51.28\u202fp.a.**\u202f[14]. Investment fees are **0.83\u202f%\u202fp.a.**\u202f[14] and transaction costs are **0.09\u202f%\u202fp.a.**\u202f[14]. For balances under\u202f$6,000, total administration and investment fees are capped at **3\u202f% of the balance**\u202f[2]. Investment fees may also include performance fees of up to **0.29\u202f%\u202fp.a.**\u202f[2].",
+      "queries": [
+        "What are the annual fees on AustralianSuper's balanced option?",
+        "What are the annual fees on Hostplus's balanced option?"
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "url": "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+          "section": "6 Fees and costs > To find out more",
+          "distance": 0.2135208249092102,
+          "text": "AustralianSuper Plan (Accumulation) PDS > 6 Fees and costs > To find out more\nFees and costs summary AustralianSuper MySuper Balanced investment option\nType of fee or cost | Amount | How and when paid\nOngoing annual fees and costs1\nAdministration fees and costs | $1 per week | The Flat administration fee is deducted directly from your account on the last Friday of each month based on the number of Fridays in the month.\nAdministration fees and costs | Plus 0.12% p.a. of your account balance capped at $600 p.a. | The Asset-based administration fee is deducted directly from your account on the last Friday of each month based on your closing account balance on this date and is pro-rated based on the number of Fridays in the month.\nAdministration fees and costs | 0.00% p.a.2 | Administration costs paid from reserves that are not otherwise charged as administration fees. These costs are not directly charged to your account but have reduced the reserve balance held by the Fund to cover administration costs."
+        },
+        {
+          "n": 2,
+          "url": "https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",
+          "section": "6. Fees and costs > Fees and costs summary",
+          "distance": 0.24742388725280762,
+          "text": "Hostplus Superannuation and Personal Super PDS > 6. Fees and costs > Fees and costs summary\n- If your account balance for a product offered by Hostplus is less than $6,000 at the end of the financial year, certain fees and costs charged to you in relation to administration and investment are capped at 3% of the account balance. Any amount charged in excess of that cap will be refunded directly to your account. - In years where 53 Fridays occur, the annual fee will be $79.50. - The $1.50 weekly administration fee is a flat fee. For details of how and when this is paid, please refer to the \u2018Additional explanation of fees and costs\u2019 in our Fees and Costs Guide at hostplus.com.au/pds - Investment fees and costs include an amount up to 0.29% p.a. for performance fees. For details, please refer to the Fees and Costs Guide at hostplus.com.au/pds"
+        },
+        {
+          "n": 3,
+          "url": "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+          "section": "6 Fees and costs > To find out more",
+          "distance": 0.2135208249092102,
+          "text": "AustralianSuper Plan (Accumulation) PDS > 6 Fees and costs > To find out more\nFees and costs summary AustralianSuper MySuper Balanced investment option\nInvestment fees and costs2,3 | 0.47% p.a. | Deducted from pre-tax investment returns and reflected in the daily crediting rate.\nTransaction costs2 | 0.06% p.a. | Deducted from pre-tax investment returns and reflected in the daily crediting rate.\nMember activity related fees and costs\nBuy-sell spread | Nil | Not applicable.\nSwitching fee | Nil | Not applicable.\nOther fees and costs | See section 8 of this PDS for details of insurance fees and the Additional explanation of fees and costs at australiansuper.com/FeesandCostsGuide for details of other activity related fees and costs."
+        },
+        {
+          "n": 4,
+          "url": "https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",
+          "section": "Personal Super Plan > Low admin fees of only $1.50 Top performer over the long A wide choice of investment",
+          "distance": 0.2632197141647339,
+          "text": "Hostplus Superannuation and Personal Super PDS > Personal Super Plan > Low admin fees of only $1.50 Top performer over the long A wide choice of investment\nComparison is based on the total administration fees and costs assuming a $50k account balance. - Hostplus Balanced (MySuper) investment option compared to the SuperRatings Accumulation Fund Crediting Rate Survey \u2013 SR50 MySuper Index at 30 June 2026. Past performance is not a reliable indicator of future performance. - Awards and ratings are only one factor to consider when choosing a super fund. Visit hostplus.com.au/awards for awards criteria and disclaimers. - Eligibility conditions apply."
+        },
+        {
+          "n": 5,
+          "url": "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+          "section": "6 Fees and costs > To find out more",
+          "distance": 0.2135208249092102,
+          "text": "AustralianSuper Plan (Accumulation) PDS > 6 Fees and costs > To find out more\nFees and costs summary AustralianSuper MySuper Balanced investment option\n1If your account balance is less than $6,000 at the end of the financial year, certain fees and costs charged to you in relation to administration and investment are capped at 3% of your account balance. Any amount charged in excess of that cap will be refunded directly to your account. 2These percentages are based on actual costs for the previous financial year and are rounded to the nearest two decimal places. For details of how they are calculated see australiansuper.com/FeesandCostsGuide The actual amounts you'll be charged for this financial year will depend on the actual fees and costs incurred and may be more or less than the percentages shown. 3Investment fees and costs include Performance fees of 0.07% p.a."
+        },
+        {
+          "n": 6,
+          "url": "https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",
+          "section": "6. Fees and costs > To find out more",
+          "distance": 0.26903992891311646,
+          "text": "Hostplus Superannuation and Personal Super PDS > 6. Fees and costs > To find out more\nPlease note: This statement is prescribed by law. Hostplus fees are not negotiable. This section gives you a summary of the fees and costs you may be charged for the Balanced (MySuper) option. Other fees and costs may apply. You can use the fees and costs summary to compare costs between different super products. Fees and costs are either deducted directly from your account, from investment returns before they\u2019re applied to your account, or from the assets of the Fund as a whole. You can learn more about different types of fees and costs such as administration fees, investment fees and costs and advice fees in the Fees and Costs Guide, and should read this information because it is important to understand their impact on your investment."
+        },
+        {
+          "n": 7,
+          "url": "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+          "section": "6 Fees and costs > To find out more",
+          "distance": 0.2315143346786499,
+          "text": "AustralianSuper Plan (Accumulation) PDS > 6 Fees and costs > To find out more\nThis section shows the fees and other costs you may be charged for the AustralianSuper MySuper Balanced investment option. These fees and other costs may be deducted from your account, from the returns on your investment or from the assets of the superannuation entity as a whole. You can use this information to compare fees and costs between different superannuation products. See australiansuper.com/FeesandCostsGuide for the fees and costs for our other investment options."
+        },
+        {
+          "n": 8,
+          "url": "https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",
+          "section": "Personal Super Plan > Low admin fees of only $1.50 Top performer over the long A wide choice of investment",
+          "distance": 0.2786458134651184,
+          "text": "Hostplus Superannuation and Personal Super PDS > Personal Super Plan > Low admin fees of only $1.50 Top performer over the long A wide choice of investment\nYou should read the important information about How super works for more detail about these benefits and any conditions that apply before making a decision. Go to the How Super Works Guide at hostplus.com.au/pds. The material relating to How super works may change between the time when you read this Statement and the day when you acquire the product. Always visit our website for the latest information. - See the Fees and costs summary for more information. - Other fees and costs apply. Refer to the Fees and costs summary. Hostplus Balanced (MySuper) investment option compared to SuperRatings fee data for public offer MySuper products extracted from SMART platform on 21 July 2026. Comparison is based on the total administration fees and costs assuming a $50k account balance."
+        },
+        {
+          "n": 9,
+          "url": "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+          "section": "We\u2019re here to help you get the most from your money today and tomorrow. That\u2019s why we offer simple and effective solutions to help you manage your account. > Get more from being a member",
+          "distance": 0.2602205276489258,
+          "text": "AustralianSuper Plan (Accumulation) PDS > We\u2019re here to help you get the most from your money today and tomorrow. That\u2019s why we offer simple and effective solutions to help you manage your account. > Get more from being a member\n1AustralianSuper Balanced investment option compared to the SuperRatings Fund Crediting Rate Survey - SR Balanced (60-76) Index to 30 June 2026. Investment returns aren't guaranteed. Past performance is not a reliable indicator of future returns. 2Eligibility criteria apply - see Section 8 Insurance in your super for details. 3Personal advice is given by a separate legal entity, not by AustralianSuper Pty Ltd. Some personal advice may incur a fee, which will be disclosed before any work is completed. Subject to meeting eligibility criteria, fees for advice about your AustralianSuper account may be deducted from your account with your consent."
+        },
+        {
+          "n": 10,
+          "url": "https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",
+          "section": "Personal Super Plan > Low admin fees of only $1.50 Top performer over the long A wide choice of investment",
+          "distance": 0.30243295431137085,
+          "text": "Hostplus Superannuation and Personal Super PDS > Personal Super Plan > Low admin fees of only $1.50 Top performer over the long A wide choice of investment\nper week.4 Our members pay term. Our Balanced (MySuper) options. Whether you love one of the lowest admin fees of investment option is a strong choosing or prefer to leave the any MySuper product in | long-term performer6, delivering decisions to us, our investment Australia.5 (Additional | value for our members. | options are designed to suit administration costs may apply.) | different preferences, timeframes and risk appetites."
+        },
+        {
+          "n": 11,
+          "url": "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+          "section": "6 Fees and costs > To find out more",
+          "distance": 0.265364408493042,
+          "text": "AustralianSuper Plan (Accumulation) PDS > 6 Fees and costs > To find out more\nIf you would like to find out more, or see the impact of the fees based on your own circumstances, the Australian Securities and Investments Commission (ASIC) Moneysmart website (moneysmart.gov.au) has a superannuation calculator to help you check out different fee options.\nThe information about negotiating lower fees is required by law. AustralianSuper's fees and costs are not negotiable."
+        },
+        {
+          "n": 12,
+          "url": "https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",
+          "section": "Personal Super Plan > Low admin fees of only $1.50 Top performer over the long A wide choice of investment",
+          "distance": 0.30970442295074463,
+          "text": "Hostplus Superannuation and Personal Super PDS > Personal Super Plan > Low admin fees of only $1.50 Top performer over the long A wide choice of investment\nThe comfort of being with an Award-winning products and Cost-effective insurance. For Industry SuperFund. We put | services. We measure our | death, terminal illness, total and you first, because we\u2019re run only success by the value we deliver permanent disablement and to benefit members, not | to our members, but it\u2019s great to income protection, providing shareholders. | be recognised as one of the | cover8 when you need it most. best!7 Learn more at hostplus.com.au/awards"
+        },
+        {
+          "n": 13,
+          "url": "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+          "section": "How we invest your money when you join: > Investment details for the Balanced option",
+          "distance": 0.27006661891937256,
+          "text": "AustralianSuper Plan (Accumulation) PDS > How we invest your money when you join: > Investment details for the Balanced option\nBalanced option investment mix - strategic asset allocation and ranges1 Australian shares 24% (10-45%) International shares 30.5% (10-45%) Private equity 5.5% (0-15%) Property and Infrastructure 18% (0-35%) Credit 4% (0-20%) Fixed interest 14% (0-25%) Cash 4% (0-20%) Other assets40% (0-5%)\nRisk level for the time invested1\nShort term | (if savings are required in 5 years or less) | Medium to high\nMedium term | (if savings are required after 5 to 20 years) | Medium\nLong term | (if savings are required after 20 years or more) | Low"
+        },
+        {
+          "n": 14,
+          "url": "https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",
+          "section": "6. Fees and costs > Fees and costs summary",
+          "distance": 0.3108941316604614,
+          "text": "Hostplus Superannuation and Personal Super PDS > 6. Fees and costs > Fees and costs summary\nBalanced (MySuper) option\nType of fee or cost | Amount | How and when paid\nOngoing annual fees and costsa\nAdministration fees and costs | $78.00 p.a.b ($1.50 per week) Plus $51.28 p.a. | Deducted monthly from your account on the last Friday of each month, based on when you join, or when your first contribution is received.c Additional administration costs are paid from the Fund\u2019s Administration Reserve, not your account. The amount shown is an estimate based on the costs deducted for the 12 months to 30 June 2026.\nInvestment fees and costsd | 0.83% p.a.e | Deducted daily from the assets of the investment option and reflected in the unit price.\nTransaction costs | 0.09% p.a.e | Deducted from the assets of the investment option as and when incurred and reflected in the unit price."
+        },
+        {
+          "n": 15,
+          "url": "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+          "section": "How we invest your money when you join: > Investment details for the Balanced option",
+          "distance": 0.28629493713378906,
+          "text": "AustralianSuper Plan (Accumulation) PDS > How we invest your money when you join: > Investment details for the Balanced option\nInvests in a wide range of assets with a focus on growth assets. Designed for members seeking medium to long-term growth with tolerance for short-term fluctuations."
+        },
+        {
+          "n": 16,
+          "url": "https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",
+          "section": "4. Risks of super | Other risks > What\u2019s \u2018MySuper\u2019?",
+          "distance": 0.3114662170410156,
+          "text": "Hostplus Superannuation and Personal Super PDS > 4. Risks of super | Other risks > What\u2019s \u2018MySuper\u2019?\nthe Balanced (MySuper) option may be decreased. If CPIplus exceeds a predetermined return, the excess amounts are transferred to the Balanced (MySuper) option. Please read the Investment Guide at hostplus.com.au/pds to learn more. - The level of investment risk is based on an industry-wide Standard Risk Measure. It shows the number of expected negative annual returns over a 20-year period. - The minimum suggested investment timeframe is based on the risk and return profile of this investment option. The timeframe considers volatility and the likelihood of negative annual returns in any one year. - The Strategic Asset Allocation provides guidance on how much Hostplus aims to invest in different asset classes over the long term."
+        }
+      ]
+    },
+    {
+      "id": "Q025",
+      "question": "Do rate changes affect how much I can borrow?",
+      "tags": "multihop;freshness",
+      "expected_behaviour": "answer",
+      "status": "not_found",
+      "behaviour_ok": "no",
+      "cites_expected": "no",
+      "answer": "I couldn't find this in my sources.",
+      "cited_urls": [],
+      "problems": [],
+      "raw": "I couldn't find this in my sources. The available sources provide the current cash rate and describe how fixed and variable home\u2011loan interest rates work, but they do not address whether rate changes affect borrowing capacity.",
+      "queries": [
+        "Do rate changes affect how much I can borrow?"
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "url": "https://www.rba.gov.au/cash-rate-target-overview.html",
+          "section": "Current cash rate",
+          "distance": null,
+          "text": "Cash rate target > Current cash rate\nThe current cash rate is 4.85%. RBA cash rate target: 4.85% per annum, effective 9 December 2026. This follows the Monetary Policy Board decision announced on 8 December 2026, which left the rate unchanged. The next Monetary Policy Board decision is due on 9 February 2027 at 2.30 pm Sydney time. Retrieved from the RBA on 2026-12-10."
+        },
+        {
+          "n": 2,
+          "url": "https://moneysmart.gov.au/home-loans/choosing-a-home-loan",
+          "section": "Compare interest rates",
+          "distance": 0.34076881408691406,
+          "text": "Choosing a home loan > Compare interest rates\nAn interest rate even 0.2% lower could save you thousands of dollars over time. The Moneysmart mortgage calculator shows current average interest rates for both principal and interest and interest-only home loans, across both owner occupier and investment loans.\nIt\u2019s important to weigh up the pros and cons of fixed and variable interest rates to decide which suits you.\nA fixed interest rate stays the same for a set period, usually between one and five years. During that time, your repayments won't change, even if market interest rates rise or fall.\nA variable interest rate can go up or down over time. Your lender decides whether to change the rate and by how much."
+        },
+        {
+          "n": 3,
+          "url": "https://www.rba.gov.au/statistics/cash-rate/",
+          "section": "",
+          "distance": 0.3614339232444763,
+          "text": "Cash Rate Target\nInterest Rate Decisions About the cash rate target This table records the percentage change in the cash rate target beside the new target for the cash rate since 6 January 2008\nEffective Date: 6 Oct 1993 | Change% points: 0.00 | Cash rate target %: 4.75 | Related Documents: \nEffective Date: 8 Sep 1993 | Change% points: 0.00 | Cash rate target %: 4.75 | Related Documents: \nEffective Date: 30 Jul 1993 | Change% points: -0.50 | Cash rate target %: 4.75 | Related Documents: Statement\nEffective Date: 7 Jul 1993 | Change% points: 0.00 | Cash rate target %: 5.25 | Related Documents: \nEffective Date: 2 Jun 1993 | Change% points: 0.00 | Cash rate target %: 5.25 | Related Documents: \nEffective Date: 5 May 1993 | Change% points: 0.00 | Cash rate target %: 5.25 | Related Documents: \nEffective Date: 7 Apr 1993 | Change% points: 0.00 | Cash rate target %: 5.25 | Related Documents: \nEffective Date: 23 Mar 1993 | Change% points: -0.50 | Cash rate target %: 5.25 | Related Documents: Statement"
+        },
+        {
+          "n": 4,
+          "url": "https://www.rba.gov.au/statistics/cash-rate/",
+          "section": "",
+          "distance": 0.3615025281906128,
+          "text": "Cash Rate Target\nInterest Rate Decisions About the cash rate target This table records the percentage change in the cash rate target beside the new target for the cash rate since 6 January 2008\nEffective Date: 5 Apr 2017 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes\nEffective Date: 8 Mar 2017 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes\nEffective Date: 8 Feb 2017 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes\nEffective Date: 7 Dec 2016 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes\nEffective Date: 2 Nov 2016 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes\nEffective Date: 5 Oct 2016 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes\nEffective Date: 7 Sep 2016 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes"
+        },
+        {
+          "n": 5,
+          "url": "https://www.rba.gov.au/statistics/cash-rate/",
+          "section": "",
+          "distance": 0.3626297116279602,
+          "text": "Cash Rate Target\nInterest Rate Decisions About the cash rate target This table records the percentage change in the cash rate target beside the new target for the cash rate since 6 January 2008\nEffective Date: 8 Oct 1997 | Change% points: 0.00 | Cash rate target %: 5.00 | Related Documents: \nEffective Date: 3 Sep 1997 | Change% points: 0.00 | Cash rate target %: 5.00 | Related Documents: \nEffective Date: 6 Aug 1997 | Change% points: 0.00 | Cash rate target %: 5.00 | Related Documents: \nEffective Date: 30 Jul 1997 | Change% points: -0.50 | Cash rate target %: 5.00 | Related Documents: Statement\nEffective Date: 2 Jul 1997 | Change% points: 0.00 | Cash rate target %: 5.50 | Related Documents: \nEffective Date: 4 Jun 1997 | Change% points: 0.00 | Cash rate target %: 5.50 | Related Documents: \nEffective Date: 23 May 1997 | Change% points: -0.50 | Cash rate target %: 5.50 | Related Documents: Statement\nEffective Date: 7 May 1997 | Change% points: 0.00 | Cash rate target %: 6.00 | Related Documents: "
+        },
+        {
+          "n": 6,
+          "url": "https://www.rba.gov.au/statistics/cash-rate/",
+          "section": "",
+          "distance": 0.3631446957588196,
+          "text": "Cash Rate Target\nInterest Rate Decisions About the cash rate target This table records the percentage change in the cash rate target beside the new target for the cash rate since 6 January 2008\nEffective Date: 8 Nov 2017 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes\nEffective Date: 4 Oct 2017 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes\nEffective Date: 6 Sep 2017 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes\nEffective Date: 2 Aug 2017 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes\nEffective Date: 5 Jul 2017 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes\nEffective Date: 7 Jun 2017 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes\nEffective Date: 3 May 2017 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes"
+        }
+      ]
+    }
+  ]
+}

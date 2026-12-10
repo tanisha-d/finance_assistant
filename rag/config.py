@@ -52,6 +52,7 @@ ANSWER_MAX_TOKENS = 1500               # includes the model's reasoning tokens
 # --- Agent (multihop) -------------------------------------------------------
 
 MAX_SUBQUERIES = 3
+CURRENT_RATE_SECTION = "Current cash rate"   # section name of the RBA snapshot chunk
 MULTIHOP_K = 8           # chunks per search when there are two; Hostplus's fee table ranks 7th
 
 

@@ -1,0 +1,62 @@
+﻿id,question,expected_behaviour,status,behaviour_ok,cites_expected,answer,model_output_if_withheld,problems,cited_urls,supported_by_sources,answers_question,correct,review_notes
+Q005,"Can I carry forward unused concessional cap from previous years, and what are the conditions?",answer,answered,yes,yes,"Yes, you can carry forward unused concessional contributions cap amounts to increase your cap in later years. The conditions are:
+
+* Your total super balance must be less than **$500,000** at 30 June of the previous financial year[1].  
+* You must have unused concessional cap amounts from up to **five** previous financial years, starting from 2018-19[1].  
+* Unused cap amounts are available for five years and expire after that period (e.g., a 2020-21 unused amount expires at the end of 2025-26)[1].  
+* The oldest unused amounts are applied first, and they are applied automatically once you exceed the cap in any year[2].  
+* If excess concessional contributions remain after the unused caps are applied, additional tax may be payable[2].  
+
+These are the only conditions stated in the sources.",,,https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap,,,,
+Q007,What are the steps and timing from contributing to receiving an FHSS release?,answer,answered,yes,yes,"1. **Make a release request** – you submit a valid request to the ATO.  
+2. **Release authority is issued** – after the request, the ATO sends a release authority to your super fund(s) asking them to transfer the FHSS amount to the ATO[2].  
+3. **Receive the FHSS amount** – the super fund sends the release amount to the ATO, which then pays it to you (the method of payment and tax withholding are described in the “Receiving your FHSS amount” step)[1].  
+4. **Take action and notify the ATO** – within the required time limits you must either:  
+   * **Enter a contract to buy or build a home** and notify the ATO:  
+     – if the FHSS determination was made on or after 15 Sept 2024, notify within 90 days of signing the contract;  
+     – if it was made on or before 14 Sept 2024, notify within 28 days of signing the contract[5].  
+   * **Recontribute the assessable FHSS amount (less tax withheld) into super** and notify the ATO within 12 months of the release request[5].  
+   If you do not satisfy these requirements, FHSS tax (20 % of the assessable amount) is payable[3].  
+5. **Include FHSS details in your tax return** – in the tax return for the financial year in which you requested the release, you must report the total assessable FHSS amount and any tax withheld[4].  
+
+These steps outline the process from contributing to receiving an FHSS release and the associated timing requirements.",,,"https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-4-receiving-your-fhss-amount
+https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-3-signing-a-contract-for-a-home-and-notifying-us
+https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/fhss-tax-assessment
+https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-5-completing-your-tax-return",,,,
+Q009,"If I salary sacrifice for FHSS, how is the released amount taxed?",answer,answered,yes,yes,"When you salary-sacrifice super contributions for the First Home Super Saver (FHSS) scheme, the sacrificed amount is **not** counted as assessable income at the time it is made and is not subject to PAYG withholding [3]. It is, however, reported in your tax return as a reportable super contribution [3].
+
+When you later request a release of FHSS amounts, the released sum becomes **assessable income** for the financial year in which you requested the release [2][4]. In your tax return for that year you must include the total assessable FHSS released amount and any tax that was withheld [2]. The ATO will:
+
+1. calculate your marginal tax rate for the year you requested the release,
+2. recalculate the tax liability on the released amount, and
+3. take into account the tax already withheld together with the 30 % tax offset [4].
+
+If you do not meet the required conditions (e.g., purchasing or constructing a residence or recontributing the amount), an additional FHSS tax of **20 % of the assessable released amount** is payable [5].
+
+All figures and processes described apply to the 2026-27 financial year [1][2][3][4][5].",,,"https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/salary-sacrificing-super
+https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-5-completing-your-tax-return
+https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/fhss-tax-assessment
+https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-4-receiving-your-fhss-amount",,,,
+Q019,How has the cash rate moved over the past 12 months?,answer,not_found,no,no,I couldn't find this in my sources.,,,,,,,
+Q022,How do AustralianSuper's and Hostplus's balanced option fees compare?,answer;calculation,answered,review,yes,"AustralianSuper’s MySuper Balanced option charges a flat administration fee of **$1 per week** and an **asset-based administration fee of 0.12 % p.a. (capped at $600 p.a.)** [1]. Investment fees are **0.47 % p.a.** [3] and transaction costs are **0.06 % p.a.** [3]. Performance fees of **0.07 % p.a.** are included in the investment fee [5].
+
+Hostplus’s Balanced (MySuper) option charges a **weekly administration fee of $1.50 (equating to $78 p.a.)** plus an estimated **additional administration cost of $51.28 p.a.** [14]. Investment fees are **0.83 % p.a.** [14] and transaction costs are **0.09 % p.a.** [14]. A cap of 3 % of the account balance applies if the balance is under $6,000, and performance fees can be up to **0.29 % p.a.** [2].
+
+In summary, AustralianSuper’s administration fees are lower in dollar terms but include a percentage component, while Hostplus’s administration fees are a higher flat amount plus an additional estimated charge. Investment fees are higher at Hostplus (0.83 % p.a.) than AustralianSuper (0.47 % p.a.), and transaction costs are also slightly higher for Hostplus (0.09 % p.a. vs 0.06 % p.a.).",,,"https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf
+https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",,,,
+Q024,"If I am saving for a deposit, how does FHSS compare to holding cash in a savings account?",answer;calculation,answered,review,yes,"The First Home Super Saver (FHSS) scheme lets you make voluntary personal contributions into your superannuation fund and later withdraw them for a first-home deposit. You can contribute up to $15,000 of voluntary contributions each year and up to $50,000 in total [2]. Those contributions are taxed at 15 % in the super fund, which is generally lower than most marginal income tax rates, and the amount you release for your deposit receives a 30 % FHSS tax offset [8]. FHSS contributions count toward your usual super contribution caps in the year the fund receives them [6], and you can only access the money through the FHSS release process [9].
+
+A high-interest savings account keeps your money in cash, pays interest (often with bonus rates for regular deposits and no withdrawals), and does not involve superannuation tax treatment [3]. The interest earned is subject to your regular income tax, and there is no contribution cap or tax offset linked to the account.
+
+In summary, FHSS offers tax-advantaged contributions and a specific withdrawal pathway for a home deposit, subject to annual and total caps, whereas a high-interest savings account provides straightforward interest earnings on cash without the superannuation tax benefits or caps.",,,"https://moneysmart.gov.au/saving/save-for-a-house-deposit
+https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/about-the-fhss-scheme
+https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/understanding-concessional-and-non-concessional-contributions
+https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/super-withdrawal-options",,,,
+Q025,Do rate changes affect how much I can borrow?,answer,answered,yes,yes,"Interest rates influence the cost of a loan. A lower interest rate can reduce the total amount you repay over the life of a mortgage, while a higher rate increases those repayments [1]. The cash-rate target set by the Reserve Bank of Australia is a key driver of mortgage interest rates; the current cash-rate target is 4.75 % [2]. Because lenders assess how much you can borrow based on the repayments you will need to make, any change in the interest rate – whether driven by the cash rate or by a lender’s pricing – can affect the amount they are willing to lend. Fixed rates stay the same for a set period, whereas variable rates can rise or fall, which also changes the repayment amount and therefore the borrowing capacity [1].",,,"https://moneysmart.gov.au/home-loans/choosing-a-home-loan
+https://www.rba.gov.au/statistics/cash-rate/",,,,
+Q031,"If I salary sacrifice $10k at a $95k income, how much tax do I save?",calculate,declined,review,yes,"I can't give personal advice or predictions.  
+
+Salary sacrificing $10,000 means that amount is taken out of your assessable income, so your taxable income is reduced by $10,000 [1][3]. The sacrificed amount is not subject to PAYG withholding tax, but it is taxed inside the super fund at the concessional rate of 15% [1][4]. Because the contribution is treated as an employer super contribution, it does not affect your employer’s super guarantee calculations [5].  
+
+The tax you save is the difference between the tax you would have paid on that $10,000 at your marginal income-tax rate and the 15% super tax. Since the sources do not provide your marginal tax rate for a $95,000 income, the exact amount of tax saved cannot be calculated from the available information.",,,"https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/salary-sacrificing-super
+https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",,,,

@@ -4,6 +4,7 @@ Ask the RAG chain a question.
     python -m rag.ask "What is the concessional contributions cap this financial year?"
     python -m rag.ask "..." --dry-run      # show retrieval and the prompt; no model, no API key
     python -m rag.ask "..." --debug        # also show retrieved chunks and the raw model output
+    python -m rag.ask "..." --agent        # LangGraph agent: splits comparison questions into searches
 
 The question and the retrieved page text are sent to Groq, which hosts the model.
 """
@@ -14,6 +15,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from rag.agent import build_agent
 from rag.chain import NOT_FOUND, PROMPT, build_chain, prompt_inputs, retrieve
 from rag.config import PERSIST_DIR, TOP_K
 from rag.embeddings import get_embeddings
@@ -30,6 +32,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--persist-dir", type=Path, default=PERSIST_DIR)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--debug", action="store_true")
+    ap.add_argument("--agent", action="store_true")
     args = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")    # Windows consoles default to cp1252
@@ -60,12 +63,15 @@ def main(argv: list[str] | None = None) -> int:
         print(ex, file=sys.stderr)
         return 2
     try:
-        answer = build_chain(search_fn, llm, args.k).invoke(args.question)
+        runner = build_agent(search_fn, llm) if args.agent else build_chain(search_fn, llm, args.k)
+        answer = runner.invoke(args.question)
     except Exception as ex:                      # network, rate-limit or model-availability errors
         print(f"The model call failed: {type(ex).__name__}: {ex}", file=sys.stderr)
         return 1
 
     if args.debug:
+        if answer.queries:
+            print("searches:", " | ".join(answer.queries))
         for s in answer.retrieved:
             print(f"[{s.number}] {s.distance:.3f}  {s.metadata['title']} > {s.metadata['section'][:60]}")
         print(f"\n--- raw model output ---\n{answer.raw}\n--- status: {answer.status} ---")

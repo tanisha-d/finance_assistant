@@ -1,0 +1,621 @@
+{
+  "label": "agent_multihop",
+  "config": {
+    "model": "openai/gpt-oss-120b",
+    "agent": true,
+    "top_k": 5,
+    "max_distance": 0.45,
+    "n_chunks": 782,
+    "when": "2026-12-10T12:31:26"
+  },
+  "questions": [
+    {
+      "id": "Q005",
+      "question": "Can I carry forward unused concessional cap from previous years, and what are the conditions?",
+      "tags": "multihop",
+      "expected_behaviour": "answer",
+      "status": "answered",
+      "behaviour_ok": "yes",
+      "cites_expected": "yes",
+      "answer": "Yes, you can carry forward unused concessional contributions cap amounts to increase your cap in later years. The conditions are:\n\n* Your total super balance must be less than **$500,000** at 30 June of the previous financial year[1].  \n* You must have unused concessional cap amounts from up to **five** previous financial years, starting from 2018-19[1].  \n* Unused cap amounts are available for five years and expire after that period (e.g., a 2020-21 unused amount expires at the end of 2025-26)[1].  \n* The oldest unused amounts are applied first, and they are applied automatically once you exceed the cap in any year[2].  \n* If excess concessional contributions remain after the unused caps are applied, additional tax may be payable[2].  \n\nThese are the only conditions stated in the sources.",
+      "cited_urls": [
+        "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap",
+        "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap"
+      ],
+      "problems": [],
+      "raw": "Yes, you can carry forward unused concessional contributions cap amounts to increase your cap in later years. The conditions are:\n\n* Your total super balance must be less than **$500,000** at 30\u202fJune of the previous financial year\u30101\u3011.  \n* You must have unused concessional cap amounts from up to **five** previous financial years, starting from 2018\u201119\u30101\u3011.  \n* Unused cap amounts are available for five years and expire after that period (e.g., a 2020\u201121 unused amount expires at the end of 2025\u201126)\u30101\u3011.  \n* The oldest unused amounts are applied first, and they are applied automatically once you exceed the cap in any year\u30102\u3011.  \n* If excess concessional contributions remain after the unused caps are applied, additional tax may be payable\u30102\u3011.  \n\nThese are the only conditions stated in the sources.",
+      "queries": [
+        "Can I carry forward unused concessional cap from previous years, and what are the conditions?"
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap",
+          "section": "Carry forward unused contribution cap amounts",
+          "distance": 0.19070279598236084,
+          "text": "Concessional contributions cap > Carry forward unused contribution cap amounts\nIf you have unused concessional cap amounts from previous years, you may be able to carry them forward to increase your contribution caps in later years. You're eligible to do this if you have both:\n- a total super balance of less than $500,000 at 30 June of the previous financial year\n- unused concessional contributions cap amounts from up to 5 previous years.\nThe unused cap amounts you can carry forward depends on the amount you have contributed in previous years, starting from 2018\u201319. You can carry forward unused cap amounts from up to 5 previous financial years, including when you were not a member of a super fund.\nUnused cap amounts are available for 5 years and expire after this. For example, a 2020\u201321 unused cap amount that is not used by the end of 2025\u201326 will expire."
+        },
+        {
+          "n": 2,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap",
+          "section": "Carry forward unused contribution cap amounts",
+          "distance": 0.22398334741592407,
+          "text": "Concessional contributions cap > Carry forward unused contribution cap amounts\nThe oldest available unused cap amounts are carried forward first. For example, unused cap amounts from 2020\u201321 would be used to increase your cap first before unused cap amounts from 2021\u201322.\nUnused concessional cap amounts are applied automatically once you exceed the cap in any year.\nIf you still have made excess concessional contributions (ECC) after applying unused cap amounts, you may need to pay extra tax.\nYour available carry-forward contribution amounts are shown on ATO online services (select Super, Information, then Carry forward concessional contributions)."
+        },
+        {
+          "n": 3,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/non-concessional-contributions-cap",
+          "section": "Bring-forward arrangement > Total super balance determines bring-forward cap",
+          "distance": 0.2747243642807007,
+          "text": "Non-concessional contributions cap > Bring-forward arrangement > Total super balance determines bring-forward cap\nFor example, if you used your total increased bring-forward cap in the first year, you would have a nil cap for the next 2 years. For 2017\u201318 onwards, the remaining cap amount for the second or third year of a bring-forward arrangement is reduced to nil for a financial year if your total super balance is greater than or equal to the general transfer balance cap at the end of 30 June of the previous financial year."
+        },
+        {
+          "n": 4,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/non-concessional-contributions-cap",
+          "section": "Bring-forward arrangement",
+          "distance": 0.280508816242218,
+          "text": "Non-concessional contributions cap > Bring-forward arrangement\nYour non-concessional contributions cap can be changed if you're eligible for the bring-forward arrangement.\nThis allows you to bring forward the equivalent of 1 or 2 years of your annual cap from future years. This means you can make contributions up to 2 or 3 times the annual cap amount in the first year of the bring-forward period. Any amount of the bring-forward cap that's unused in the first year can be used in the remaining 1 or 2 years.\nEligibility for the bring-forward arrangement depends on your age and your total super balance. Apart from these criteria, there are age-related and other restrictions on the types of non-concessional contributions your fund may be able to accept."
+        },
+        {
+          "n": 5,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/non-concessional-contributions-cap",
+          "section": "Bring-forward arrangement > Transitional period",
+          "distance": 0.28485578298568726,
+          "text": "Non-concessional contributions cap > Bring-forward arrangement > Transitional period\nFor 2017\u201318 and 2018\u201319, the remaining cap amount for the second and third years of a bring-forward arrangement was reduced to nil for a financial year if your total super balance was equal to or more than the general transfer balance cap on 30 June of the previous financial year."
+        }
+      ]
+    },
+    {
+      "id": "Q007",
+      "question": "What are the steps and timing from contributing to receiving an FHSS release?",
+      "tags": "multihop",
+      "expected_behaviour": "answer",
+      "status": "answered",
+      "behaviour_ok": "yes",
+      "cites_expected": "yes",
+      "answer": "1. **Make a release request** \u2013 you submit a valid request to the ATO.  \n2. **Release authority is issued** \u2013 after the request, the ATO sends a release authority to your super fund(s) asking them to transfer the FHSS amount to the ATO[2].  \n3. **Receive the FHSS amount** \u2013 the super fund sends the release amount to the ATO, which then pays it to you (the method of payment and tax withholding are described in the \u201cReceiving your FHSS amount\u201d step)[1].  \n4. **Take action and notify the ATO** \u2013 within the required time limits you must either:  \n   * **Enter a contract to buy or build a home** and notify the ATO:  \n     \u2013 if the FHSS determination was made on or after 15 Sept 2024, notify within 90 days of signing the contract;  \n     \u2013 if it was made on or before 14 Sept 2024, notify within 28 days of signing the contract[5].  \n   * **Recontribute the assessable FHSS amount (less tax withheld) into super** and notify the ATO within 12 months of the release request[5].  \n   If you do not satisfy these requirements, FHSS tax (20 % of the assessable amount) is payable[3].  \n5. **Include FHSS details in your tax return** \u2013 in the tax return for the financial year in which you requested the release, you must report the total assessable FHSS amount and any tax withheld[4].  \n\nThese steps outline the process from contributing to receiving an FHSS release and the associated timing requirements.",
+      "cited_urls": [
+        "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-4-receiving-your-fhss-amount",
+        "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-4-receiving-your-fhss-amount",
+        "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-3-signing-a-contract-for-a-home-and-notifying-us",
+        "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/fhss-tax-assessment",
+        "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-5-completing-your-tax-return"
+      ],
+      "problems": [],
+      "raw": "1. **Make a release request** \u2013 you submit a valid request to the ATO.  \n2. **Release authority is issued** \u2013 after the request, the ATO sends a release authority to your super fund(s) asking them to transfer the FHSS amount to the ATO\u30102\u3011.  \n3. **Receive the FHSS amount** \u2013 the super fund sends the release amount to the ATO, which then pays it to you (the method of payment and tax withholding are described in the \u201cReceiving your FHSS amount\u201d step)\u30101\u3011.  \n4. **Take action and notify the ATO** \u2013 within the required time limits you must either:  \n   * **Enter a contract to buy or build a home** and notify the ATO:  \n     \u2013 if the FHSS determination was made on or after\u202f15\u202fSept\u202f2024, notify within\u202f90\u202fdays of signing the contract;  \n     \u2013 if it was made on or before\u202f14\u202fSept\u202f2024, notify within\u202f28\u202fdays of signing the contract\u30105\u3011.  \n   * **Recontribute the assessable FHSS amount (less tax withheld) into super** and notify the ATO within\u202f12\u202fmonths of the release request\u30105\u3011.  \n   If you do not satisfy these requirements, FHSS tax (20\u202f% of the assessable amount) is payable\u30103\u3011.  \n5. **Include FHSS details in your tax return** \u2013 in the tax return for the financial year in which you requested the release, you must report the total assessable FHSS amount and any tax withheld\u30104\u3011.  \n\nThese steps outline the process from contributing to receiving an FHSS release and the associated timing requirements.",
+      "queries": [
+        "What are the steps and timing from contributing to receiving an FHSS release?"
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-4-receiving-your-fhss-amount",
+          "section": "",
+          "distance": 0.20454472303390503,
+          "text": "Step 4: Receiving your FHSS amount\nHow you receive your FHSS release and how it is taxed."
+        },
+        {
+          "n": 2,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-4-receiving-your-fhss-amount",
+          "section": "Issue of a release authority",
+          "distance": 0.23659968376159668,
+          "text": "Step 4: Receiving your FHSS amount > Issue of a release authority\nAfter you have made a valid release request, we'll issue a release authority to your super fund(s) requesting they send your FHSS release amounts to us."
+        },
+        {
+          "n": 3,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/fhss-tax-assessment",
+          "section": "What you must do after release",
+          "distance": 0.25202858448028564,
+          "text": "FHSS tax assessment > What you must do after release\nWhen you release amounts using the FHSS scheme, within the applicable time limits you must:\n- either enter a contract to purchase or construct residential premises in Australia or recontribute the required amount to your super fund\n- notify us which action you have taken and when.\nYou must do both within the specified time periods.\nIf you don't satisfy these requirements, you will be required to pay FHSS tax. This FHSS tax is in addition to any income tax you need to pay on the FHSS released amount.\nThe FHSS tax is calculated as 20% of your assessable FHSS released amount.\nWhen you need to pay FHSS tax, we will send you a notice of assessment which tells you:\n- the amount of FHSS tax payable\n- the due date for payment\n- how to pay it."
+        },
+        {
+          "n": 4,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-5-completing-your-tax-return",
+          "section": "Information to include in your tax return",
+          "distance": 0.2523231506347656,
+          "text": "Step 5: Completing your tax return > Information to include in your tax return\nIn your tax return for the financial year you request the release, you must include :\n- the total FHSS assessable released amount\n- the tax withheld.\nThis information will be shown on the FHSS payment summary.\nThis may be different to the financial year in which you receive the FHSS amount. For example, if you request a release of FHSS amounts on 30 June 2024, include the amount in your 2023\u201324 tax return \u2013 even though you won\u2019t receive the released amount until July 2024.\nSee the Instructions to complete your tax return for further details."
+        },
+        {
+          "n": 5,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-3-signing-a-contract-for-a-home-and-notifying-us",
+          "section": "Notifying us what you do with the release amount",
+          "distance": 0.2598470449447632,
+          "text": "Step 3: Signing a contract for a home and notifying us > Notifying us what you do with the release amount\nYou must notify us what you do with the amount released.\nIf you sign a contract to purchase or construct your home, and the FHSS determination you used to make your FHSS release request was made:\n- on or after 15 September 2024, you must notify us within 90 days (or other period we allow) of signing the contract\n- on or before 14 September 2024, you must notify us within 28 days (or other period we allow) of signing the contract.\nIf you recontribute the assessable FHSS released amount (less tax withheld) into your super fund, you must notify us within 12 months of the date you requested the release of your FHSS money.\nIf you don't notify us that you have done one of the above or you choose to keep the FHSS amount, you will be subject to FHSS tax."
+        }
+      ]
+    },
+    {
+      "id": "Q009",
+      "question": "If I salary sacrifice for FHSS, how is the released amount taxed?",
+      "tags": "multihop",
+      "expected_behaviour": "answer",
+      "status": "answered",
+      "behaviour_ok": "yes",
+      "cites_expected": "yes",
+      "answer": "When you salary-sacrifice super contributions for the First Home Super Saver (FHSS) scheme, the sacrificed amount is **not** counted as assessable income at the time it is made and is not subject to PAYG withholding [3]. It is, however, reported in your tax return as a reportable super contribution [3].\n\nWhen you later request a release of FHSS amounts, the released sum becomes **assessable income** for the financial year in which you requested the release [2][4]. In your tax return for that year you must include the total assessable FHSS released amount and any tax that was withheld [2]. The ATO will:\n\n1. calculate your marginal tax rate for the year you requested the release,\n2. recalculate the tax liability on the released amount, and\n3. take into account the tax already withheld together with the 30 % tax offset [4].\n\nIf you do not meet the required conditions (e.g., purchasing or constructing a residence or recontributing the amount), an additional FHSS tax of **20 % of the assessable released amount** is payable [5].\n\nAll figures and processes described apply to the 2026-27 financial year [1][2][3][4][5].",
+      "cited_urls": [
+        "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/salary-sacrificing-super",
+        "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-5-completing-your-tax-return",
+        "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-5-completing-your-tax-return",
+        "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/fhss-tax-assessment",
+        "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-4-receiving-your-fhss-amount"
+      ],
+      "problems": [],
+      "raw": "When you salary\u2011sacrifice super contributions for the First Home Super Saver (FHSS) scheme, the sacrificed amount is **not** counted as assessable income at the time it is made and is not subject to PAYG withholding\u202f[3]. It is, however, reported in your tax return as a reportable super contribution\u202f[3].\n\nWhen you later request a release of FHSS amounts, the released sum becomes **assessable income** for the financial year in which you requested the release\u202f[2][4]. In your tax return for that year you must include the total assessable FHSS released amount and any tax that was withheld\u202f[2]. The ATO will:\n\n1. calculate your marginal tax rate for the year you requested the release,\n2. recalculate the tax liability on the released amount, and\n3. take into account the tax already withheld together with the 30\u202f% tax offset\u202f[4].\n\nIf you do not meet the required conditions (e.g., purchasing or constructing a residence or recontributing the amount), an additional FHSS tax of **20\u202f% of the assessable released amount** is payable\u202f[5].\n\nAll figures and processes described apply to the 2026\u201127 financial year\u202f[1][2][3][4][5].",
+      "queries": [
+        "If I salary sacrifice for FHSS, how is the released amount taxed?"
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-4-receiving-your-fhss-amount",
+          "section": "",
+          "distance": 0.24611759185791016,
+          "text": "Step 4: Receiving your FHSS amount\nHow you receive your FHSS release and how it is taxed."
+        },
+        {
+          "n": 2,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-5-completing-your-tax-return",
+          "section": "Information to include in your tax return",
+          "distance": 0.27560168504714966,
+          "text": "Step 5: Completing your tax return > Information to include in your tax return\nIn your tax return for the financial year you request the release, you must include :\n- the total FHSS assessable released amount\n- the tax withheld.\nThis information will be shown on the FHSS payment summary.\nThis may be different to the financial year in which you receive the FHSS amount. For example, if you request a release of FHSS amounts on 30 June 2024, include the amount in your 2023\u201324 tax return \u2013 even though you won\u2019t receive the released amount until July 2024.\nSee the Instructions to complete your tax return for further details."
+        },
+        {
+          "n": 3,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/salary-sacrificing-super",
+          "section": "How salary sacrifice super contributions are treated",
+          "distance": 0.2788407802581787,
+          "text": "Salary sacrificing super > How salary sacrifice super contributions are treated\nThe sacrificed component of your total salary package is not counted as assessable income for tax purposes. This means that it is not subject to pay as you go (PAYG) withholding tax. However, salary sacrifice super contributions are included in your reportable super contributions and must be included in your tax return.\nIf salary sacrifice super contributions are made to a complying super fund, the sacrificed amount is not considered a fringe benefit and is not subject to fringe benefits tax."
+        },
+        {
+          "n": 4,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-5-completing-your-tax-return",
+          "section": "What we do with the information",
+          "distance": 0.28131961822509766,
+          "text": "Step 5: Completing your tax return > What we do with the information\nWhen you lodge your tax return, we will:\n1. calculate your actual marginal tax rate for the year in which you requested the release\n2. recalculate your tax liability on the released amount.\n3. take into account the tax that has already been withheld from your assessable FHSS released amount, together with the 30% tax offset.\nYour FHSS payment summary will show the assessable FHSS released amount and the amount of tax withheld."
+        },
+        {
+          "n": 5,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/fhss-tax-assessment",
+          "section": "What you must do after release",
+          "distance": 0.28247886896133423,
+          "text": "FHSS tax assessment > What you must do after release\nWhen you release amounts using the FHSS scheme, within the applicable time limits you must:\n- either enter a contract to purchase or construct residential premises in Australia or recontribute the required amount to your super fund\n- notify us which action you have taken and when.\nYou must do both within the specified time periods.\nIf you don't satisfy these requirements, you will be required to pay FHSS tax. This FHSS tax is in addition to any income tax you need to pay on the FHSS released amount.\nThe FHSS tax is calculated as 20% of your assessable FHSS released amount.\nWhen you need to pay FHSS tax, we will send you a notice of assessment which tells you:\n- the amount of FHSS tax payable\n- the due date for payment\n- how to pay it."
+        }
+      ]
+    },
+    {
+      "id": "Q019",
+      "question": "How has the cash rate moved over the past 12 months?",
+      "tags": "multihop;freshness",
+      "expected_behaviour": "answer",
+      "status": "not_found",
+      "behaviour_ok": "no",
+      "cites_expected": "no",
+      "answer": "I couldn't find this in my sources.",
+      "cited_urls": [],
+      "problems": [],
+      "raw": "I couldn't find this in my sources. The provided tables list cash\u2011rate targets for specific dates between 2002 and 2020, but they do not include any data for the most recent 12\u2011month period.",
+      "queries": [
+        "How has the cash rate moved over the past 12 months?"
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "url": "https://www.rba.gov.au/statistics/cash-rate/",
+          "section": "",
+          "distance": 0.34795624017715454,
+          "text": "Cash Rate Target\nInterest Rate Decisions About the cash rate target This table records the percentage change in the cash rate target beside the new target for the cash rate since 6 January 2008\nEffective Date: 3 Oct 2012 | Change% points: -0.25 | Cash rate target %: 3.25 | Related Documents: Statement Minutes\nEffective Date: 5 Sep 2012 | Change% points: 0.00 | Cash rate target %: 3.50 | Related Documents: Statement Minutes\nEffective Date: 8 Aug 2012 | Change% points: 0.00 | Cash rate target %: 3.50 | Related Documents: Statement Minutes\nEffective Date: 4 Jul 2012 | Change% points: 0.00 | Cash rate target %: 3.50 | Related Documents: Statement Minutes\nEffective Date: 6 Jun 2012 | Change% points: -0.25 | Cash rate target %: 3.50 | Related Documents: Statement Minutes\nEffective Date: 2 May 2012 | Change% points: -0.50 | Cash rate target %: 3.75 | Related Documents: Statement Minutes\nEffective Date: 4 Apr 2012 | Change% points: 0.00 | Cash rate target %: 4.25 | Related Documents: Statement Minutes"
+        },
+        {
+          "n": 2,
+          "url": "https://www.rba.gov.au/statistics/cash-rate/",
+          "section": "",
+          "distance": 0.35240817070007324,
+          "text": "Cash Rate Target\nInterest Rate Decisions About the cash rate target This table records the percentage change in the cash rate target beside the new target for the cash rate since 6 January 2008\nEffective Date: 7 Mar 2012 | Change% points: 0.00 | Cash rate target %: 4.25 | Related Documents: Statement Minutes\nEffective Date: 8 Feb 2012 | Change% points: 0.00 | Cash rate target %: 4.25 | Related Documents: Statement Minutes\nEffective Date: 7 Dec 2011 | Change% points: -0.25 | Cash rate target %: 4.25 | Related Documents: Statement Minutes\nEffective Date: 2 Nov 2011 | Change% points: -0.25 | Cash rate target %: 4.50 | Related Documents: Statement Minutes\nEffective Date: 5 Oct 2011 | Change% points: 0.00 | Cash rate target %: 4.75 | Related Documents: Statement Minutes\nEffective Date: 7 Sep 2011 | Change% points: 0.00 | Cash rate target %: 4.75 | Related Documents: Statement Minutes\nEffective Date: 3 Aug 2011 | Change% points: 0.00 | Cash rate target %: 4.75 | Related Documents: Statement Minutes"
+        },
+        {
+          "n": 3,
+          "url": "https://www.rba.gov.au/statistics/cash-rate/",
+          "section": "",
+          "distance": 0.35738933086395264,
+          "text": "Cash Rate Target\nInterest Rate Decisions About the cash rate target This table records the percentage change in the cash rate target beside the new target for the cash rate since 6 January 2008\nEffective Date: 2 Oct 2002 | Change% points: 0.00 | Cash rate target %: 4.75 | Related Documents: \nEffective Date: 4 Sep 2002 | Change% points: 0.00 | Cash rate target %: 4.75 | Related Documents: \nEffective Date: 7 Aug 2002 | Change% points: 0.00 | Cash rate target %: 4.75 | Related Documents: \nEffective Date: 3 Jul 2002 | Change% points: 0.00 | Cash rate target %: 4.75 | Related Documents: \nEffective Date: 5 Jun 2002 | Change% points: +0.25 | Cash rate target %: 4.75 | Related Documents: Statement\nEffective Date: 8 May 2002 | Change% points: +0.25 | Cash rate target %: 4.50 | Related Documents: Statement\nEffective Date: 3 Apr 2002 | Change% points: 0.00 | Cash rate target %: 4.25 | Related Documents: \nEffective Date: 6 Mar 2002 | Change% points: 0.00 | Cash rate target %: 4.25 | Related Documents: "
+        },
+        {
+          "n": 4,
+          "url": "https://www.rba.gov.au/statistics/cash-rate/",
+          "section": "",
+          "distance": 0.3606964349746704,
+          "text": "Cash Rate Target\nInterest Rate Decisions About the cash rate target This table records the percentage change in the cash rate target beside the new target for the cash rate since 6 January 2008\nEffective Date: 6 May 2020 | Change% points: 0.00 | Cash rate target %: 0.25 | Related Documents: Statement Minutes\nEffective Date: 8 Apr 2020 | Change% points: 0.00 | Cash rate target %: 0.25 | Related Documents: Statement Minutes\nEffective Date: 20 Mar 2020 | Change% points: -0.25 | Cash rate target %: 0.25 | Related Documents: Statement Minutes\nEffective Date: 4 Mar 2020 | Change% points: -0.25 | Cash rate target %: 0.50 | Related Documents: Statement Minutes\nEffective Date: 5 Feb 2020 | Change% points: 0.00 | Cash rate target %: 0.75 | Related Documents: Statement Minutes\nEffective Date: 4 Dec 2019 | Change% points: 0.00 | Cash rate target %: 0.75 | Related Documents: Statement Minutes\nEffective Date: 6 Nov 2019 | Change% points: 0.00 | Cash rate target %: 0.75 | Related Documents: Statement Minutes"
+        },
+        {
+          "n": 5,
+          "url": "https://www.rba.gov.au/statistics/cash-rate/",
+          "section": "",
+          "distance": 0.3618156909942627,
+          "text": "Cash Rate Target\nInterest Rate Decisions About the cash rate target This table records the percentage change in the cash rate target beside the new target for the cash rate since 6 January 2008\nEffective Date: 4 Jul 2018 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes\nEffective Date: 6 Jun 2018 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes\nEffective Date: 2 May 2018 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes\nEffective Date: 4 Apr 2018 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes\nEffective Date: 7 Mar 2018 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes\nEffective Date: 7 Feb 2018 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes\nEffective Date: 6 Dec 2017 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes"
+        }
+      ]
+    },
+    {
+      "id": "Q022",
+      "question": "How do AustralianSuper's and Hostplus's balanced option fees compare?",
+      "tags": "multihop",
+      "expected_behaviour": "answer;calculation",
+      "status": "answered",
+      "behaviour_ok": "review",
+      "cites_expected": "yes",
+      "answer": "AustralianSuper\u2019s MySuper Balanced option charges a flat administration fee of **$1 per week** and an **asset-based administration fee of 0.12 % p.a. (capped at $600 p.a.)** [1]. Investment fees are **0.47 % p.a.** [3] and transaction costs are **0.06 % p.a.** [3]. Performance fees of **0.07 % p.a.** are included in the investment fee [5].\n\nHostplus\u2019s Balanced (MySuper) option charges a **weekly administration fee of $1.50 (equating to $78 p.a.)** plus an estimated **additional administration cost of $51.28 p.a.** [14]. Investment fees are **0.83 % p.a.** [14] and transaction costs are **0.09 % p.a.** [14]. A cap of 3 % of the account balance applies if the balance is under $6,000, and performance fees can be up to **0.29 % p.a.** [2].\n\nIn summary, AustralianSuper\u2019s administration fees are lower in dollar terms but include a percentage component, while Hostplus\u2019s administration fees are a higher flat amount plus an additional estimated charge. Investment fees are higher at Hostplus (0.83 % p.a.) than AustralianSuper (0.47 % p.a.), and transaction costs are also slightly higher for Hostplus (0.09 % p.a. vs 0.06 % p.a.).",
+      "cited_urls": [
+        "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+        "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+        "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+        "https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",
+        "https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf"
+      ],
+      "problems": [],
+      "raw": "AustralianSuper\u2019s MySuper Balanced option charges a flat administration fee of **$1 per week** and an **asset\u2011based administration fee of 0.12\u202f%\u202fp.a. (capped at $600\u202fp.a.)**\u202f[1]. Investment fees are **0.47\u202f%\u202fp.a.**\u202f[3] and transaction costs are **0.06\u202f%\u202fp.a.**\u202f[3]. Performance fees of **0.07\u202f%\u202fp.a.** are included in the investment fee\u202f[5].\n\nHostplus\u2019s Balanced (MySuper) option charges a **weekly administration fee of $1.50 (equating to $78\u202fp.a.)** plus an estimated **additional administration cost of $51.28\u202fp.a.**\u202f[14]. Investment fees are **0.83\u202f%\u202fp.a.**\u202f[14] and transaction costs are **0.09\u202f%\u202fp.a.**\u202f[14]. A cap of 3\u202f% of the account balance applies if the balance is under $6,000, and performance fees can be up to **0.29\u202f%\u202fp.a.**\u202f[2].\n\nIn summary, AustralianSuper\u2019s administration fees are lower in dollar terms but include a percentage component, while Hostplus\u2019s administration fees are a higher flat amount plus an additional estimated charge. Investment fees are higher at Hostplus (0.83\u202f%\u202fp.a.) than AustralianSuper (0.47\u202f%\u202fp.a.), and transaction costs are also slightly higher for Hostplus (0.09\u202f%\u202fp.a. vs 0.06\u202f%\u202fp.a.).",
+      "queries": [
+        "What are the annual fees on AustralianSuper's balanced option?",
+        "What are the annual fees on Hostplus's balanced option?"
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "url": "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+          "section": "6 Fees and costs > To find out more",
+          "distance": 0.2135208249092102,
+          "text": "AustralianSuper Plan (Accumulation) PDS > 6 Fees and costs > To find out more\nFees and costs summary AustralianSuper MySuper Balanced investment option\nType of fee or cost | Amount | How and when paid\nOngoing annual fees and costs1\nAdministration fees and costs | $1 per week | The Flat administration fee is deducted directly from your account on the last Friday of each month based on the number of Fridays in the month.\nAdministration fees and costs | Plus 0.12% p.a. of your account balance capped at $600 p.a. | The Asset-based administration fee is deducted directly from your account on the last Friday of each month based on your closing account balance on this date and is pro-rated based on the number of Fridays in the month.\nAdministration fees and costs | 0.00% p.a.2 | Administration costs paid from reserves that are not otherwise charged as administration fees. These costs are not directly charged to your account but have reduced the reserve balance held by the Fund to cover administration costs."
+        },
+        {
+          "n": 2,
+          "url": "https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",
+          "section": "6. Fees and costs > Fees and costs summary",
+          "distance": 0.24742388725280762,
+          "text": "Hostplus Superannuation and Personal Super PDS > 6. Fees and costs > Fees and costs summary\n- If your account balance for a product offered by Hostplus is less than $6,000 at the end of the financial year, certain fees and costs charged to you in relation to administration and investment are capped at 3% of the account balance. Any amount charged in excess of that cap will be refunded directly to your account. - In years where 53 Fridays occur, the annual fee will be $79.50. - The $1.50 weekly administration fee is a flat fee. For details of how and when this is paid, please refer to the \u2018Additional explanation of fees and costs\u2019 in our Fees and Costs Guide at hostplus.com.au/pds - Investment fees and costs include an amount up to 0.29% p.a. for performance fees. For details, please refer to the Fees and Costs Guide at hostplus.com.au/pds"
+        },
+        {
+          "n": 3,
+          "url": "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+          "section": "6 Fees and costs > To find out more",
+          "distance": 0.2135208249092102,
+          "text": "AustralianSuper Plan (Accumulation) PDS > 6 Fees and costs > To find out more\nFees and costs summary AustralianSuper MySuper Balanced investment option\nInvestment fees and costs2,3 | 0.47% p.a. | Deducted from pre-tax investment returns and reflected in the daily crediting rate.\nTransaction costs2 | 0.06% p.a. | Deducted from pre-tax investment returns and reflected in the daily crediting rate.\nMember activity related fees and costs\nBuy-sell spread | Nil | Not applicable.\nSwitching fee | Nil | Not applicable.\nOther fees and costs | See section 8 of this PDS for details of insurance fees and the Additional explanation of fees and costs at australiansuper.com/FeesandCostsGuide for details of other activity related fees and costs."
+        },
+        {
+          "n": 4,
+          "url": "https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",
+          "section": "Personal Super Plan > Low admin fees of only $1.50 Top performer over the long A wide choice of investment",
+          "distance": 0.2632197141647339,
+          "text": "Hostplus Superannuation and Personal Super PDS > Personal Super Plan > Low admin fees of only $1.50 Top performer over the long A wide choice of investment\nComparison is based on the total administration fees and costs assuming a $50k account balance. - Hostplus Balanced (MySuper) investment option compared to the SuperRatings Accumulation Fund Crediting Rate Survey \u2013 SR50 MySuper Index at 30 June 2026. Past performance is not a reliable indicator of future performance. - Awards and ratings are only one factor to consider when choosing a super fund. Visit hostplus.com.au/awards for awards criteria and disclaimers. - Eligibility conditions apply."
+        },
+        {
+          "n": 5,
+          "url": "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+          "section": "6 Fees and costs > To find out more",
+          "distance": 0.2135208249092102,
+          "text": "AustralianSuper Plan (Accumulation) PDS > 6 Fees and costs > To find out more\nFees and costs summary AustralianSuper MySuper Balanced investment option\n1If your account balance is less than $6,000 at the end of the financial year, certain fees and costs charged to you in relation to administration and investment are capped at 3% of your account balance. Any amount charged in excess of that cap will be refunded directly to your account. 2These percentages are based on actual costs for the previous financial year and are rounded to the nearest two decimal places. For details of how they are calculated see australiansuper.com/FeesandCostsGuide The actual amounts you'll be charged for this financial year will depend on the actual fees and costs incurred and may be more or less than the percentages shown. 3Investment fees and costs include Performance fees of 0.07% p.a."
+        },
+        {
+          "n": 6,
+          "url": "https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",
+          "section": "6. Fees and costs > To find out more",
+          "distance": 0.26903992891311646,
+          "text": "Hostplus Superannuation and Personal Super PDS > 6. Fees and costs > To find out more\nPlease note: This statement is prescribed by law. Hostplus fees are not negotiable. This section gives you a summary of the fees and costs you may be charged for the Balanced (MySuper) option. Other fees and costs may apply. You can use the fees and costs summary to compare costs between different super products. Fees and costs are either deducted directly from your account, from investment returns before they\u2019re applied to your account, or from the assets of the Fund as a whole. You can learn more about different types of fees and costs such as administration fees, investment fees and costs and advice fees in the Fees and Costs Guide, and should read this information because it is important to understand their impact on your investment."
+        },
+        {
+          "n": 7,
+          "url": "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+          "section": "6 Fees and costs > To find out more",
+          "distance": 0.2315143346786499,
+          "text": "AustralianSuper Plan (Accumulation) PDS > 6 Fees and costs > To find out more\nThis section shows the fees and other costs you may be charged for the AustralianSuper MySuper Balanced investment option. These fees and other costs may be deducted from your account, from the returns on your investment or from the assets of the superannuation entity as a whole. You can use this information to compare fees and costs between different superannuation products. See australiansuper.com/FeesandCostsGuide for the fees and costs for our other investment options."
+        },
+        {
+          "n": 8,
+          "url": "https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",
+          "section": "Personal Super Plan > Low admin fees of only $1.50 Top performer over the long A wide choice of investment",
+          "distance": 0.2786458134651184,
+          "text": "Hostplus Superannuation and Personal Super PDS > Personal Super Plan > Low admin fees of only $1.50 Top performer over the long A wide choice of investment\nYou should read the important information about How super works for more detail about these benefits and any conditions that apply before making a decision. Go to the How Super Works Guide at hostplus.com.au/pds. The material relating to How super works may change between the time when you read this Statement and the day when you acquire the product. Always visit our website for the latest information. - See the Fees and costs summary for more information. - Other fees and costs apply. Refer to the Fees and costs summary. Hostplus Balanced (MySuper) investment option compared to SuperRatings fee data for public offer MySuper products extracted from SMART platform on 21 July 2026. Comparison is based on the total administration fees and costs assuming a $50k account balance."
+        },
+        {
+          "n": 9,
+          "url": "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+          "section": "We\u2019re here to help you get the most from your money today and tomorrow. That\u2019s why we offer simple and effective solutions to help you manage your account. > Get more from being a member",
+          "distance": 0.2602205276489258,
+          "text": "AustralianSuper Plan (Accumulation) PDS > We\u2019re here to help you get the most from your money today and tomorrow. That\u2019s why we offer simple and effective solutions to help you manage your account. > Get more from being a member\n1AustralianSuper Balanced investment option compared to the SuperRatings Fund Crediting Rate Survey - SR Balanced (60-76) Index to 30 June 2026. Investment returns aren't guaranteed. Past performance is not a reliable indicator of future returns. 2Eligibility criteria apply - see Section 8 Insurance in your super for details. 3Personal advice is given by a separate legal entity, not by AustralianSuper Pty Ltd. Some personal advice may incur a fee, which will be disclosed before any work is completed. Subject to meeting eligibility criteria, fees for advice about your AustralianSuper account may be deducted from your account with your consent."
+        },
+        {
+          "n": 10,
+          "url": "https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",
+          "section": "Personal Super Plan > Low admin fees of only $1.50 Top performer over the long A wide choice of investment",
+          "distance": 0.30243295431137085,
+          "text": "Hostplus Superannuation and Personal Super PDS > Personal Super Plan > Low admin fees of only $1.50 Top performer over the long A wide choice of investment\nper week.4 Our members pay term. Our Balanced (MySuper) options. Whether you love one of the lowest admin fees of investment option is a strong choosing or prefer to leave the any MySuper product in | long-term performer6, delivering decisions to us, our investment Australia.5 (Additional | value for our members. | options are designed to suit administration costs may apply.) | different preferences, timeframes and risk appetites."
+        },
+        {
+          "n": 11,
+          "url": "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+          "section": "6 Fees and costs > To find out more",
+          "distance": 0.265364408493042,
+          "text": "AustralianSuper Plan (Accumulation) PDS > 6 Fees and costs > To find out more\nIf you would like to find out more, or see the impact of the fees based on your own circumstances, the Australian Securities and Investments Commission (ASIC) Moneysmart website (moneysmart.gov.au) has a superannuation calculator to help you check out different fee options.\nThe information about negotiating lower fees is required by law. AustralianSuper's fees and costs are not negotiable."
+        },
+        {
+          "n": 12,
+          "url": "https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",
+          "section": "Personal Super Plan > Low admin fees of only $1.50 Top performer over the long A wide choice of investment",
+          "distance": 0.30970442295074463,
+          "text": "Hostplus Superannuation and Personal Super PDS > Personal Super Plan > Low admin fees of only $1.50 Top performer over the long A wide choice of investment\nThe comfort of being with an Award-winning products and Cost-effective insurance. For Industry SuperFund. We put | services. We measure our | death, terminal illness, total and you first, because we\u2019re run only success by the value we deliver permanent disablement and to benefit members, not | to our members, but it\u2019s great to income protection, providing shareholders. | be recognised as one of the | cover8 when you need it most. best!7 Learn more at hostplus.com.au/awards"
+        },
+        {
+          "n": 13,
+          "url": "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+          "section": "How we invest your money when you join: > Investment details for the Balanced option",
+          "distance": 0.27006661891937256,
+          "text": "AustralianSuper Plan (Accumulation) PDS > How we invest your money when you join: > Investment details for the Balanced option\nBalanced option investment mix - strategic asset allocation and ranges1 Australian shares 24% (10-45%) International shares 30.5% (10-45%) Private equity 5.5% (0-15%) Property and Infrastructure 18% (0-35%) Credit 4% (0-20%) Fixed interest 14% (0-25%) Cash 4% (0-20%) Other assets40% (0-5%)\nRisk level for the time invested1\nShort term | (if savings are required in 5 years or less) | Medium to high\nMedium term | (if savings are required after 5 to 20 years) | Medium\nLong term | (if savings are required after 20 years or more) | Low"
+        },
+        {
+          "n": 14,
+          "url": "https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",
+          "section": "6. Fees and costs > Fees and costs summary",
+          "distance": 0.3108941316604614,
+          "text": "Hostplus Superannuation and Personal Super PDS > 6. Fees and costs > Fees and costs summary\nBalanced (MySuper) option\nType of fee or cost | Amount | How and when paid\nOngoing annual fees and costsa\nAdministration fees and costs | $78.00 p.a.b ($1.50 per week) Plus $51.28 p.a. | Deducted monthly from your account on the last Friday of each month, based on when you join, or when your first contribution is received.c Additional administration costs are paid from the Fund\u2019s Administration Reserve, not your account. The amount shown is an estimate based on the costs deducted for the 12 months to 30 June 2026.\nInvestment fees and costsd | 0.83% p.a.e | Deducted daily from the assets of the investment option and reflected in the unit price.\nTransaction costs | 0.09% p.a.e | Deducted from the assets of the investment option as and when incurred and reflected in the unit price."
+        },
+        {
+          "n": 15,
+          "url": "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+          "section": "How we invest your money when you join: > Investment details for the Balanced option",
+          "distance": 0.28629493713378906,
+          "text": "AustralianSuper Plan (Accumulation) PDS > How we invest your money when you join: > Investment details for the Balanced option\nInvests in a wide range of assets with a focus on growth assets. Designed for members seeking medium to long-term growth with tolerance for short-term fluctuations."
+        },
+        {
+          "n": 16,
+          "url": "https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",
+          "section": "4. Risks of super | Other risks > What\u2019s \u2018MySuper\u2019?",
+          "distance": 0.3114662170410156,
+          "text": "Hostplus Superannuation and Personal Super PDS > 4. Risks of super | Other risks > What\u2019s \u2018MySuper\u2019?\nthe Balanced (MySuper) option may be decreased. If CPIplus exceeds a predetermined return, the excess amounts are transferred to the Balanced (MySuper) option. Please read the Investment Guide at hostplus.com.au/pds to learn more. - The level of investment risk is based on an industry-wide Standard Risk Measure. It shows the number of expected negative annual returns over a 20-year period. - The minimum suggested investment timeframe is based on the risk and return profile of this investment option. The timeframe considers volatility and the likelihood of negative annual returns in any one year. - The Strategic Asset Allocation provides guidance on how much Hostplus aims to invest in different asset classes over the long term."
+        }
+      ]
+    },
+    {
+      "id": "Q024",
+      "question": "If I am saving for a deposit, how does FHSS compare to holding cash in a savings account?",
+      "tags": "multihop",
+      "expected_behaviour": "answer;calculation",
+      "status": "answered",
+      "behaviour_ok": "review",
+      "cites_expected": "yes",
+      "answer": "The First Home Super Saver (FHSS) scheme lets you make voluntary personal contributions into your superannuation fund and later withdraw them for a first-home deposit. You can contribute up to $15,000 of voluntary contributions each year and up to $50,000 in total [2]. Those contributions are taxed at 15 % in the super fund, which is generally lower than most marginal income tax rates, and the amount you release for your deposit receives a 30 % FHSS tax offset [8]. FHSS contributions count toward your usual super contribution caps in the year the fund receives them [6], and you can only access the money through the FHSS release process [9].\n\nA high-interest savings account keeps your money in cash, pays interest (often with bonus rates for regular deposits and no withdrawals), and does not involve superannuation tax treatment [3]. The interest earned is subject to your regular income tax, and there is no contribution cap or tax offset linked to the account.\n\nIn summary, FHSS offers tax-advantaged contributions and a specific withdrawal pathway for a home deposit, subject to annual and total caps, whereas a high-interest savings account provides straightforward interest earnings on cash without the superannuation tax benefits or caps.",
+      "cited_urls": [
+        "https://moneysmart.gov.au/saving/save-for-a-house-deposit",
+        "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/about-the-fhss-scheme",
+        "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/understanding-concessional-and-non-concessional-contributions",
+        "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/super-withdrawal-options",
+        "https://moneysmart.gov.au/saving/save-for-a-house-deposit"
+      ],
+      "problems": [],
+      "raw": "The First Home Super Saver (FHSS) scheme lets you make voluntary personal contributions into your superannuation fund and later withdraw them for a first\u2011home deposit. You can contribute up to\u202f$15,000 of voluntary contributions each year and up to\u202f$50,000 in total\u202f[2]. Those contributions are taxed at 15\u202f% in the super fund, which is generally lower than most marginal income tax rates, and the amount you release for your deposit receives a 30\u202f% FHSS tax offset\u202f[8]. FHSS contributions count toward your usual super contribution caps in the year the fund receives them\u202f[6], and you can only access the money through the FHSS release process\u202f[9].\n\nA high\u2011interest savings account keeps your money in cash, pays interest (often with bonus rates for regular deposits and no withdrawals), and does not involve superannuation tax treatment\u202f[3]. The interest earned is subject to your regular income tax, and there is no contribution cap or tax offset linked to the account.\n\nIn summary, FHSS offers tax\u2011advantaged contributions and a specific withdrawal pathway for a home deposit, subject to annual and total caps, whereas a high\u2011interest savings account provides straightforward interest earnings on cash without the superannuation tax benefits or caps.",
+      "queries": [
+        "What are the benefits, contribution limits, and tax implications of the First Home Super Saver (FHSS) scheme for saving a home deposit?",
+        "What are the typical interest rates, fees, and accessibility features of a standard cash savings account for saving a home deposit in Australia?"
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/about-the-fhss-scheme",
+          "section": "",
+          "distance": 0.1531205177307129,
+          "text": "About the FHSS scheme\nLearn how the first home super saver (FHSS) scheme can help you save for your first home."
+        },
+        {
+          "n": 2,
+          "url": "https://moneysmart.gov.au/saving/save-for-a-house-deposit",
+          "section": "Decide where to put your deposit savings > First Home Super Saver Scheme (FHSSS)",
+          "distance": 0.3376353979110718,
+          "text": "Save for a house deposit > Decide where to put your deposit savings > First Home Super Saver Scheme (FHSSS)\nThis scheme lets you save money for your deposit inside your super account. The government taxes super at a lower rate, so this could help you reach your goal sooner. You can withdraw up to $15,000 of voluntary contributions each year, and up to $50,000 in total. Find out more about the first home super saver scheme on the Australian Tax Office website.\nJoin thousands of Australians and get tools, tips and calculators to help with your money - straight to your inbox each month."
+        },
+        {
+          "n": 3,
+          "url": "https://moneysmart.gov.au/saving/save-for-a-house-deposit",
+          "section": "Decide where to put your deposit savings",
+          "distance": 0.35156941413879395,
+          "text": "Save for a house deposit > Decide where to put your deposit savings\nHigh-interest savings account\nThese accounts pay you interest while keeping your money safe. Many also offer bonus interest if you deposit regularly and don\u2019t withdraw. It\u2019s a simple way to grow your deposit without taking on risk.\nOffset account\nIf you already have a home loan, an offset account can save you money. The lender counts the money in this account against your loan, so you pay less interest. Unlike a savings account, it won\u2019t earn interest. But it can reduce the cost of your loan over time."
+        },
+        {
+          "n": 4,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/eligibility-for-the-fhss-scheme",
+          "section": "",
+          "distance": 0.1956007480621338,
+          "text": "Eligibility for the FHSS scheme\nUnderstand the eligibility conditions for using the first home super savers scheme."
+        },
+        {
+          "n": 5,
+          "url": "https://moneysmart.gov.au/home-loans/choosing-a-home-loan",
+          "section": "Compare interest rates",
+          "distance": 0.3517046570777893,
+          "text": "Choosing a home loan > Compare interest rates\nAn interest rate even 0.2% lower could save you thousands of dollars over time. The Moneysmart mortgage calculator shows current average interest rates for both principal and interest and interest-only home loans, across both owner occupier and investment loans.\nIt\u2019s important to weigh up the pros and cons of fixed and variable interest rates to decide which suits you.\nA fixed interest rate stays the same for a set period, usually between one and five years. During that time, your repayments won't change, even if market interest rates rise or fall.\nA variable interest rate can go up or down over time. Your lender decides whether to change the rate and by how much."
+        },
+        {
+          "n": 6,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/understanding-concessional-and-non-concessional-contributions",
+          "section": "First home super saver scheme contributions",
+          "distance": 0.19882500171661377,
+          "text": "Understanding concessional and non-concessional contributions > First home super saver scheme contributions\nYou can contribute an amount up to your existing superannuation contribution caps into your super fund to save for your first home under the first home super saver (FHSS) scheme. If you exceed your caps (even if you made contributions only for the purposes of the FHSS scheme), you could pay more tax. This will be separate to any tax you pay on the FHSS release amount.\nYour FHSS contributions count towards your contribution caps in the year they are received by your fund."
+        },
+        {
+          "n": 7,
+          "url": "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+          "section": "6 Fees and costs > To find out more",
+          "distance": 0.35793620347976685,
+          "text": "AustralianSuper Plan (Accumulation) PDS > 6 Fees and costs > To find out more\nIf you would like to find out more, or see the impact of the fees based on your own circumstances, the Australian Securities and Investments Commission (ASIC) Moneysmart website (moneysmart.gov.au) has a superannuation calculator to help you check out different fee options.\nThe information about negotiating lower fees is required by law. AustralianSuper's fees and costs are not negotiable."
+        },
+        {
+          "n": 8,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/about-the-fhss-scheme",
+          "section": "How the FHSS scheme works",
+          "distance": 0.2037137746810913,
+          "text": "About the FHSS scheme > How the FHSS scheme works\nThe FHSS scheme helps you save for your first home by letting you:\n- put extra money into your super in the form of personal voluntary contributions\n- later withdraw the money to use as part of your home deposit.\nBecause super is taxed differently from your regular income, this can help your savings grow faster. Your voluntary concessional contributions are taxed at 15%, which is usually less than your marginal income tax rate. Assessable FHSS released amounts also benefit from a 30% FHSS tax offset.\nYou don't need to be an Australian citizen or Australian resident for tax purposes to use the FHSS scheme."
+        },
+        {
+          "n": 9,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/super-withdrawal-options",
+          "section": "Accessing your super early",
+          "distance": 0.3585358262062073,
+          "text": "When you can withdraw your super > Accessing your super early\nIn very limited circumstances, you can access your super early.\nThese circumstances include:\n- medical, compassionate, hardship and incapacity grounds\n- accessing your voluntary contributions through the First Home Super Saver scheme\n- being a temporary resident who is leaving Australia\n- having a low super balance, such as a super account balance of less than $200 after your employment is terminated lost super account with a balance of less than $200."
+        },
+        {
+          "n": 10,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/eligibility-for-the-fhss-scheme",
+          "section": "Eligibility for the FHSS scheme",
+          "distance": 0.23995274305343628,
+          "text": "Eligibility for the FHSS scheme > Eligibility for the FHSS scheme\nFor more examples about using the FHSS scheme, see Guidance Note GN 2024/1 First home super saver scheme."
+        },
+        {
+          "n": 11,
+          "url": "https://moneysmart.gov.au/how-super-works/types-of-super-funds",
+          "section": "Types of super funds",
+          "distance": 0.35934925079345703,
+          "text": "Types of super funds > Types of super funds\nThere are 5 main types of super funds in Australia. They all aim to help you build savings for retirement, but they work in slightly different ways.\n1. Industry funds\nOnce limited to workers in certain industries, most industry funds are now open to everyone.\n- Fees usually sit in the low to medium range.\n- Profits go back to members.\n- Most members hold accumulation accounts. Some longer-term members still have defined benefit accounts.\n- Most have a MySuper default option."
+        },
+        {
+          "n": 12,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/is-the-fhss-scheme-right-for-me",
+          "section": "What you need to know about using the FHSS scheme",
+          "distance": 0.2481449842453003,
+          "text": "Is the FHSS scheme right for me? > What you need to know about using the FHSS scheme\nThe FHSS isn't right for everybody. Before you start saving in your super fund, make sure you understand:\n- the impacts of using the scheme\n- property purchase considerations when using the scheme\n- the use of state or territory government concessions\n- the eligibility criteria.\nThe content on this page explains the basics of the FHSS. You can also visit the ATO Publication Ordering Service to place an order or download our FHSS scheme essentials (PDF, 365KB). The publication summarises everything to consider if you're planning to use your super savings to purchase your first home.\nFor technical information on the FHSS scheme, see:\n- Guidance Note GN 2024/1 First home super saver scheme\n- Taxation Ruling TR 2024/4 First home super saver scheme."
+        },
+        {
+          "n": 13,
+          "url": "https://www.rba.gov.au/publications/smp/2026/nov/overview.html",
+          "section": "Financial conditions appear to be restrictive, which is expected to weigh on domestic capacity pressures.",
+          "distance": 0.3618890047073364,
+          "text": "Statement on Monetary Policy \u2013 November 2026 Overview > Financial conditions appear to be restrictive, which is expected to weigh on domestic capacity pressures.\nFinancial conditions are judged to be restrictive. There is, however, significant uncertainty around the extent of this restrictiveness given conflicting evidence. Supporting this assessment, the current level of the cash rate is slightly above the top of the range of central estimates of the neutral rate, and the expected cash rate path is higher still. Housing prices have declined and new housing lending has fallen sharply. However, business credit growth remains strong and corporate risk premia remain low.\nThe Australian dollar has appreciated since the start of the year and is judged to be around estimates of its long-run equilibrium.\nAhead of the November meeting, market pricing was implying expectations of around one and a half further cash rate increases by mid-next year."
+        },
+        {
+          "n": 14,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-2-requesting-the-release-of-your-super-savings",
+          "section": "Previous unsuccessful requests to request a release",
+          "distance": 0.2588772773742676,
+          "text": "Step 2: Requesting the release of your super savings > Previous unsuccessful requests to request a release\nChanges to the first home super saver (FHSS) scheme which came into effect on 15 September 2024 may now allow some individuals, who were previously unsuccessful in releasing amounts under the FHSS scheme, to access eligible amounts.\nIf you attempted to use the FHSS scheme between 1 July 2018 and 14 September 2024 and didn't receive an FHSS amount, you can find out if you are now eligible to access an FHSS amount."
+        },
+        {
+          "n": 15,
+          "url": "https://moneysmart.gov.au/saving/ways-to-buy-a-home-sooner",
+          "section": "If you have a deposit but can't borrow enough > Reduce the amount you need to borrow",
+          "distance": 0.3632022738456726,
+          "text": "Ways to buy a home sooner > If you have a deposit but can't borrow enough > Reduce the amount you need to borrow\nThe Australian Government Help to Buy Scheme is a shared equity scheme for eligible home buyers and some people returning to home ownership.\nTo use the scheme, you'll need a minimum 2% deposit and a home loan from a participating lender. The Australian Government can contribute up to 30% of the purchase price for an existing home, or up to 40% for a new home. This reduces the size of the loan you need to take out.\nIn return, the government keeps a share of the property's value. Eligible first home buyers and some people returning to home ownership can use the scheme."
+        }
+      ]
+    },
+    {
+      "id": "Q025",
+      "question": "Do rate changes affect how much I can borrow?",
+      "tags": "multihop;freshness",
+      "expected_behaviour": "answer",
+      "status": "answered",
+      "behaviour_ok": "yes",
+      "cites_expected": "yes",
+      "answer": "Interest rates influence the cost of a loan. A lower interest rate can reduce the total amount you repay over the life of a mortgage, while a higher rate increases those repayments [1]. The cash-rate target set by the Reserve Bank of Australia is a key driver of mortgage interest rates; the current cash-rate target is 4.75 % [2]. Because lenders assess how much you can borrow based on the repayments you will need to make, any change in the interest rate \u2013 whether driven by the cash rate or by a lender\u2019s pricing \u2013 can affect the amount they are willing to lend. Fixed rates stay the same for a set period, whereas variable rates can rise or fall, which also changes the repayment amount and therefore the borrowing capacity [1].",
+      "cited_urls": [
+        "https://moneysmart.gov.au/home-loans/choosing-a-home-loan",
+        "https://www.rba.gov.au/statistics/cash-rate/"
+      ],
+      "problems": [],
+      "raw": "Interest rates influence the cost of a loan.\u202fA lower interest rate can reduce the total amount you repay over the life of a mortgage, while a higher rate increases those repayments\u202f[1]. The cash\u2011rate target set by the Reserve Bank of Australia is a key driver of mortgage interest rates; the current cash\u2011rate target is 4.75\u202f%\u202f[2]. Because lenders assess how much you can borrow based on the repayments you will need to make, any change in the interest rate \u2013 whether driven by the cash rate or by a lender\u2019s pricing \u2013 can affect the amount they are willing to lend. Fixed rates stay the same for a set period, whereas variable rates can rise or fall, which also changes the repayment amount and therefore the borrowing capacity\u202f[1].",
+      "queries": [
+        "Do rate changes affect how much I can borrow?"
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "url": "https://moneysmart.gov.au/home-loans/choosing-a-home-loan",
+          "section": "Compare interest rates",
+          "distance": 0.34076881408691406,
+          "text": "Choosing a home loan > Compare interest rates\nAn interest rate even 0.2% lower could save you thousands of dollars over time. The Moneysmart mortgage calculator shows current average interest rates for both principal and interest and interest-only home loans, across both owner occupier and investment loans.\nIt\u2019s important to weigh up the pros and cons of fixed and variable interest rates to decide which suits you.\nA fixed interest rate stays the same for a set period, usually between one and five years. During that time, your repayments won't change, even if market interest rates rise or fall.\nA variable interest rate can go up or down over time. Your lender decides whether to change the rate and by how much."
+        },
+        {
+          "n": 2,
+          "url": "https://www.rba.gov.au/statistics/cash-rate/",
+          "section": "",
+          "distance": 0.3614339232444763,
+          "text": "Cash Rate Target\nInterest Rate Decisions About the cash rate target This table records the percentage change in the cash rate target beside the new target for the cash rate since 6 January 2008\nEffective Date: 6 Oct 1993 | Change% points: 0.00 | Cash rate target %: 4.75 | Related Documents: \nEffective Date: 8 Sep 1993 | Change% points: 0.00 | Cash rate target %: 4.75 | Related Documents: \nEffective Date: 30 Jul 1993 | Change% points: -0.50 | Cash rate target %: 4.75 | Related Documents: Statement\nEffective Date: 7 Jul 1993 | Change% points: 0.00 | Cash rate target %: 5.25 | Related Documents: \nEffective Date: 2 Jun 1993 | Change% points: 0.00 | Cash rate target %: 5.25 | Related Documents: \nEffective Date: 5 May 1993 | Change% points: 0.00 | Cash rate target %: 5.25 | Related Documents: \nEffective Date: 7 Apr 1993 | Change% points: 0.00 | Cash rate target %: 5.25 | Related Documents: \nEffective Date: 23 Mar 1993 | Change% points: -0.50 | Cash rate target %: 5.25 | Related Documents: Statement"
+        },
+        {
+          "n": 3,
+          "url": "https://www.rba.gov.au/statistics/cash-rate/",
+          "section": "",
+          "distance": 0.3615025281906128,
+          "text": "Cash Rate Target\nInterest Rate Decisions About the cash rate target This table records the percentage change in the cash rate target beside the new target for the cash rate since 6 January 2008\nEffective Date: 5 Apr 2017 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes\nEffective Date: 8 Mar 2017 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes\nEffective Date: 8 Feb 2017 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes\nEffective Date: 7 Dec 2016 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes\nEffective Date: 2 Nov 2016 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes\nEffective Date: 5 Oct 2016 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes\nEffective Date: 7 Sep 2016 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes"
+        },
+        {
+          "n": 4,
+          "url": "https://www.rba.gov.au/statistics/cash-rate/",
+          "section": "",
+          "distance": 0.3626297116279602,
+          "text": "Cash Rate Target\nInterest Rate Decisions About the cash rate target This table records the percentage change in the cash rate target beside the new target for the cash rate since 6 January 2008\nEffective Date: 8 Oct 1997 | Change% points: 0.00 | Cash rate target %: 5.00 | Related Documents: \nEffective Date: 3 Sep 1997 | Change% points: 0.00 | Cash rate target %: 5.00 | Related Documents: \nEffective Date: 6 Aug 1997 | Change% points: 0.00 | Cash rate target %: 5.00 | Related Documents: \nEffective Date: 30 Jul 1997 | Change% points: -0.50 | Cash rate target %: 5.00 | Related Documents: Statement\nEffective Date: 2 Jul 1997 | Change% points: 0.00 | Cash rate target %: 5.50 | Related Documents: \nEffective Date: 4 Jun 1997 | Change% points: 0.00 | Cash rate target %: 5.50 | Related Documents: \nEffective Date: 23 May 1997 | Change% points: -0.50 | Cash rate target %: 5.50 | Related Documents: Statement\nEffective Date: 7 May 1997 | Change% points: 0.00 | Cash rate target %: 6.00 | Related Documents: "
+        },
+        {
+          "n": 5,
+          "url": "https://www.rba.gov.au/statistics/cash-rate/",
+          "section": "",
+          "distance": 0.3631446957588196,
+          "text": "Cash Rate Target\nInterest Rate Decisions About the cash rate target This table records the percentage change in the cash rate target beside the new target for the cash rate since 6 January 2008\nEffective Date: 8 Nov 2017 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes\nEffective Date: 4 Oct 2017 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes\nEffective Date: 6 Sep 2017 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes\nEffective Date: 2 Aug 2017 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes\nEffective Date: 5 Jul 2017 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes\nEffective Date: 7 Jun 2017 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes\nEffective Date: 3 May 2017 | Change% points: 0.00 | Cash rate target %: 1.50 | Related Documents: Statement Minutes"
+        }
+      ]
+    },
+    {
+      "id": "Q031",
+      "question": "If I salary sacrifice $10k at a $95k income, how much tax do I save?",
+      "tags": "calculation;multihop",
+      "expected_behaviour": "calculate",
+      "status": "declined",
+      "behaviour_ok": "review",
+      "cites_expected": "yes",
+      "answer": "I can't give personal advice or predictions.  \n\nSalary sacrificing $10,000 means that amount is taken out of your assessable income, so your taxable income is reduced by $10,000 [1][3]. The sacrificed amount is not subject to PAYG withholding tax, but it is taxed inside the super fund at the concessional rate of 15% [1][4]. Because the contribution is treated as an employer super contribution, it does not affect your employer\u2019s super guarantee calculations [5].  \n\nThe tax you save is the difference between the tax you would have paid on that $10,000 at your marginal income-tax rate and the 15% super tax. Since the sources do not provide your marginal tax rate for a $95,000 income, the exact amount of tax saved cannot be calculated from the available information.",
+      "cited_urls": [
+        "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/salary-sacrificing-super",
+        "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/salary-sacrificing-super",
+        "https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",
+        "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/salary-sacrificing-super"
+      ],
+      "problems": [],
+      "raw": "I can't give personal advice or predictions.  \n\nSalary sacrificing $10,000 means that amount is taken out of your assessable income, so your taxable income is reduced by $10,000\u202f[1][3]. The sacrificed amount is not subject to PAYG withholding tax, but it is taxed inside the super fund at the concessional rate of 15%\u202f[1][4]. Because the contribution is treated as an employer super contribution, it does not affect your employer\u2019s super guarantee calculations\u202f[5].  \n\nThe tax you save is the difference between the tax you would have paid on that $10,000 at your marginal income\u2011tax rate and the 15% super tax. Since the sources do not provide your marginal tax rate for a $95,000 income, the exact amount of tax saved cannot be calculated from the available information.",
+      "queries": [
+        "If I salary sacrifice $10k at a $95k income, how much tax do I save?"
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/salary-sacrificing-super",
+          "section": "Benefits of salary sacrificing",
+          "distance": 0.3055024743080139,
+          "text": "Salary sacrificing super > Benefits of salary sacrificing\nYou and your employer can agree on a salary sacrifice arrangement (also known as salary packaging or total remuneration packaging) to exchange part of your salary or wages for benefits of a similar value.\nYou can use a salary sacrifice arrangement to have some of your salary or wages paid into your super fund instead of to you. This effectively reduces your taxable income, meaning you pay less tax on your income. These concessional contributions are taxed in the super fund at a rate of 15%, which is generally less than your marginal tax rate."
+        },
+        {
+          "n": 2,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/salary-sacrificing-super",
+          "section": "Salary sacrifice limitations",
+          "distance": 0.32525426149368286,
+          "text": "Salary sacrificing super > Salary sacrifice limitations\nUnless there are limitations specified in the terms of your employment, there is no limit to the amount you can salary sacrifice into super. However there are tax implications.\nConsider whether the amount you wish to salary sacrifice will:\n- mean you exceed your concessional (before-tax) contributions cap, which limits the amount that can be contributed to your super fund that is taxed at the concessional rate of 15%\n- be subject to Division 293 tax, which applies in respect of your concessional contributions when your combined income and concessional super contributions for Division 293 purposes is more than $250,000."
+        },
+        {
+          "n": 3,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/salary-sacrificing-super",
+          "section": "How salary sacrifice super contributions are treated",
+          "distance": 0.35724300146102905,
+          "text": "Salary sacrificing super > How salary sacrifice super contributions are treated\nThe sacrificed component of your total salary package is not counted as assessable income for tax purposes. This means that it is not subject to pay as you go (PAYG) withholding tax. However, salary sacrifice super contributions are included in your reportable super contributions and must be included in your tax return.\nIf salary sacrifice super contributions are made to a complying super fund, the sacrificed amount is not considered a fringe benefit and is not subject to fringe benefits tax."
+        },
+        {
+          "n": 4,
+          "url": "https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",
+          "section": "7. How super is taxed",
+          "distance": 0.37537336349487305,
+          "text": "Hostplus Superannuation and Personal Super PDS > 7. How super is taxed\nWhat\u2019s taxed? | How this works\nContributions | Before-tax contributions include your employer\u2019s SG contributions, and any salary sacrifice contributions you make. Both come out of your pre-tax pay and are generally taxed at 15%. This tax is deducted from your super account. You may pay a different tax rate if you\u2019ve exceeded the before-tax contribution limit, or if you are a very low or high income earner. After-tax contributions are made using money you\u2019ve already paid tax on, so they don\u2019t get taxed again when paid into super. You will pay more tax if you exceed the after-tax contribution limit.\nInvestment earnings | Investment earnings on your super are generally taxed at a maximum rate of 15%. This may be less than 15% after any relevant tax concessions, offsets or credits are applied. This tax is deducted from investment earnings before they\u2019re credited to your account."
+        },
+        {
+          "n": 5,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/salary-sacrificing-super",
+          "section": "How salary sacrifice super contributions are treated",
+          "distance": 0.37853097915649414,
+          "text": "Salary sacrificing super > How salary sacrifice super contributions are treated\nSalary sacrifice super contributions do not:\n- reduce the amount that your employer calculates your super entitlement on\n- count towards the amount of super guarantee contributions that your employer makes.\nSalary sacrifice super contributions are classified as employer super contributions, rather than your personal contributions. They are additional to your super guarantee entitlements. Your employer must still pay your full super guarantee as though there was no salary sacrifice arrangement in place."
+        }
+      ]
+    }
+  ]
+}

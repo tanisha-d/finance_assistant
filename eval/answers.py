@@ -3,6 +3,7 @@ Run the eval questions through the RAG chain and save the answers for review.
 
     python -m eval.answers --label chain_v1                 # all questions
     python -m eval.answers --label trial --ids Q001 Q017 Q026
+    python -m eval.answers --label agent_v1 --agent         # LangGraph agent instead of the linear chain
 
 Model replies are cached in data/processed/llm_cache, keyed on the model and the
 full prompt, so a rerun only calls the model for questions whose prompt changed.
@@ -35,6 +36,7 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import Runnable, RunnableLambda
 
 from eval.harness import DEFAULT_KEY
+from rag.agent import build_agent
 from rag.chain import Answer, build_chain
 from rag.config import ANSWER_MAX_TOKENS, EVAL_PATH, MAX_DISTANCE, PERSIST_DIR, ROOT, TOP_K
 
@@ -108,7 +110,7 @@ def run_questions(questions: list[dict], key: dict[str, dict], chain: Runnable,
         rows.append({**base, "status": a.status, "behaviour_ok": ok,
                      "cites_expected": cites_expected(a, key.get(q["id"], {}).get("expected_url_contains", "")),
                      "answer": a.text, "cited_urls": [s.metadata["url"] for s in a.cited],
-                     "problems": a.problems, "raw": a.raw,
+                     "problems": a.problems, "raw": a.raw, "queries": a.queries,
                      "retrieved": [{"n": s.number, "url": s.metadata["url"], "section": s.metadata.get("section", ""),
                                     "distance": s.distance, "text": s.text} for s in a.retrieved]})
     return rows
@@ -135,6 +137,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--label", default="run")
     ap.add_argument("--ids", nargs="*")
+    ap.add_argument("--agent", action="store_true")
     ap.add_argument("--model", help="Groq model id (default: ANSWER_MODEL)")
     ap.add_argument("--pause", type=float, default=30.0, help="seconds between new model calls")
     ap.add_argument("--persist-dir", type=Path, default=PERSIST_DIR)
@@ -158,7 +161,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     embedder = get_embeddings("bge")
     model = cached_model(llm, llm.model_name, CACHE_DIR, args.pause)
-    chain = build_chain(lambda q, k: answer_search(coll, embedder, q, k), model)
+    build = build_agent if args.agent else build_chain
+    chain = build(lambda q, k: answer_search(coll, embedder, q, k), model)
 
     questions = list(csv.DictReader(open(EVAL_PATH, encoding="utf-8")))
     if args.ids:
@@ -166,7 +170,7 @@ def main(argv: list[str] | None = None) -> int:
     key = {r["id"]: r for r in csv.DictReader(open(DEFAULT_KEY, encoding="utf-8"))}
     rows = run_questions(questions, key, chain)
 
-    config = {"model": llm.model_name, "top_k": TOP_K, "max_distance": MAX_DISTANCE,
+    config = {"model": llm.model_name, "agent": args.agent, "top_k": TOP_K, "max_distance": MAX_DISTANCE,
               "n_chunks": coll.count(), "when": datetime.now().isoformat(timespec="seconds")}
     js, sheet = save(rows, args.label, config)
     print(f"\n{len(rows)} of {len(questions)} questions run")

@@ -763,3 +763,21 @@ Behaving correctly: Q023 not found (no joining minimum appears in the extracted 
 **Fix:** tables with at least three multi-cell rows of mostly short cells are now kept (`_is_spanning_table`), rendered with the title as caption and merged labels carried down (`render_spanning_table`); tables starting "Example" are flagged `is_example`. At retrieval, finding one part of a split PDF table adds the other parts (`rag/retrievers.with_whole_tables`), because the administration fee part of the AustralianSuper table ranked 7th for Q021.
 
 **Result:** 781 chunks, none over 512 tokens, web page chunks unchanged. Harness (`pds_table_fix`): recall@k unchanged, MRR 0.888 to 0.882 (Q010 rank 2 to 3). Q021's context now contains the $1 per week, 0.47% and 0.06% figures; **model answers not yet re-run.** Q022 still retrieves mostly Hostplus: it needs one search per fund (Phase 5 multihop).
+
+### E10 (2026-12-10): LangGraph agent, multihop path
+
+`rag/agent.py`: plan, retrieve, write. The model plans 1 to 3 searches; two searches take 8 chunks each (3 take 5), merged by turns. One search is identical to the linear chain, which is kept for comparison. Same answer prompt and code checks. `--agent` on `rag.ask` and `eval.answers`. Costs one extra model call per question; the two-fund prompt is about 16,700 characters.
+
+**Why 8 per search:** searched alone, Hostplus's fee table ranks 7th, behind marketing and footnote text.
+
+**Retrieval check for Q022 (hand-written searches, no model):** with full-question wording all four headline figures ($1 per week, 0.47%, $78.00, 0.83%) are retrieved; with the terse wording "Hostplus balanced option fees" the Hostplus figures are missed. The planner is told to write full questions, but this stays sensitive to wording. **Not yet run with the real planner or answer model.**
+
+**Not built:** calculator, refuse and out-of-scope routes.
+
+**First real run of Q022 (2026-12-10):** the planner wrote one full question per fund; the answer gave both funds' fee figures with correct citations, and named no winner. **One summary sentence is wrong:** it says AustralianSuper's administration fees are lower in dollar terms, but its fee is $52 plus 0.12% of the balance, so at $100,000 it is $172 against Hostplus's $129.28. The code checks cannot catch this (no new figure). Comparisons that depend on the balance need the calculator, or a prompt rule not to rank them.
+
+**Multi-hop batch with the agent (2026-12-10, `eval/answers/20261210-123126_agent_multihop`).** 8 questions: 6 answered, 1 not found, 1 declined. The planner split only Q022 and Q024.
+- Q022 now answers (was not found); one summary sentence about admin fees is wrong because it depends on balance.
+- **Q025 is wrong:** it states the current cash rate is 4.75%, citing a 1993/1997 history-table chunk; the 30 Nov snapshot says 4.85%. The prompt rule (current rate only from "Current cash rate") was ignored, and the figure check passed because 4.75% is in the cited chunk. `behaviour_ok=yes` did not catch it. Needs a check in code.
+- Q019 still not found (history chunks retrieved are old years). Q031 still needs the calculator.
+- Q005, Q007, Q009 much as before; Q009 no longer says salary sacrifice is untaxed, but omits the 15% contributions tax.

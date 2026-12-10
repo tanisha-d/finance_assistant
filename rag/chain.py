@@ -90,6 +90,7 @@ class Answer:
     retrieved: list[Source] = field(default_factory=list)
     problems: list[str] = field(default_factory=list)
     raw: str = ""                               # the model's own output, for evaluation
+    queries: list[str] = field(default_factory=list)   # searches the agent planned
 
     def render(self) -> str:
         out = [self.text]

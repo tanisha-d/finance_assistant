@@ -49,6 +49,11 @@ ANSWER_MODEL = "openai/gpt-oss-120b"   # open-weight model, hosted by Groq
 ANSWER_BASE_URL = "https://api.groq.com/openai/v1"
 ANSWER_MAX_TOKENS = 1500               # includes the model's reasoning tokens
 
+# --- Agent (multihop) -------------------------------------------------------
+
+MAX_SUBQUERIES = 3
+MULTIHOP_K = 8           # chunks per search when there are two; Hostplus's fee table ranks 7th
+
 
 @dataclass
 class ChunkMetadata:

@@ -25,6 +25,7 @@ The free tier is rate limited. Questions and the retrieved page text are sent to
 python -m rag.ask "What is the current cash rate?" --dry-run   # retrieval and prompt only, no key needed
 python -m rag.ask "What is the current cash rate?" --debug     # real answer, plus chunks and raw model output
 python -m rag.ask "How do AustralianSuper's and Hostplus's fees compare?" --agent --debug   # LangGraph agent
+python -m rag.ask 'If I salary sacrifice $10k at a $95k income, how much tax do I save?' --agent   # calculator (single quotes keep the $)
 python -m eval.answers --label chain_v1   # all eval questions -> review sheet in eval/answers/ (resumable)
 ```
 

@@ -52,6 +52,11 @@ ANSWER_MAX_TOKENS = 1500               # includes the model's reasoning tokens
 # --- Agent (multihop) -------------------------------------------------------
 
 MAX_SUBQUERIES = 3
+# Assumptions the calculator states when the question does not give them
+ASSUMED_LOAN_RATE = 0.06
+ASSUMED_LOAN_YEARS = 30
+ASSUMED_BALANCE = 50_000
+ASSUMED_RETURN = 0.07
 CURRENT_RATE_SECTION = "Current cash rate"   # section name of the RBA snapshot chunk
 MULTIHOP_K = 8           # chunks per search when there are two; Hostplus's fee table ranks 7th
 

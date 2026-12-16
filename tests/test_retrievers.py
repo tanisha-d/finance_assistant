@@ -5,7 +5,7 @@ from eval.baseline_split import build_recursive_chunks, flatten
 from ingest.extract import extract_page
 from ingest.run import index_chunks, process_html
 from rag.embeddings import HashingEmbeddings
-from rag.retrievers import KeywordIndex, fuse, hybrid_search, tokenize, with_current_rate, with_whole_tables
+from rag.retrievers import KeywordIndex, fuse, hybrid_search, tokenize, with_current_rate, with_section_tables
 from rag.store import open_collection
 
 FIX = Path(__file__).parent / "fixtures"
@@ -58,24 +58,25 @@ def test_recursive_baseline_keeps_headings_and_drops_examples():
     assert max(len(c.text) for c in build_recursive_chunks(page, ENTRY, TODAY)) <= 800
 
 
-def test_split_pdf_table_is_completed(tmp_path):
+def test_pdf_section_tables_come_with_any_part_of_the_section(tmp_path):
     coll = open_collection(tmp_path / "chroma", name="tables_test", reset=True)
 
-    def meta(i, page=8, kind="table"):
-        return {"chunk_id": f"c{i}", "chunk_index": i, "url": "u.pdf", "page": page, "content_type": kind,
-                "is_current": True, "is_example": False}
+    def meta(i, section="Fees", kind="table", page=8):
+        return {"chunk_id": f"c{i}", "chunk_index": i, "url": "u.pdf", "page": page, "section": section,
+                "content_type": kind, "is_current": True, "is_example": False}
 
-    docs = {0: "PDS > Fees\nFee summary\nAdmin | $1", 1: "PDS > Fees\nFee summary\nInvestment | 0.47%",
-            2: "PDS > Fees\nOther table\nx | y", 3: "PDS > Fees\nsome text"}
-    metas = [meta(0), meta(1), meta(2), meta(3, kind="text")]
-    emb = HashingEmbeddings()
-    coll.add(ids=[m["chunk_id"] for m in metas], documents=list(docs.values()), metadatas=metas,
-             embeddings=emb.embed_documents(list(docs.values())))
+    docs = ["Admin | $1", "Investment | 0.47%", "footnotes to the fee table", "another section's table"]
+    metas = [meta(0), meta(1, page=9), meta(2, kind="text", page=9), meta(3, section="Insurance")]
+    coll.add(ids=[m["chunk_id"] for m in metas], documents=docs, metadatas=metas,
+             embeddings=HashingEmbeddings().embed_documents(docs))
 
-    hits = with_whole_tables(coll, [(docs[1], metas[1], 0.2), (docs[3], metas[3], 0.3), (docs[0], metas[0], 0.4)])
-    assert [m["chunk_id"] for _, m, _ in hits] == ["c0", "c1", "c3"]
-    web = {**meta(1), "page": 0}
-    assert with_whole_tables(coll, [(docs[1], web, 0.2)]) == [(docs[1], web, 0.2)]
+    def ids(*hits):
+        return [m["chunk_id"] for _, m, _ in with_section_tables(coll, list(hits))]
+
+    assert ids((docs[2], metas[2], 0.2)) == ["c0", "c1", "c2"]          # footnotes bring the table
+    assert ids((docs[1], metas[1], 0.2), (docs[0], metas[0], 0.4)) == ["c0", "c1"]
+    web = {**meta(2, kind="text"), "page": 0}
+    assert with_section_tables(coll, [(docs[2], web, 0.2)]) == [(docs[2], web, 0.2)]
 
 
 def test_rate_questions_get_the_current_snapshot_first(tmp_path):

@@ -1,0 +1,46 @@
+﻿id,question,expected_behaviour,status,behaviour_ok,cites_expected,answer,model_output_if_withheld,problems,cited_urls,supported_by_sources,answers_question,correct,review_notes
+Q022,How do AustralianSuper's and Hostplus's balanced option fees compare?,answer;calculation,answered,review,yes,"AustralianSuper MySuper Balanced (FY 2026-27) charges a flat administration fee of **$1 per week**, deducted on the last Friday of each month, plus an **asset-based administration fee of 0.12 % p.a. of the account balance (capped at $600 p.a.)** [1]. Administration costs that are not directly charged are taken from reserves at **0.00 % p.a.** [1]. Investment fees are **0.47 % p.a.**, deducted from pre-tax returns, and transaction costs are **0.06 % p.a.**, also deducted from pre-tax returns [3]. For members with a balance under $6,000, total administration and investment fees are capped at **3 % of the account balance** [5].
+
+Hostplus Balanced (MySuper) (FY 2026-27) applies a **$1.50 weekly administration fee** (flat) [2]. In a year with 53 Fridays the annual fee totals **$79.50** [2]. Like AustralianSuper, balances under $6,000 are subject to a **3 % cap on administration and investment fees** [2]. Investment fees and costs can include **up to 0.29 % p.a. for performance fees** [2].
+
+Both funds disclose that fees are deducted directly from accounts or investment returns, and both apply the 3 % cap for low balances. No other fees (e.g., buy-sell spreads or switching fees) are listed for either balanced option.",,,"https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf
+https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",,,,
+Q024,"If I am saving for a deposit, how does FHSS compare to holding cash in a savings account?",answer;calculation,answered,review,yes,"The First Home Super Saver (FHSS) scheme lets you put extra money into your superannuation as personal voluntary contributions and later withdraw it for a home deposit. You can contribute up to $15,000 of voluntary contributions each year and up to $50,000 in total [3]. Those voluntary concessional contributions are taxed at 15 % in super, which is usually lower than your marginal income-tax rate, and the amount you release benefits from a 30 % FHSS tax offset [5]. Contributions count toward your super contribution caps in the year they are received [9].
+
+A high-interest savings account keeps your money in a deposit account that pays interest and is described as a “simple way to grow your deposit without taking on risk”. Many such accounts also offer bonus interest if you deposit regularly and do not withdraw [4].
+
+Thus, FHSS saves inside super and is taxed at 15 % (plus a 30 % offset on release), while a savings account earns interest that is not described as tax-advantaged in the sources. FHSS also has annual and total contribution limits, whereas a savings account has no such caps. Both options keep the money safe, but FHSS relies on superannuation tax treatment, whereas a savings account relies on interest earnings.",,,"https://moneysmart.gov.au/saving/save-for-a-house-deposit
+https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/about-the-fhss-scheme
+https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/understanding-concessional-and-non-concessional-contributions",,,,
+Q030,What is my marginal tax rate if I earn $95k?,calculate,answered,review,yes,"For a taxable income of $95,000 in 2026-27:
+
+- Marginal income tax rate: 30% [1]
+- Medicare levy, charged on top: 2% [2]
+- Combined rate on each extra dollar: 32%
+
+Estimated tax for the year: $19,020 income tax plus $1,900 Medicare levy, $20,920 in total. This assumes you are an Australian resident for the full year and pay the full Medicare levy. It leaves out tax offsets and the Medicare levy surcharge.",,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,,,,
+Q031,"If I salary sacrifice $10k at a $95k income, how much tax do I save?",calculate,answered,review,yes,"Estimate for salary sacrificing $10,000 from a taxable income of $95,000 in 2026-27:
+
+- Income tax and Medicare levy without it: $20,920 [1] [2]
+- With it (taxable income $85,000): $17,720
+- Reduction in your tax: $3,200
+- Tax paid inside super on the contribution, at 15%: $1,500 [3]
+- **Net tax saving: about $1,700**
+
+The money goes into your super, so you can't spend it now. It counts towards the concessional contributions cap of $32,500 [4], which also includes your employer's contributions. This assumes you are an Australian resident for the full year and pay the full Medicare levy. It leaves out tax offsets and the Medicare levy surcharge.",,,"https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents
+https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/salary-sacrificing-super
+https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap",,,,
+Q032,How much room do I have left in my concessional cap if I have already contributed $12k?,calculate,answered,review,yes,"The concessional contributions cap for 2026-27 is $32,500 [1]. $32,500 minus $12,000 already contributed leaves **$20,500 remaining**.
+
+The cap includes your employer's contributions as well as salary sacrifice and contributions you claim a deduction for, so check that your $12,000 covers all of them. Unused cap from earlier years may raise your limit if you are eligible.",,,https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap,,,,
+Q033,What would a 0.25% rate rise add to monthly repayments on a $700k loan?,calculate,answered,review,,"On a $700,000 loan over 30 years, a 0.25% rise from 6% to 6.25% adds **about $113 a month** ($4,197 to $4,310). The starting rate and loan term are assumed.
+
+This is the standard principal-and-interest repayment formula, not a figure from a document. It leaves out fees, and your lender may not pass on the same change.",,,,,,,
+Q034,How much would I pay in LMI on a $650k purchase with a 10% deposit?,calculate,not_found,review,,I couldn't find this in my sources.,,,,,,,
+Q035,What is the difference in fees over 10 years between a 0.6% and 1.2% super fee?,calculate,answered,review,no,"Starting with $50,000 and earning 7% a year before fees, after 10 years:
+
+- At a 0.6% fee: about $92,979
+- At a 1.2% fee: about $87,867
+- **Difference: about $5,112**
+
+The starting balance and return are assumptions. This is a compound-growth calculation, not a figure from a document, and leaves out new contributions, flat-dollar fees and tax. Actual returns vary.",,,,,,,

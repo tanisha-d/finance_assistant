@@ -785,3 +785,16 @@ Behaving correctly: Q023 not found (no joining minimum appears in the extracted 
 **Fix for the wrong current rate (2026-12-10).** In code, not just the prompt: (1) questions about rates always get the current snapshot chunk as source [1] (`with_current_rate`); (2) an answer giving a "current" cash rate that differs from the snapshot is withheld (`wrong_current_rate`). Replaying the bad Q025 reply now withholds it. Also added to prompt rule 4: don't say which fee is higher when it depends on the balance (prompt only, not enforced). Not yet re-run with the model. Q019 (12-month history) is not fixed: search still returns old years.
 
 Re-run with the model (`eval/answers/20261210-140552_rate_fix`), snapshot refreshed to the 8 Dec decision (4.85%, unchanged). Q022: the wrong "lower in dollar terms" sentence is gone and both funds' 3% cap is mentioned. Q025: now "not found", which is correct for this corpus: no processed chunk matched a search for borrowing capacity or lender assessment wording. Corpus gap, needs a source page.
+
+### E11. Calculator path (2026-12-10)
+
+`plan` can now route to `rag/calc.py` instead of searching. Five calculations: marginal rate, salary sacrifice saving, concessional cap room, repayment change, fee difference (Q030-Q033, Q035).
+- The model only picks the calculation and copies inputs; an input not stated in the question is rejected, and the question falls back to the normal search path.
+- Tax brackets, Medicare levy, contributions tax, cap and Division 293 threshold are parsed from the indexed ATO chunks. If the wording changes or this year's figure is missing, the answer is "not found".
+- The answer text is written by code, not the model.
+- Stated assumptions when not given: loan rate 6%, 30 years; super balance $50,000, return 7% (`rag/config.py`). Tax estimates leave out offsets (e.g. LITO), the low-income Medicare reduction and the surcharge.
+- Checked against the real index with fixed inputs: $95k marginal 32% incl. levy; $10k sacrifice saves $1,700; $12k used leaves $20,500; 0.25% rise on $700k adds $113/month; 0.6% vs 1.2% over 10 years differs by $5,112.
+- Not yet run with the real planner model.
+- Q034 (LMI) deliberately has no calculation.
+
+First run with the real planner (`eval/answers/20261210-142306_calculator`): Q030-Q033 and Q035 routed to the correct calculation with correct inputs; Q034 searched and said not found. **Q022 regressed:** the planner worded its search "fees for" instead of "annual fees on", moving Hostplus's fee table from rank 7 to 10 (cut-off 8), and the answer then claimed no other fees were listed. Fix: any hit in a PDF section now brings that section's tables (`with_section_tables`, replaces `with_whole_tables`). Offline, four wordings all retrieve both fee tables (15-20 chunks). Not yet re-run with the model. Q024 still words the FHSS tax treatment loosely ("taxed at 15% plus a 30% offset on release").

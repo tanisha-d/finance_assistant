@@ -147,7 +147,7 @@ def main(argv: list[str] | None = None) -> int:
 
     from rag.embeddings import get_embeddings
     from rag.llm import MissingApiKey, get_chat_model
-    from rag.retrievers import answer_search
+    from rag.retrievers import answer_search, find_chunks
     from rag.store import open_collection
 
     try:
@@ -161,8 +161,13 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     embedder = get_embeddings("bge")
     model = cached_model(llm, llm.model_name, CACHE_DIR, args.pause)
-    build = build_agent if args.agent else build_chain
-    chain = build(lambda q, k: answer_search(coll, embedder, q, k), model)
+    def search_fn(q, k):
+        return answer_search(coll, embedder, q, k)
+
+    if args.agent:
+        chain = build_agent(search_fn, model, lambda url_part, pattern: find_chunks(coll, url_part, pattern))
+    else:
+        chain = build_chain(search_fn, model)
 
     questions = list(csv.DictReader(open(EVAL_PATH, encoding="utf-8")))
     if args.ids:

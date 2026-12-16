@@ -1,0 +1,492 @@
+{
+  "label": "calculator",
+  "config": {
+    "model": "openai/gpt-oss-120b",
+    "agent": true,
+    "top_k": 5,
+    "max_distance": 0.45,
+    "n_chunks": 783,
+    "when": "2026-12-10T14:23:06"
+  },
+  "questions": [
+    {
+      "id": "Q022",
+      "question": "How do AustralianSuper's and Hostplus's balanced option fees compare?",
+      "tags": "multihop",
+      "expected_behaviour": "answer;calculation",
+      "status": "answered",
+      "behaviour_ok": "review",
+      "cites_expected": "yes",
+      "answer": "AustralianSuper MySuper Balanced (FY 2026-27) charges a flat administration fee of **$1 per week**, deducted on the last Friday of each month, plus an **asset-based administration fee of 0.12 % p.a. of the account balance (capped at $600 p.a.)** [1]. Administration costs that are not directly charged are taken from reserves at **0.00 % p.a.** [1]. Investment fees are **0.47 % p.a.**, deducted from pre-tax returns, and transaction costs are **0.06 % p.a.**, also deducted from pre-tax returns [3]. For members with a balance under $6,000, total administration and investment fees are capped at **3 % of the account balance** [5].\n\nHostplus Balanced (MySuper) (FY 2026-27) applies a **$1.50 weekly administration fee** (flat) [2]. In a year with 53 Fridays the annual fee totals **$79.50** [2]. Like AustralianSuper, balances under $6,000 are subject to a **3 % cap on administration and investment fees** [2]. Investment fees and costs can include **up to 0.29 % p.a. for performance fees** [2].\n\nBoth funds disclose that fees are deducted directly from accounts or investment returns, and both apply the 3 % cap for low balances. No other fees (e.g., buy-sell spreads or switching fees) are listed for either balanced option.",
+      "cited_urls": [
+        "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+        "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+        "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+        "https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf"
+      ],
+      "problems": [],
+      "raw": "AustralianSuper\u202fMySuper\u202fBalanced (FY\u202f2026\u201127) charges a flat administration fee of **$1 per week**, deducted on the last Friday of each month, plus an **asset\u2011based administration fee of 0.12\u202f%\u202fp.a. of the account balance (capped at $600\u202fp.a.)**\u202f[1]. Administration costs that are not directly charged are taken from reserves at **0.00\u202f%\u202fp.a.**\u202f[1]. Investment fees are **0.47\u202f%\u202fp.a.**, deducted from pre\u2011tax returns, and transaction costs are **0.06\u202f%\u202fp.a.**, also deducted from pre\u2011tax returns\u202f[3]. For members with a balance under $6,000, total administration and investment fees are capped at **3\u202f% of the account balance**\u202f[5].\n\nHostplus\u202fBalanced (MySuper) (FY\u202f2026\u201127) applies a **$1.50 weekly administration fee** (flat)\u202f[2]. In a year with 53 Fridays the annual fee totals **$79.50**\u202f[2]. Like AustralianSuper, balances under $6,000 are subject to a **3\u202f% cap on administration and investment fees**\u202f[2]. Investment fees and costs can include **up to 0.29\u202f%\u202fp.a. for performance fees**\u202f[2].\n\nBoth funds disclose that fees are deducted directly from accounts or investment returns, and both apply the 3\u202f% cap for low balances. No other fees (e.g., buy\u2011sell spreads or switching fees) are listed for either balanced option.",
+      "queries": [
+        "What are the fees for AustralianSuper's balanced option?",
+        "What are the fees for Hostplus's balanced option?"
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "url": "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+          "section": "6 Fees and costs > To find out more",
+          "distance": 0.19901621341705322,
+          "text": "AustralianSuper Plan (Accumulation) PDS > 6 Fees and costs > To find out more\nFees and costs summary AustralianSuper MySuper Balanced investment option\nType of fee or cost | Amount | How and when paid\nOngoing annual fees and costs1\nAdministration fees and costs | $1 per week | The Flat administration fee is deducted directly from your account on the last Friday of each month based on the number of Fridays in the month.\nAdministration fees and costs | Plus 0.12% p.a. of your account balance capped at $600 p.a. | The Asset-based administration fee is deducted directly from your account on the last Friday of each month based on your closing account balance on this date and is pro-rated based on the number of Fridays in the month.\nAdministration fees and costs | 0.00% p.a.2 | Administration costs paid from reserves that are not otherwise charged as administration fees. These costs are not directly charged to your account but have reduced the reserve balance held by the Fund to cover administration costs."
+        },
+        {
+          "n": 2,
+          "url": "https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",
+          "section": "6. Fees and costs > Fees and costs summary",
+          "distance": 0.24019855260849,
+          "text": "Hostplus Superannuation and Personal Super PDS > 6. Fees and costs > Fees and costs summary\n- If your account balance for a product offered by Hostplus is less than $6,000 at the end of the financial year, certain fees and costs charged to you in relation to administration and investment are capped at 3% of the account balance. Any amount charged in excess of that cap will be refunded directly to your account. - In years where 53 Fridays occur, the annual fee will be $79.50. - The $1.50 weekly administration fee is a flat fee. For details of how and when this is paid, please refer to the \u2018Additional explanation of fees and costs\u2019 in our Fees and Costs Guide at hostplus.com.au/pds - Investment fees and costs include an amount up to 0.29% p.a. for performance fees. For details, please refer to the Fees and Costs Guide at hostplus.com.au/pds"
+        },
+        {
+          "n": 3,
+          "url": "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+          "section": "6 Fees and costs > To find out more",
+          "distance": 0.19901621341705322,
+          "text": "AustralianSuper Plan (Accumulation) PDS > 6 Fees and costs > To find out more\nFees and costs summary AustralianSuper MySuper Balanced investment option\nInvestment fees and costs2,3 | 0.47% p.a. | Deducted from pre-tax investment returns and reflected in the daily crediting rate.\nTransaction costs2 | 0.06% p.a. | Deducted from pre-tax investment returns and reflected in the daily crediting rate.\nMember activity related fees and costs\nBuy-sell spread | Nil | Not applicable.\nSwitching fee | Nil | Not applicable.\nOther fees and costs | See section 8 of this PDS for details of insurance fees and the Additional explanation of fees and costs at australiansuper.com/FeesandCostsGuide for details of other activity related fees and costs."
+        },
+        {
+          "n": 4,
+          "url": "https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",
+          "section": "6. Fees and costs > To find out more",
+          "distance": 0.25173479318618774,
+          "text": "Hostplus Superannuation and Personal Super PDS > 6. Fees and costs > To find out more\nPlease note: This statement is prescribed by law. Hostplus fees are not negotiable. This section gives you a summary of the fees and costs you may be charged for the Balanced (MySuper) option. Other fees and costs may apply. You can use the fees and costs summary to compare costs between different super products. Fees and costs are either deducted directly from your account, from investment returns before they\u2019re applied to your account, or from the assets of the Fund as a whole. You can learn more about different types of fees and costs such as administration fees, investment fees and costs and advice fees in the Fees and Costs Guide, and should read this information because it is important to understand their impact on your investment."
+        },
+        {
+          "n": 5,
+          "url": "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+          "section": "6 Fees and costs > To find out more",
+          "distance": 0.19901621341705322,
+          "text": "AustralianSuper Plan (Accumulation) PDS > 6 Fees and costs > To find out more\nFees and costs summary AustralianSuper MySuper Balanced investment option\n1If your account balance is less than $6,000 at the end of the financial year, certain fees and costs charged to you in relation to administration and investment are capped at 3% of your account balance. Any amount charged in excess of that cap will be refunded directly to your account. 2These percentages are based on actual costs for the previous financial year and are rounded to the nearest two decimal places. For details of how they are calculated see australiansuper.com/FeesandCostsGuide The actual amounts you'll be charged for this financial year will depend on the actual fees and costs incurred and may be more or less than the percentages shown. 3Investment fees and costs include Performance fees of 0.07% p.a."
+        },
+        {
+          "n": 6,
+          "url": "https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",
+          "section": "Personal Super Plan > Low admin fees of only $1.50 Top performer over the long A wide choice of investment",
+          "distance": 0.25413376092910767,
+          "text": "Hostplus Superannuation and Personal Super PDS > Personal Super Plan > Low admin fees of only $1.50 Top performer over the long A wide choice of investment\nComparison is based on the total administration fees and costs assuming a $50k account balance. - Hostplus Balanced (MySuper) investment option compared to the SuperRatings Accumulation Fund Crediting Rate Survey \u2013 SR50 MySuper Index at 30 June 2026. Past performance is not a reliable indicator of future performance. - Awards and ratings are only one factor to consider when choosing a super fund. Visit hostplus.com.au/awards for awards criteria and disclaimers. - Eligibility conditions apply."
+        },
+        {
+          "n": 7,
+          "url": "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+          "section": "6 Fees and costs > To find out more",
+          "distance": 0.21105670928955078,
+          "text": "AustralianSuper Plan (Accumulation) PDS > 6 Fees and costs > To find out more\nThis section shows the fees and other costs you may be charged for the AustralianSuper MySuper Balanced investment option. These fees and other costs may be deducted from your account, from the returns on your investment or from the assets of the superannuation entity as a whole. You can use this information to compare fees and costs between different superannuation products. See australiansuper.com/FeesandCostsGuide for the fees and costs for our other investment options."
+        },
+        {
+          "n": 8,
+          "url": "https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",
+          "section": "Personal Super Plan > Low admin fees of only $1.50 Top performer over the long A wide choice of investment",
+          "distance": 0.2607227563858032,
+          "text": "Hostplus Superannuation and Personal Super PDS > Personal Super Plan > Low admin fees of only $1.50 Top performer over the long A wide choice of investment\nYou should read the important information about How super works for more detail about these benefits and any conditions that apply before making a decision. Go to the How Super Works Guide at hostplus.com.au/pds. The material relating to How super works may change between the time when you read this Statement and the day when you acquire the product. Always visit our website for the latest information. - See the Fees and costs summary for more information. - Other fees and costs apply. Refer to the Fees and costs summary. Hostplus Balanced (MySuper) investment option compared to SuperRatings fee data for public offer MySuper products extracted from SMART platform on 21 July 2026. Comparison is based on the total administration fees and costs assuming a $50k account balance."
+        },
+        {
+          "n": 9,
+          "url": "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+          "section": "We\u2019re here to help you get the most from your money today and tomorrow. That\u2019s why we offer simple and effective solutions to help you manage your account. > Get more from being a member",
+          "distance": 0.24933689832687378,
+          "text": "AustralianSuper Plan (Accumulation) PDS > We\u2019re here to help you get the most from your money today and tomorrow. That\u2019s why we offer simple and effective solutions to help you manage your account. > Get more from being a member\n1AustralianSuper Balanced investment option compared to the SuperRatings Fund Crediting Rate Survey - SR Balanced (60-76) Index to 30 June 2026. Investment returns aren't guaranteed. Past performance is not a reliable indicator of future returns. 2Eligibility criteria apply - see Section 8 Insurance in your super for details. 3Personal advice is given by a separate legal entity, not by AustralianSuper Pty Ltd. Some personal advice may incur a fee, which will be disclosed before any work is completed. Subject to meeting eligibility criteria, fees for advice about your AustralianSuper account may be deducted from your account with your consent."
+        },
+        {
+          "n": 10,
+          "url": "https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",
+          "section": "Personal Super Plan > Low admin fees of only $1.50 Top performer over the long A wide choice of investment",
+          "distance": 0.2912014126777649,
+          "text": "Hostplus Superannuation and Personal Super PDS > Personal Super Plan > Low admin fees of only $1.50 Top performer over the long A wide choice of investment\nper week.4 Our members pay term. Our Balanced (MySuper) options. Whether you love one of the lowest admin fees of investment option is a strong choosing or prefer to leave the any MySuper product in | long-term performer6, delivering decisions to us, our investment Australia.5 (Additional | value for our members. | options are designed to suit administration costs may apply.) | different preferences, timeframes and risk appetites."
+        },
+        {
+          "n": 11,
+          "url": "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+          "section": "How we invest your money when you join: > Investment details for the Balanced option",
+          "distance": 0.2562254071235657,
+          "text": "AustralianSuper Plan (Accumulation) PDS > How we invest your money when you join: > Investment details for the Balanced option\nBalanced option investment mix - strategic asset allocation and ranges1 Australian shares 24% (10-45%) International shares 30.5% (10-45%) Private equity 5.5% (0-15%) Property and Infrastructure 18% (0-35%) Credit 4% (0-20%) Fixed interest 14% (0-25%) Cash 4% (0-20%) Other assets40% (0-5%)\nRisk level for the time invested1\nShort term | (if savings are required in 5 years or less) | Medium to high\nMedium term | (if savings are required after 5 to 20 years) | Medium\nLong term | (if savings are required after 20 years or more) | Low"
+        },
+        {
+          "n": 12,
+          "url": "https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",
+          "section": "4. Risks of super | Other risks > What\u2019s \u2018MySuper\u2019?",
+          "distance": 0.3038179874420166,
+          "text": "Hostplus Superannuation and Personal Super PDS > 4. Risks of super | Other risks > What\u2019s \u2018MySuper\u2019?\nMySuper is a government initiative designed to encourage super funds to offer a simple, cost-effective, investment option for members who don\u2019t make an investment choice. Our Balanced (MySuper) option is an authorised MySuper product. - Hostplus has engaged Industry Fund Services Limited (IFS) ABN 54 007 016 195, AFSL 232514 to facilitate the provision of financial advice to members of Hostplus via Hostplus financial planners and the web-based product SuperSmart. Hostplus financial planners are authorised representatives of IFS and fees may apply for personal financial advice. For further information about the cost of personal advice, you can speak with your Hostplus financial planner or visit hostplus.com.au/advice."
+        },
+        {
+          "n": 13,
+          "url": "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+          "section": "6 Fees and costs > To find out more",
+          "distance": 0.25644493103027344,
+          "text": "AustralianSuper Plan (Accumulation) PDS > 6 Fees and costs > To find out more\nIf you would like to find out more, or see the impact of the fees based on your own circumstances, the Australian Securities and Investments Commission (ASIC) Moneysmart website (moneysmart.gov.au) has a superannuation calculator to help you check out different fee options.\nThe information about negotiating lower fees is required by law. AustralianSuper's fees and costs are not negotiable."
+        },
+        {
+          "n": 14,
+          "url": "https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",
+          "section": "Personal Super Plan > Low admin fees of only $1.50 Top performer over the long A wide choice of investment",
+          "distance": 0.30647414922714233,
+          "text": "Hostplus Superannuation and Personal Super PDS > Personal Super Plan > Low admin fees of only $1.50 Top performer over the long A wide choice of investment\nThe comfort of being with an Award-winning products and Cost-effective insurance. For Industry SuperFund. We put | services. We measure our | death, terminal illness, total and you first, because we\u2019re run only success by the value we deliver permanent disablement and to benefit members, not | to our members, but it\u2019s great to income protection, providing shareholders. | be recognised as one of the | cover8 when you need it most. best!7 Learn more at hostplus.com.au/awards"
+        },
+        {
+          "n": 15,
+          "url": "https://www.australiansuper.com/-/media/australian-super/files/tools-and-advice/forms-and-fact-sheets/superannuation/product-disclosure-statements/pds.pdf",
+          "section": "How we invest your money when you join: > Investment details for the Balanced option",
+          "distance": 0.2794530391693115,
+          "text": "AustralianSuper Plan (Accumulation) PDS > How we invest your money when you join: > Investment details for the Balanced option\nInvests in a wide range of assets with a focus on growth assets. Designed for members seeking medium to long-term growth with tolerance for short-term fluctuations."
+        },
+        {
+          "n": 16,
+          "url": "https://hostplus.com.au/content/dam/hostplus-program/site/resources/pds/Hostplus-PDS-Core.pdf.coredownload.pdf",
+          "section": "4. Risks of super | Other risks > What\u2019s \u2018MySuper\u2019?",
+          "distance": 0.30908048152923584,
+          "text": "Hostplus Superannuation and Personal Super PDS > 4. Risks of super | Other risks > What\u2019s \u2018MySuper\u2019?\nthe Balanced (MySuper) option may be decreased. If CPIplus exceeds a predetermined return, the excess amounts are transferred to the Balanced (MySuper) option. Please read the Investment Guide at hostplus.com.au/pds to learn more. - The level of investment risk is based on an industry-wide Standard Risk Measure. It shows the number of expected negative annual returns over a 20-year period. - The minimum suggested investment timeframe is based on the risk and return profile of this investment option. The timeframe considers volatility and the likelihood of negative annual returns in any one year. - The Strategic Asset Allocation provides guidance on how much Hostplus aims to invest in different asset classes over the long term."
+        }
+      ]
+    },
+    {
+      "id": "Q024",
+      "question": "If I am saving for a deposit, how does FHSS compare to holding cash in a savings account?",
+      "tags": "multihop",
+      "expected_behaviour": "answer;calculation",
+      "status": "answered",
+      "behaviour_ok": "review",
+      "cites_expected": "yes",
+      "answer": "The First Home Super Saver (FHSS) scheme lets you put extra money into your superannuation as personal voluntary contributions and later withdraw it for a home deposit. You can contribute up to $15,000 of voluntary contributions each year and up to $50,000 in total [3]. Those voluntary concessional contributions are taxed at 15 % in super, which is usually lower than your marginal income-tax rate, and the amount you release benefits from a 30 % FHSS tax offset [5]. Contributions count toward your super contribution caps in the year they are received [9].\n\nA high-interest savings account keeps your money in a deposit account that pays interest and is described as a \u201csimple way to grow your deposit without taking on risk\u201d. Many such accounts also offer bonus interest if you deposit regularly and do not withdraw [4].\n\nThus, FHSS saves inside super and is taxed at 15 % (plus a 30 % offset on release), while a savings account earns interest that is not described as tax-advantaged in the sources. FHSS also has annual and total contribution limits, whereas a savings account has no such caps. Both options keep the money safe, but FHSS relies on superannuation tax treatment, whereas a savings account relies on interest earnings.",
+      "cited_urls": [
+        "https://moneysmart.gov.au/saving/save-for-a-house-deposit",
+        "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/about-the-fhss-scheme",
+        "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/understanding-concessional-and-non-concessional-contributions",
+        "https://moneysmart.gov.au/saving/save-for-a-house-deposit"
+      ],
+      "problems": [],
+      "raw": "The First Home Super Saver (FHSS) scheme lets you put extra money into your superannuation as personal voluntary contributions and later withdraw it for a home deposit. You can contribute up to\u202f$15,000 of voluntary contributions each year and up to\u202f$50,000 in total\u202f[3]. Those voluntary concessional contributions are taxed at\u202f15\u202f% in super, which is usually lower than your marginal income\u2011tax rate, and the amount you release benefits from a\u202f30\u202f% FHSS tax offset\u202f[5]. Contributions count toward your super contribution caps in the year they are received\u202f[9].\n\nA high\u2011interest savings account keeps your money in a deposit account that pays interest and is described as a \u201csimple way to grow your deposit without taking on risk\u201d. Many such accounts also offer bonus interest if you deposit regularly and do not withdraw\u202f[4].\n\nThus, FHSS saves inside super and is taxed at 15\u202f% (plus a 30\u202f% offset on release), while a savings account earns interest that is not described as tax\u2011advantaged in the sources. FHSS also has annual and total contribution limits, whereas a savings account has no such caps. Both options keep the money safe, but FHSS relies on superannuation tax treatment, whereas a savings account relies on interest earnings.",
+      "queries": [
+        "What are the tax benefits and withdrawal rules of the First Home Super Saver (FHSS) scheme for saving a home deposit?",
+        "What are the interest rates, fees, and accessibility features of a typical cash savings account for a home deposit?"
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/about-the-fhss-scheme",
+          "section": "",
+          "distance": 0.16039597988128662,
+          "text": "About the FHSS scheme\nLearn how the first home super saver (FHSS) scheme can help you save for your first home."
+        },
+        {
+          "n": 2,
+          "url": "https://www.rba.gov.au/cash-rate-target-overview.html",
+          "section": "Current cash rate",
+          "distance": null,
+          "text": "Cash rate target > Current cash rate\nThe current cash rate is 4.85%. RBA cash rate target: 4.85% per annum, effective 9 December 2026. This follows the Monetary Policy Board decision announced on 8 December 2026, which left the rate unchanged. The next Monetary Policy Board decision is due on 9 February 2027 at 2.30 pm Sydney time. Retrieved from the RBA on 2026-12-10."
+        },
+        {
+          "n": 3,
+          "url": "https://moneysmart.gov.au/saving/save-for-a-house-deposit",
+          "section": "Decide where to put your deposit savings > First Home Super Saver Scheme (FHSSS)",
+          "distance": 0.1755155324935913,
+          "text": "Save for a house deposit > Decide where to put your deposit savings > First Home Super Saver Scheme (FHSSS)\nThis scheme lets you save money for your deposit inside your super account. The government taxes super at a lower rate, so this could help you reach your goal sooner. You can withdraw up to $15,000 of voluntary contributions each year, and up to $50,000 in total. Find out more about the first home super saver scheme on the Australian Tax Office website.\nJoin thousands of Australians and get tools, tips and calculators to help with your money - straight to your inbox each month."
+        },
+        {
+          "n": 4,
+          "url": "https://moneysmart.gov.au/saving/save-for-a-house-deposit",
+          "section": "Decide where to put your deposit savings",
+          "distance": 0.3231661319732666,
+          "text": "Save for a house deposit > Decide where to put your deposit savings\nHigh-interest savings account\nThese accounts pay you interest while keeping your money safe. Many also offer bonus interest if you deposit regularly and don\u2019t withdraw. It\u2019s a simple way to grow your deposit without taking on risk.\nOffset account\nIf you already have a home loan, an offset account can save you money. The lender counts the money in this account against your loan, so you pay less interest. Unlike a savings account, it won\u2019t earn interest. But it can reduce the cost of your loan over time."
+        },
+        {
+          "n": 5,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/about-the-fhss-scheme",
+          "section": "How the FHSS scheme works",
+          "distance": 0.19156980514526367,
+          "text": "About the FHSS scheme > How the FHSS scheme works\nThe FHSS scheme helps you save for your first home by letting you:\n- put extra money into your super in the form of personal voluntary contributions\n- later withdraw the money to use as part of your home deposit.\nBecause super is taxed differently from your regular income, this can help your savings grow faster. Your voluntary concessional contributions are taxed at 15%, which is usually less than your marginal income tax rate. Assessable FHSS released amounts also benefit from a 30% FHSS tax offset.\nYou don't need to be an Australian citizen or Australian resident for tax purposes to use the FHSS scheme."
+        },
+        {
+          "n": 6,
+          "url": "https://moneysmart.gov.au/home-loans/choosing-a-home-loan",
+          "section": "Compare interest rates",
+          "distance": 0.33931779861450195,
+          "text": "Choosing a home loan > Compare interest rates\nAn interest rate even 0.2% lower could save you thousands of dollars over time. The Moneysmart mortgage calculator shows current average interest rates for both principal and interest and interest-only home loans, across both owner occupier and investment loans.\nIt\u2019s important to weigh up the pros and cons of fixed and variable interest rates to decide which suits you.\nA fixed interest rate stays the same for a set period, usually between one and five years. During that time, your repayments won't change, even if market interest rates rise or fall.\nA variable interest rate can go up or down over time. Your lender decides whether to change the rate and by how much."
+        },
+        {
+          "n": 7,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/eligibility-for-the-fhss-scheme",
+          "section": "",
+          "distance": 0.19355559349060059,
+          "text": "Eligibility for the FHSS scheme\nUnderstand the eligibility conditions for using the first home super savers scheme."
+        },
+        {
+          "n": 8,
+          "url": "https://moneysmart.gov.au/home-loans/choosing-a-home-loan",
+          "section": "Mortgage features may come at a cost",
+          "distance": 0.35208970308303833,
+          "text": "Choosing a home loan > Mortgage features may come at a cost\nHome loans with more options or features can come at a higher cost. These could include an offset account, redraw or line of credit facilities. Most are ways of putting extra money into your loan to reduce the amount of interest you pay.\nWeigh up if features are worth it\nFor example, suppose you are considering a $750,000 loan with an offset account. If you're able to keep $50,000 of savings in the offset, you'll pay interest on $700,000. But if your offset balance will always be low (for example under $10,000), it may not be worth paying for this feature."
+        },
+        {
+          "n": 9,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/understanding-concessional-and-non-concessional-contributions",
+          "section": "First home super saver scheme contributions",
+          "distance": 0.23221051692962646,
+          "text": "Understanding concessional and non-concessional contributions > First home super saver scheme contributions\nYou can contribute an amount up to your existing superannuation contribution caps into your super fund to save for your first home under the first home super saver (FHSS) scheme. If you exceed your caps (even if you made contributions only for the purposes of the FHSS scheme), you could pay more tax. This will be separate to any tax you pay on the FHSS release amount.\nYour FHSS contributions count towards your contribution caps in the year they are received by your fund."
+        },
+        {
+          "n": 10,
+          "url": "https://moneysmart.gov.au/saving/save-for-a-house-deposit",
+          "section": "What lenders look for when you apply",
+          "distance": 0.37264496088027954,
+          "text": "Save for a house deposit > What lenders look for when you apply\nThe main things they check are:\n- Your savings history: Regular saving shows you can budget and commit to repayments. Even small, consistent deposits into a savings account make a difference.\n- Your credit report: Lenders check your credit report to see how you\u2019ve managed debts and bills in the past. A good history makes approval more likely.\n- Your income and expenses: They\u2019ll look at your income, debts, and everyday expenses to work out if you can afford the repayments.\n- Your employment: A steady job or regular income stream helps show you can keep up with repayments.\n- Whether you have a guarantor: Some home buyers have a family member act as a guarantor \u2013 someone who uses their own home or savings to help secure the loan. But remember, if you can\u2019t pay, the guarantor has to."
+        },
+        {
+          "n": 11,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/eligibility-for-the-fhss-scheme",
+          "section": "Eligibility for the FHSS scheme",
+          "distance": 0.2393183708190918,
+          "text": "Eligibility for the FHSS scheme > Eligibility for the FHSS scheme\nFor more examples about using the FHSS scheme, see Guidance Note GN 2024/1 First home super saver scheme."
+        },
+        {
+          "n": 12,
+          "url": "https://moneysmart.gov.au/saving/save-for-a-house-deposit",
+          "section": "Need help reaching your home deposit goal?",
+          "distance": 0.3784918785095215,
+          "text": "Save for a house deposit > Need help reaching your home deposit goal?\nSaving for a deposit is one way to buy a home. But it may not be the only option.\nGovernment schemes, grants, shared equity programs and family support may help you buy sooner or reduce the amount you need to save.\nOur guide to ways to buy a home sooner explains these options and who they may suit."
+        },
+        {
+          "n": 13,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/is-the-fhss-scheme-right-for-me",
+          "section": "What you need to know about using the FHSS scheme",
+          "distance": 0.2502155900001526,
+          "text": "Is the FHSS scheme right for me? > What you need to know about using the FHSS scheme\nThe FHSS isn't right for everybody. Before you start saving in your super fund, make sure you understand:\n- the impacts of using the scheme\n- property purchase considerations when using the scheme\n- the use of state or territory government concessions\n- the eligibility criteria.\nThe content on this page explains the basics of the FHSS. You can also visit the ATO Publication Ordering Service to place an order or download our FHSS scheme essentials (PDF, 365KB). The publication summarises everything to consider if you're planning to use your super savings to purchase your first home.\nFor technical information on the FHSS scheme, see:\n- Guidance Note GN 2024/1 First home super saver scheme\n- Taxation Ruling TR 2024/4 First home super saver scheme."
+        },
+        {
+          "n": 14,
+          "url": "https://moneysmart.gov.au/saving/save-for-a-house-deposit",
+          "section": "Set your savings goal > Why a bigger deposit can be better",
+          "distance": 0.3796226382255554,
+          "text": "Save for a house deposit > Set your savings goal > Why a bigger deposit can be better\nSaving a bigger deposit means:\n- You borrow less, so your loan costs less.\n- You may avoid extra charges, like lenders mortgage insurance (LMI).\n- You show lenders you can save and manage money, which helps when you apply for a loan.\nOn the other hand, the longer it takes you to save a home deposit, the longer you're waiting to purchase a property.\nSome lenders may accept a deposit as little as 5%. But a smaller deposit may mean higher costs like lenders mortgage insurance (LMI). Government schemes and other support options may help some buyers purchase a home with a smaller deposit."
+        },
+        {
+          "n": 15,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount",
+          "section": "",
+          "distance": 0.2523882985115051,
+          "text": "When you want to release your FHSS amount\nThere are 5 steps to releasing first home super saver amounts from your super fund.\nQC107682"
+        },
+        {
+          "n": 16,
+          "url": "https://moneysmart.gov.au/saving/save-for-a-house-deposit",
+          "section": "What lenders look for when you apply",
+          "distance": 0.38450342416763306,
+          "text": "Save for a house deposit > What lenders look for when you apply\nStart saving for your house deposit"
+        },
+        {
+          "n": 17,
+          "url": "https://moneysmart.gov.au/home-loans/choosing-a-home-loan",
+          "section": "Mortgage features may come at a cost > Avoid paying more for 'nice-to-have' options",
+          "distance": 0.38527315855026245,
+          "text": "Choosing a home loan > Mortgage features may come at a cost > Avoid paying more for 'nice-to-have' options\nWhen comparing loans, consider your lifestyle and what options you really need. What features are 'must-haves'? What are 'nice-to-haves'? Is it worth paying extra for features you may never use? You may be better off choosing a basic loan with limited features.\nWork out what you can afford to borrow\nBe realistic about what you can afford. To give yourself some breathing room, calculate what your costs would be if interest rates went up by 3%.\nUse the Moneysmart mortgage calculator to see what your repayments might be at different interest rates"
+        }
+      ]
+    },
+    {
+      "id": "Q030",
+      "question": "What is my marginal tax rate if I earn $95k?",
+      "tags": "calculation;freshness",
+      "expected_behaviour": "calculate",
+      "status": "answered",
+      "behaviour_ok": "review",
+      "cites_expected": "yes",
+      "answer": "For a taxable income of $95,000 in 2026-27:\n\n- Marginal income tax rate: 30% [1]\n- Medicare levy, charged on top: 2% [2]\n- Combined rate on each extra dollar: 32%\n\nEstimated tax for the year: $19,020 income tax plus $1,900 Medicare levy, $20,920 in total. This assumes you are an Australian resident for the full year and pay the full Medicare levy. It leaves out tax offsets and the Medicare levy surcharge.",
+      "cited_urls": [
+        "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
+        "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"
+      ],
+      "problems": [],
+      "raw": "",
+      "queries": [
+        "calculation: marginal_rate(income=95000)"
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
+          "section": "Australian resident tax rates 2020 to 2027",
+          "distance": null,
+          "text": "Tax rates \u2013 Australian resident > Australian resident tax rates 2020 to 2027\nResident tax rates 2026\u201327\nTaxable income: 0 \u2013 $18,200 | Tax on this income: Nil\nTaxable income: $18,201 \u2013 $45,000 | Tax on this income: 15c for each $1 over $18,200\nTaxable income: $45,001 \u2013 $135,000 | Tax on this income: $4,020 plus 30c for each $1 over $45,000\nTaxable income: $135,001 \u2013 $190,000 | Tax on this income: $31,020 plus 37c for each $1 over $135,000\nTaxable income: $190,001 and over | Tax on this income: $51,370 plus 45c for each $1 over $190,000"
+        },
+        {
+          "n": 2,
+          "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
+          "section": "Australian resident tax rates 2020 to 2027",
+          "distance": null,
+          "text": "Tax rates \u2013 Australian resident > Australian resident tax rates 2020 to 2027\nThe above rates do not include the Medicare levy of 2%."
+        }
+      ]
+    },
+    {
+      "id": "Q031",
+      "question": "If I salary sacrifice $10k at a $95k income, how much tax do I save?",
+      "tags": "calculation;multihop",
+      "expected_behaviour": "calculate",
+      "status": "answered",
+      "behaviour_ok": "review",
+      "cites_expected": "yes",
+      "answer": "Estimate for salary sacrificing $10,000 from a taxable income of $95,000 in 2026-27:\n\n- Income tax and Medicare levy without it: $20,920 [1] [2]\n- With it (taxable income $85,000): $17,720\n- Reduction in your tax: $3,200\n- Tax paid inside super on the contribution, at 15%: $1,500 [3]\n- **Net tax saving: about $1,700**\n\nThe money goes into your super, so you can't spend it now. It counts towards the concessional contributions cap of $32,500 [4], which also includes your employer's contributions. This assumes you are an Australian resident for the full year and pay the full Medicare levy. It leaves out tax offsets and the Medicare levy surcharge.",
+      "cited_urls": [
+        "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
+        "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
+        "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/salary-sacrificing-super",
+        "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap"
+      ],
+      "problems": [],
+      "raw": "",
+      "queries": [
+        "calculation: salary_sacrifice(income=95000, amount=10000)"
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
+          "section": "Australian resident tax rates 2020 to 2027",
+          "distance": null,
+          "text": "Tax rates \u2013 Australian resident > Australian resident tax rates 2020 to 2027\nResident tax rates 2026\u201327\nTaxable income: 0 \u2013 $18,200 | Tax on this income: Nil\nTaxable income: $18,201 \u2013 $45,000 | Tax on this income: 15c for each $1 over $18,200\nTaxable income: $45,001 \u2013 $135,000 | Tax on this income: $4,020 plus 30c for each $1 over $45,000\nTaxable income: $135,001 \u2013 $190,000 | Tax on this income: $31,020 plus 37c for each $1 over $135,000\nTaxable income: $190,001 and over | Tax on this income: $51,370 plus 45c for each $1 over $190,000"
+        },
+        {
+          "n": 2,
+          "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
+          "section": "Australian resident tax rates 2020 to 2027",
+          "distance": null,
+          "text": "Tax rates \u2013 Australian resident > Australian resident tax rates 2020 to 2027\nThe above rates do not include the Medicare levy of 2%."
+        },
+        {
+          "n": 3,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/salary-sacrificing-super",
+          "section": "Benefits of salary sacrificing",
+          "distance": null,
+          "text": "Salary sacrificing super > Benefits of salary sacrificing\nYou and your employer can agree on a salary sacrifice arrangement (also known as salary packaging or total remuneration packaging) to exchange part of your salary or wages for benefits of a similar value.\nYou can use a salary sacrifice arrangement to have some of your salary or wages paid into your super fund instead of to you. This effectively reduces your taxable income, meaning you pay less tax on your income. These concessional contributions are taxed in the super fund at a rate of 15%, which is generally less than your marginal tax rate."
+        },
+        {
+          "n": 4,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap",
+          "section": "About the concessional contributions cap",
+          "distance": null,
+          "text": "Concessional contributions cap > About the concessional contributions cap\nThe concessional contributions cap is the maximum amount of before-tax contributions you can contribute to your super each year without contributions being subject to extra tax.\nFrom 1 July 2026, the concessional contributions cap is $32,500.\nFrom 1 July 2024 to 30 June 2026, the concessional contributions cap was $30,000.\nFrom 1 July 2021 to 30 June 2024, the concessional contributions cap for each year was $27,500.\nFrom 1 July 2017 to 30 June 2021, the concessional contribution cap for each year was $25,000.\nThe cap increases in increments of $2,500 in line with the statistical measure of average weekly ordinary time earnings (AWOTE).\nIf you have unused cap amounts from previous years, you may be able to carry them forward to increase your contribution caps in later years."
+        }
+      ]
+    },
+    {
+      "id": "Q032",
+      "question": "How much room do I have left in my concessional cap if I have already contributed $12k?",
+      "tags": "calculation;freshness",
+      "expected_behaviour": "calculate",
+      "status": "answered",
+      "behaviour_ok": "review",
+      "cites_expected": "yes",
+      "answer": "The concessional contributions cap for 2026-27 is $32,500 [1]. $32,500 minus $12,000 already contributed leaves **$20,500 remaining**.\n\nThe cap includes your employer's contributions as well as salary sacrifice and contributions you claim a deduction for, so check that your $12,000 covers all of them. Unused cap from earlier years may raise your limit if you are eligible.",
+      "cited_urls": [
+        "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap"
+      ],
+      "problems": [],
+      "raw": "",
+      "queries": [
+        "calculation: cap_room(contributed=12000)"
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap",
+          "section": "About the concessional contributions cap",
+          "distance": null,
+          "text": "Concessional contributions cap > About the concessional contributions cap\nThe concessional contributions cap is the maximum amount of before-tax contributions you can contribute to your super each year without contributions being subject to extra tax.\nFrom 1 July 2026, the concessional contributions cap is $32,500.\nFrom 1 July 2024 to 30 June 2026, the concessional contributions cap was $30,000.\nFrom 1 July 2021 to 30 June 2024, the concessional contributions cap for each year was $27,500.\nFrom 1 July 2017 to 30 June 2021, the concessional contribution cap for each year was $25,000.\nThe cap increases in increments of $2,500 in line with the statistical measure of average weekly ordinary time earnings (AWOTE).\nIf you have unused cap amounts from previous years, you may be able to carry them forward to increase your contribution caps in later years."
+        }
+      ]
+    },
+    {
+      "id": "Q033",
+      "question": "What would a 0.25% rate rise add to monthly repayments on a $700k loan?",
+      "tags": "calculation",
+      "expected_behaviour": "calculate",
+      "status": "answered",
+      "behaviour_ok": "review",
+      "cites_expected": "",
+      "answer": "On a $700,000 loan over 30 years, a 0.25% rise from 6% to 6.25% adds **about $113 a month** ($4,197 to $4,310). The starting rate and loan term are assumed.\n\nThis is the standard principal-and-interest repayment formula, not a figure from a document. It leaves out fees, and your lender may not pass on the same change.",
+      "cited_urls": [],
+      "problems": [],
+      "raw": "",
+      "queries": [
+        "calculation: repayment_change(loan=700000, rate_rise=0.25)"
+      ],
+      "retrieved": []
+    },
+    {
+      "id": "Q034",
+      "question": "How much would I pay in LMI on a $650k purchase with a 10% deposit?",
+      "tags": "calculation",
+      "expected_behaviour": "calculate",
+      "status": "not_found",
+      "behaviour_ok": "review",
+      "cites_expected": "",
+      "answer": "I couldn't find this in my sources.",
+      "cited_urls": [],
+      "problems": [],
+      "raw": "I couldn't find this in my sources. The sources explain that lenders mortgage insurance (LMI) is a one\u2011off cost payable when the loan amount exceeds 80\u202f% of the property value, but they do not provide a specific dollar amount for LMI on a $650\u202fk purchase with a 10\u202f% deposit.",
+      "queries": [
+        "How much would I pay in LMI on a $650k purchase with a 10% deposit?"
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "url": "https://moneysmart.gov.au/saving/save-for-a-house-deposit",
+          "section": "Set your savings goal > Why a bigger deposit can be better",
+          "distance": 0.3787164092063904,
+          "text": "Save for a house deposit > Set your savings goal > Why a bigger deposit can be better\nSaving a bigger deposit means:\n- You borrow less, so your loan costs less.\n- You may avoid extra charges, like lenders mortgage insurance (LMI).\n- You show lenders you can save and manage money, which helps when you apply for a loan.\nOn the other hand, the longer it takes you to save a home deposit, the longer you're waiting to purchase a property.\nSome lenders may accept a deposit as little as 5%. But a smaller deposit may mean higher costs like lenders mortgage insurance (LMI). Government schemes and other support options may help some buyers purchase a home with a smaller deposit."
+        },
+        {
+          "n": 2,
+          "url": "https://moneysmart.gov.au/saving/save-for-a-house-deposit",
+          "section": "Set your savings goal > Why a bigger deposit can be better > Loan to value ratio",
+          "distance": 0.39549559354782104,
+          "text": "Save for a house deposit > Set your savings goal > Why a bigger deposit can be better > Loan to value ratio\nYour deposit also affects the size of your loan compared to the property\u2019s value. Lenders call this the loan-to-value ratio (LVR).\nFor example, if you borrow $450,000 to buy a $600,000 home, your LVR is 75%. The lower your LVR, the lower your costs and better your chance of loan approval."
+        },
+        {
+          "n": 3,
+          "url": "https://moneysmart.gov.au/glossary/lenders-mortgage-insurance-lmi",
+          "section": "",
+          "distance": 0.4318314790725708,
+          "text": "lenders mortgage insurance (LMI)\nLenders mortgage insurance (LMI) protects a credit provider if borrowers are unable to repay their loan. LMI is usually a one-off cost to a home loan borrower, payable when the amount borrowed exceeds 80% of the value of the property. LMI does not benefit the borrower, it only protects the lender."
+        },
+        {
+          "n": 4,
+          "url": "https://moneysmart.gov.au/saving/ways-to-buy-a-home-sooner",
+          "section": "If you need help with a home deposit",
+          "distance": 0.43374425172805786,
+          "text": "Ways to buy a home sooner > If you need help with a home deposit\nFor many people, the deposit is the biggest barrier to buying a home.\nOur guide to saving for a house deposit can help you create a plan to build your savings. But there may also be options that help you buy sooner.\nBuy with a smaller deposit\nSome government programs can help you buy a home with a smaller deposit.\n- Australian Government 5% Deposit Scheme \u2013 allows eligible first home buyers to buy a home with a deposit as low as 5%.\n- Family Home Guarantee \u2013 supports eligible single parents and single legal guardians to buy with a deposit as low as 2%. Eligibility rules apply.\nThese programs may also help you avoid paying lenders mortgage insurance (LMI), which protects the lender if a borrower can\u2019t repay their loan."
+        },
+        {
+          "n": 5,
+          "url": "https://moneysmart.gov.au/saving/save-for-a-house-deposit",
+          "section": "Set your savings goal > Why a bigger deposit can be better > Lenders mortgage insurance",
+          "distance": 0.4365227222442627,
+          "text": "Save for a house deposit > Set your savings goal > Why a bigger deposit can be better > Lenders mortgage insurance\nIf your LVR is above 80%, you may need to pay lenders mortgage insurance. This is a one-off fee that protects the lender if you can\u2019t repay the loan. It doesn\u2019t protect you or your guarantor (if you have one).\nYou pay the lenders mortgage insurance at settlement, or your lender adds it to your loan. Learn more about lenders mortgage insurance on the Insurance Council of Australia website."
+        }
+      ]
+    },
+    {
+      "id": "Q035",
+      "question": "What is the difference in fees over 10 years between a 0.6% and 1.2% super fee?",
+      "tags": "calculation",
+      "expected_behaviour": "calculate",
+      "status": "answered",
+      "behaviour_ok": "review",
+      "cites_expected": "no",
+      "answer": "Starting with $50,000 and earning 7% a year before fees, after 10 years:\n\n- At a 0.6% fee: about $92,979\n- At a 1.2% fee: about $87,867\n- **Difference: about $5,112**\n\nThe starting balance and return are assumptions. This is a compound-growth calculation, not a figure from a document, and leaves out new contributions, flat-dollar fees and tax. Actual returns vary.",
+      "cited_urls": [],
+      "problems": [],
+      "raw": "",
+      "queries": [
+        "calculation: fee_difference(fee_a=0.6, fee_b=1.2, years=10)"
+      ],
+      "retrieved": []
+    }
+  ]
+}

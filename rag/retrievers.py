@@ -88,25 +88,26 @@ def hybrid_search(coll, embedder, keywords: KeywordIndex, question: str, k: int 
     return [hits[i] for i in order[:k]]
 
 
-def with_whole_tables(coll, hits):
+def with_section_tables(coll, hits):
     """
-    A long PDF table is stored as several chunks, each repeating the section and
-    table title. If search finds one part, add the others next to it, so a fee
-    table reaches the model whole. Web tables are left alone: some (the cash rate
-    history) run to dozens of parts.
+    If search finds any part of a PDF section, add that section's tables next to
+    it. A fee table's footnotes and introduction match questions better than its
+    rows do, and a long table is stored as several chunks. Web pages are left
+    alone: some tables (the cash rate history) run to dozens of chunks.
     """
     out, seen = [], set()
     for doc, meta, dist in hits:
         if meta["chunk_id"] in seen:
             continue
         parts = [(doc, meta, dist)]
-        if meta.get("content_type") == "table" and meta.get("page"):
-            heading = doc.split("\n")[:2]
-            res = coll.get(where={"$and": [{"url": meta["url"]}, {"page": meta["page"]}, {"content_type": "table"},
-                                           {"is_current": True}, {"is_example": meta["is_example"]}]},
+        if meta.get("page") and meta.get("section"):
+            res = coll.get(where={"$and": [{"url": meta["url"]}, {"section": meta["section"]},
+                                           {"content_type": "table"}, {"is_current": True},
+                                           {"is_example": meta["is_example"]}]},
                            include=["documents", "metadatas"])
-            same = [(d, m, dist) for d, m in zip(res["documents"], res["metadatas"]) if d.split("\n")[:2] == heading]
-            parts = sorted(same, key=lambda h: h[1]["chunk_index"]) or parts
+            tables = [(d, m, dist) for d, m in zip(res["documents"], res["metadatas"])
+                      if m["chunk_id"] != meta["chunk_id"]]
+            parts = sorted(parts + tables, key=lambda h: h[1].get("chunk_index", 0))
         for part in parts:
             if part[1]["chunk_id"] not in seen:
                 seen.add(part[1]["chunk_id"])
@@ -132,7 +133,14 @@ def with_current_rate(coll, question: str, hits):
     return current + [h for h in hits if h[1]["chunk_id"] not in ids]
 
 
+def find_chunks(coll, url_part: str, pattern: str):
+    """Current, non-example chunks from matching URLs whose text matches. Used to look up exact rates."""
+    res = coll.get(where=search_filter(), include=["documents", "metadatas"])
+    return [(d, m) for d, m in zip(res["documents"], res["metadatas"])
+            if url_part in m.get("url", "") and re.search(pattern, d)]
+
+
 def answer_search(coll, embedder, question: str, k: int = 5):
-    """What the answer chain retrieves: dense top k, split PDF tables completed, current rate added."""
-    hits = with_whole_tables(coll, dense_search(coll, embedder, question, k))
+    """What the answer chain retrieves: dense top k, PDF section tables added, current rate added."""
+    hits = with_section_tables(coll, dense_search(coll, embedder, question, k))
     return with_current_rate(coll, question, hits)

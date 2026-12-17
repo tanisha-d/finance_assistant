@@ -1,4 +1,18 @@
+# Everything needed to ingest, evaluate and test, on top of what the app needs
 -r requirements.txt
+langchain>=0.3.0
+langchain-community>=0.3.0
+langchain-text-splitters>=0.3.0
+langchain-huggingface>=0.1.0
+langchain-chroma>=0.1.4
+requests>=2.32.0
+beautifulsoup4>=4.12.0
+lxml>=5.0.0
+pypdf>=5.0.0
+pdfplumber>=0.11.0
+pyyaml>=6.0
+pandas>=2.2.0
+ragas>=0.2.0
 pytest>=8.0.0
 ruff>=0.7.0
 ipykernel>=6.29.0

@@ -1,9 +1,7 @@
 # Secrets
 .env
 
-# Vector store - rebuilt from ingestion. For deployment it is committed as a
-# versioned artifact (see PROJECT.md section 8).
-chroma_db/
+# Vector store: committed (15 MB) so the hosted app can load it. Rebuild with ingest.run --index.
 
 # Raw fetched documents
 data/raw/*

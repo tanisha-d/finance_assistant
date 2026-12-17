@@ -29,6 +29,14 @@ python -m rag.ask 'If I salary sacrifice $10k at a $95k income, how much tax do 
 python -m eval.answers --label chain_v1   # all eval questions -> review sheet in eval/answers/ (resumable)
 ```
 
+## Web app
+
+```bash
+streamlit run app/streamlit_app.py
+```
+
+A chat page over the agent: example questions in the sidebar, a status badge per answer (answered, declined, not found, withheld), sources with the financial year, and a note on how the answer was produced. Needs the index (`chroma_db/`) and `GROQ_API_KEY` in `.env`. Limited to 15 questions per browser session because the model is on a free tier.
+
 ## Setup
 
 ```bash

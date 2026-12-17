@@ -798,3 +798,7 @@ Re-run with the model (`eval/answers/20261210-140552_rate_fix`), snapshot refres
 - Q034 (LMI) deliberately has no calculation.
 
 First run with the real planner (`eval/answers/20261210-142306_calculator`): Q030-Q033 and Q035 routed to the correct calculation with correct inputs; Q034 searched and said not found. **Q022 regressed:** the planner worded its search "fees for" instead of "annual fees on", moving Hostplus's fee table from rank 7 to 10 (cut-off 8), and the answer then claimed no other fees were listed. Fix: any hit in a PDF section now brings that section's tables (`with_section_tables`, replaces `with_whole_tables`). Offline, four wordings all retrieve both fee tables (15-20 chunks). Not yet re-run with the model. Q024 still words the FHSS tax treatment loosely ("taxed at 15% plus a 30% offset on release").
+
+### Streamlit MVP (2026-12-17)
+
+`app/streamlit_app.py` (page) and `app/render.py` (display logic, tested). It runs the agent with the calculator; the model and index load on the first question. Dollar signs are escaped for Streamlit's maths rendering. 15 questions per session, as the model is on Groq's free tier. A hosted key goes in Streamlit secrets as `GROQ_API_KEY`. **Not deployed yet:** `chroma_db/` (15 MB) is gitignored, so a host needs it committed (as section 8 planned) or rebuilt at start.
